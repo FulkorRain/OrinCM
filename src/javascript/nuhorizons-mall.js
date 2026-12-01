@@ -1,0 +1,65 @@
+import { stateManager } from './managers/state-manager.js';
+import { isEffectsEnabled } from './managers/targets.js';
+import './glitch-number.js';
+
+const EXITS_KEY = 'golem_mall_exits';
+const FIRST_SCARE_URL = './404pages/diary-jumpscare-404.html?to=obituaries';
+const SECOND_SCARE_URL = './404pages/jumpscare-404.html';
+const PLAIN_404_URL = './404pages/diary-404.html';
+const ARRIVAL_LEVEL = 1;
+
+let leaving = false;
+
+function readExits() {
+    try {
+        return Number(localStorage.getItem(EXITS_KEY)) || 0;
+    } catch {
+        return 0;
+    }
+}
+
+function saveExits(count) {
+    try {
+        if (count) localStorage.setItem(EXITS_KEY, String(count));
+        else localStorage.removeItem(EXITS_KEY);
+    } catch (error) {
+        console.warn('Could not save the mall visit', error);
+    }
+}
+
+function scaresOn() {
+    return isEffectsEnabled() && !stateManager.isCured();
+}
+
+function shuffleText() {
+    document.querySelectorAll('.mall-pick').forEach(element => {
+        const options = element.dataset.options.split('|');
+        element.textContent = options[Math.floor(Math.random() * options.length)];
+    });
+}
+
+function arrive() {
+    leaving = false;
+    shuffleText();
+    if (!scaresOn() || !stateManager.isUninfected()) return;
+    saveExits(0);
+    stateManager.setIntensity(ARRIVAL_LEVEL);
+}
+
+document.querySelector('.navs').addEventListener('click', event => {
+    if (!event.target.closest('a')) return;
+    event.preventDefault();
+    if (leaving) return;
+    leaving = true;
+
+    if (!scaresOn()) {
+        window.location.href = PLAIN_404_URL;
+        return;
+    }
+
+    const exits = readExits();
+    saveExits(exits + 1);
+    window.location.href = exits === 0 ? FIRST_SCARE_URL : SECOND_SCARE_URL;
+});
+
+window.addEventListener('pageshow', arrive);

@@ -196,7 +196,7 @@ a:hover {
     border-radius: 50%;
     background: none;
     cursor: pointer;
-    filter: brightness(0.3) saturate(0.7);
+    filter: brightness(0.65) saturate(0.7);
 }
 
 .earwig-ball img,

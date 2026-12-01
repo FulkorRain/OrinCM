@@ -26,6 +26,26 @@ const comments = {
             text: "Does any one no if they take Costco membership card in the US?"
         }
     ],
+    "mall-opening-content": [
+        {
+            user: "",
+            website: "",
+            websiteUrl: "",
+            text: "Wasn’t there a big flood or something in Alberta? I remember seeing articles about this but cannot seem to find but was saying like the whole area was underwater."
+        },
+        {
+            user: "",
+            website: "",
+            websiteUrl: "",
+            text: "Well I don’t think they would be opening a mall underwater so obviously you misrembered"
+        },
+        {
+            user: "",
+            website: "",
+            websiteUrl: "",
+            text: "I dunno underwater shopping sounds pretty sick lol"
+        }
+    ],
     "kneeling-hub-content": [
         {
             user: "Vanquished_Burrito",
@@ -87,31 +107,38 @@ function renderComments(targetId) {
     }
 }
 
-renderComments('home-content');
+function showContent(targetId) {
+    document.querySelectorAll('.content-page').forEach(page => {
+        page.style.display = 'none';
+    });
+
+    const targetPage = document.getElementById(targetId);
+    if (targetPage) {
+        targetPage.style.display = 'block';
+    }
+
+    const signup = document.querySelector('.signup');
+
+    if (targetId === 'obituary-content') {
+        signup.style.display = 'none';
+    } else {
+        signup.style.display = 'block';
+    }
+
+    renderComments(targetId);
+}
 
 document.querySelectorAll('.sidebar-btn').forEach(button => {
     button.addEventListener('click', (e) => {
         e.preventDefault(); 
 
-        const targetId = button.getAttribute('data-target');
-        
-        document.querySelectorAll('.content-page').forEach(page => {
-            page.style.display = 'none';
-        });
-
-        const targetPage = document.getElementById(targetId);
-        if (targetPage) {
-            targetPage.style.display = 'block';
-        }
-
-        const signup = document.querySelector('.signup');
-
-        if (targetId === 'obituary-content') {
-            signup.style.display = 'none';
-        } else {
-            signup.style.display = 'block';
-        }
-
-        renderComments(targetId);
+        showContent(button.getAttribute('data-target'));
     });
 });
+
+const linkedContent = {
+    '#mall-advert': 'mall-advert-content',
+    '#obituaries': 'obituary-content'
+};
+
+showContent(linkedContent[window.location.hash] || 'home-content');

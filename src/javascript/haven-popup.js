@@ -1,7 +1,7 @@
 
 import { stateManager, EVENT_INTENSITY_CHANGED } from './managers/state-manager.js';
 import { isEffectsEnabled } from './managers/targets.js';
-import { SHELF_SEEN_KEY } from './scare-settings.js';
+import { SHELF_SEEN_KEY, DOLL_TIMER_MS } from './scare-settings.js';
 
 const DOLL_SRC = new URL('../assets/images/crawling_doll.gif', import.meta.url).href;
 const POPUP_SRC = new URL('../assets/images/haven_alert_popup.png', import.meta.url).href;
@@ -9,7 +9,9 @@ const POPUP_TEXT = 'Emergency Alert System. Something has noticed you. Immediate
 
 const DOLL_WIDTH = 80;
 const DOLL_HEIGHT = 150;
-const START_DELAY_MS = 1200;
+const TIMER_END_KEY = 'golem_haven_timer_end';
+const MIN_DELAY_MS = 1200;
+const ON_HAVEN = window.location.pathname.includes('hampton-diary');
 const STEPS = 7;  
 const STEP_MS = 380;
 const REST_MS = 140;  
@@ -21,6 +23,7 @@ const LAYER = 1000000;
 let running = false;
 let doll = null;
 let popup = null;
+let timer = null;
 
 function isWaiting() {
     try {
@@ -139,12 +142,31 @@ function showPopup() {
     return button;
 }
 
+function schedule() {
+    clearTimeout(timer);
+    try {
+        if (!isWaiting()) {
+            localStorage.removeItem(TIMER_END_KEY);
+            return;
+        }
+        let end = Number(localStorage.getItem(TIMER_END_KEY));
+        if (!end) {
+            if (ON_HAVEN) return;
+            end = Date.now() + DOLL_TIMER_MS;
+            localStorage.setItem(TIMER_END_KEY, String(end));
+        }
+        timer = setTimeout(play, Math.max(MIN_DELAY_MS, end - Date.now()));
+    } catch (error) {
+        console.warn('Could not start the Haven timer', error);
+    }
+}
+
 async function play() {
-    if (running || popup || !isWaiting() || !isAllowed()) return;
+    if (document.hidden || running || popup || !isWaiting() || !isAllowed()) return;
     running = true;
 
     try {
-        await Promise.all([load(DOLL_SRC), load(POPUP_SRC), wait(START_DELAY_MS)]);
+        await Promise.all([load(DOLL_SRC), load(POPUP_SRC)]);
         if (!isWaiting() || !isAllowed()) return;
 
         doll = makeDoll();
@@ -155,6 +177,7 @@ async function play() {
 
         popup = showPopup();
         localStorage.removeItem(SHELF_SEEN_KEY);
+        localStorage.removeItem(TIMER_END_KEY);
     } catch (error) {
         console.warn('Haven popup could not play', error);
     } finally {
@@ -171,4 +194,8 @@ document.addEventListener(EVENT_INTENSITY_CHANGED, event => {
     popup = null;
 });
 
-window.addEventListener('pageshow', play);
+document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) schedule();
+});
+
+window.addEventListener('pageshow', schedule);
