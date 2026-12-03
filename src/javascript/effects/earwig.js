@@ -47,7 +47,7 @@
       if (p.charAt(p.length - 1) !== '/') p += '/';
       return p;
     }
-    return '../../images/earwig/';
+    return  import.meta.env.BASE_URL + 'images/earwig/';
   }
 
   function rand(min, max) {

@@ -242,7 +242,7 @@ export const BANNER = {
         '/images/banner-5.png',
     ],
     specialSrcs: [
-        '/images/special.png',
+        `${import.meta.env.BASE_URL}images/special.png`,
     ],
 }
 
