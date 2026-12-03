@@ -11,6 +11,26 @@ const VARIANT = {
 const banners = [];
 const seen = new WeakSet();
 
+function _shuffle(list) {
+    for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+}
+
+function _makeBag(list) {
+    let bag = [];
+    return function nextFromBag() {
+        if (!list || list.length === 0) return null;
+        if (bag.length === 0) bag = _shuffle(list.slice());
+        return bag.pop();
+    }
+}
+
+const nextNormal = _makeBag(BANNER.normalSrcs);
+const nextSpecial = _makeBag(BANNER.specialSrcs);
+
 function _deriveCorruptSrc(normalSrc) {
     const derived = normalSrc.replace(/(\.[a-z0-9]+)(\?.*)?$/i, `${BANNER.corruptSuffix}$1$2`);
     return derived === normalSrc ? null : derived;
@@ -18,10 +38,13 @@ function _deriveCorruptSrc(normalSrc) {
 
 function _buildBanner(element) {
     const img = element.querySelector('img');
-    const normalSrc = img ? img.getAttribute('src') : null;
-    if (!normalSrc) return null;
+    const htmlSrc = img ? img.getAttribute('src') : null;
+    if (!htmlSrc) return null;
 
     img.removeAttribute('srcset');
+
+    const normalSrc = element.dataset.bannerNormal || nextNormal() || htmlSrc;
+    if (normalSrc !== htmlSrc) img.setAttribute('src', normalSrc);
 
     let stage = element.querySelector(`.${BANNER.stageClass}`);
     if (!stage) {
@@ -32,11 +55,11 @@ function _buildBanner(element) {
     }
 
     return {
-        element, img, stage, 
-        sources:{
+        element, img, stage,
+        sources: {
             normal: normalSrc,
             corrupt: element.dataset.bannerCorrupt || _deriveCorruptSrc(normalSrc),
-            special: element.dataset.bannerSpecial || BANNER.specialSrc
+            special: element.dataset.bannerSpecial || nextSpecial()
         },
         ready: {},
         loading: {},
@@ -59,7 +82,7 @@ function ensureReady(banner, variant) {
                 resolve(true);
             };
             probe.onerror = () => {
-                console.warn (`could not load the ${variant} image: ${src}`);
+                console.warn(`could not load the ${variant} image: ${src}`);
                 resolve(false);
             };
             probe.src = src;
@@ -111,8 +134,7 @@ function _scan() {
         if (!banner) return;
 
         banners.push(banner);
-        ensureReady(banner, VARIANT.CORRUPT);
-        ensureReady(banner, VARIANT.SPECIAL);
+
     });
 
     for (let i = banners.length - 1; i >= 0; i--) {
@@ -120,14 +142,33 @@ function _scan() {
     }
 }
 
-function getBannerTargets({max = Infinity, filter = null} = {}) {
+function _preloadAll() {
+    banners.forEach(banner => {
+        ensureReady(banner, VARIANT.CORRUPT);
+        ensureReady(banner, VARIANT.SPECIAL);
+    });
+}
+
+function getBannerTargets({ max = Infinity, filter = null } = {}) {
     if (!isEffectsEnabled()) return [];
     _scan();
+    _preloadAll();
 
     let list = banners.filter(banner => !banner.element.closest(TARGETS.exclude));
     if (filter) list = list.filter(filter);
     if (list.length > max) list = pickRandom(list, max);
     return list;
+}
+
+function initBanners() {
+    _scan();
+    if (isEffectsEnabled()) _preloadAll();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBanners);
+} else {
+    initBanners();
 }
 
 export {

@@ -1,19 +1,16 @@
-import { stateManager, MIN_INTENSITY, MAX_INTENSITY, EVENT_INTENSITY_CHANGED, EVENT_INFECTION_CURED } from '../managers/state-manager.js';
+import { stateManager, EVENT_INTENSITY_CHANGED, EVENT_INFECTION_CURED } from '../managers/state-manager.js';
 import { isEffectsEnabled } from '../managers/targets.js';
 import { getBannerTargets, setBase, resetAllBanners, VARIANT } from '../managers/banner-manager.js';
 import { BANNER_CORRUPTION as SETTINGS } from '../managers/effect-config.js';
+import { progress } from '../managers/effect-helpers.js';
 
 const EFFECT_ID = 'banner-corruption';
 
 let isActive = false;
 
-function _getProgress() {
-    const intensity = stateManager.getIntensity();
-    return Math.max(0, Math.min(1, (intensity - MIN_INTENSITY) / (MAX_INTENSITY - MIN_INTENSITY)));
-}
 
 function _chance (atLowest, atHighest) {
-    return atLowest + _getProgress() * (atHighest - atLowest);
+    return atLowest + progress() * (atHighest - atLowest);
 }
 
 function _rollVariant() {

@@ -3,21 +3,19 @@ import { stateManager, MIN_INTENSITY, MAX_INTENSITY, EVENT_INTENSITY_CHANGED, EV
 import { isEffectsEnabled } from '../managers/targets.js';
 import { getBannerTargets } from '../managers/banner-manager.js';
 import { BANNER_SIZE as SETTINGS } from '../managers/effect-config.js';
+import { randomBetween } from '../managers/effect-helpers.js';
 
 const EFFECT_ID = 'banner-size';
 
 let isActive = false;
 let targets = [];
 
-function _randomBetween(min, max) {
-    return min + Math.random() * (max - min);
-}
 
 function _getZoom() {
     const intensity = stateManager.getIntensity();
     const progress = Math.max(0, Math.min(1, (intensity - MIN_INTENSITY) / (MAX_INTENSITY - MIN_INTENSITY)));   
     const base = SETTINGS.zoomAtLowest + progress * (SETTINGS.zoomAtHighest - SETTINGS.zoomAtLowest);
-    return base * _randomBetween(1 - SETTINGS.zoomJitter, 1 + SETTINGS.zoomJitter);
+    return base * randomBetween(1 - SETTINGS.zoomJitter, 1 + SETTINGS.zoomJitter);
 }
 
 function stop({ notify = false } = {}) {
@@ -56,7 +54,7 @@ function start() {
 
     targets.forEach(banner => {
         gsap.set(banner.stage, {
-            transformOrigin: `${_randomBetween(10, 90)}% ${_randomBetween(10, 90)}%`
+            transformOrigin: `${randomBetween(10, 90)}% ${randomBetween(10, 90)}%`
         });
 
         gsap.to(banner.stage, {

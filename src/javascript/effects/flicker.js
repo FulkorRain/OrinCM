@@ -1,6 +1,7 @@
-import {stateManager, MIN_INTENSITY, MAX_INTENSITY, EVENT_INTENSITY_CHANGED, EVENT_INFECTION_CURED} from '../managers/state-manager.js';
+import {stateManager, EVENT_INTENSITY_CHANGED, EVENT_INFECTION_CURED} from '../managers/state-manager.js';
 import { isEffectsEnabled } from '../managers/targets.js';
 import {FLICKER as SETTINGS} from '../managers/effect-config.js';
+import { randomBetween, lerp, progress } from '../managers/effect-helpers.js';
 
 const EFFECT_ID = 'flicker';
 const SCANLINES_CLASS = 'scanlines';
@@ -15,18 +16,6 @@ let frameId = null;
 let lastDraw = 0;
 let bandY = 0;
 
-function _progress() {
-    const intensity = stateManager.getIntensity();
-    return Math.max(0, Math.min(1, (intensity - MIN_INTENSITY) / (MAX_INTENSITY - MIN_INTENSITY)));
-}
-
-function _lerp(from, to, amount) {
-    return from + (to - from) *amount;
-}
-
-function _randomBetween(min, max) {
-    return min + Math.random() * (max- min);
-}
 
 function _createCanvas() {
     const element = document.createElement('canvas');
@@ -68,27 +57,27 @@ function _applyClasses() {
     classes.toggle(VIGNETTE_CLASS, intensity >= SETTINGS.vignetteFrom);
 }
 
-function _drawLines(width, height, progress) {
-    const count = Math.round(_lerp(SETTINGS.linesAtLowest, SETTINGS.linesAtHighest, progress));
-    const maxAlpha = _lerp(SETTINGS.alphaAtLowest, SETTINGS.alphaAtHighest, progress);
+function _drawLines(width, height, amount) {
+    const count = Math.round(lerp(SETTINGS.linesAtLowest, SETTINGS.linesAtHighest, amount));
+    const maxAlpha = lerp(SETTINGS.alphaAtLowest, SETTINGS.alphaAtHighest, amount);
 
     for (let i = 0; i < count; i++) {
         const fullWidth = Math.random() < 0.4;
         const x = fullWidth ? 0 : Math.random() * width * 0.7;
-        const length = fullWidth ? width : _randomBetween(width * 0.1, width * 0.5);
+        const length = fullWidth ? width : randomBetween(width * 0.1, width * 0.5);
         const color = Math.random() < 0.6 ? LIGHT : DARK;
 
-        ctx.fillStyle = `rgba(${color}, ${_randomBetween(0.2, 1) * maxAlpha})`;
-        ctx.fillRect(x, Math.random() * height, length, _randomBetween(1, SETTINGS.maxLineHeight));
+        ctx.fillStyle = `rgba(${color}, ${randomBetween(0.2, 1) * maxAlpha})`;
+        ctx.fillRect(x, Math.random() * height, length, randomBetween(SETTINGS.minLineHeight, SETTINGS.maxLineHeight));
     }
 }
 
-function _drawBar(width, height, progress) {
-    const chance = _lerp(SETTINGS.barChanceAtLowest, SETTINGS.barChanceAtHighest, progress);
+function _drawBar(width, height, amount) {
+    const chance = lerp(SETTINGS.barChanceAtLowest, SETTINGS.barChanceAtHighest, amount);
     if (Math.random() >= chance) return;
 
-    const maxAlpha = _lerp(SETTINGS.alphaAtLowest, SETTINGS.alphaAtHighest, progress);
-    const barHeight = _randomBetween(8, SETTINGS.maxBarHeight);
+    const maxAlpha = lerp(SETTINGS.alphaAtLowest, SETTINGS.alphaAtHighest, amount);
+    const barHeight = randomBetween(SETTINGS.minBarHeight, SETTINGS.maxBarHeight);
     const y = Math.random() * height;
 
     ctx.fillStyle = `rgba(${LIGHT}, ${maxAlpha * 0.5})`;
@@ -118,11 +107,11 @@ function _drawDim(width, height) {
 function _draw(elapsed) {
     const width = canvas.width;
     const height = canvas.height;
-    const progress = _progress();
+    const amount = progress();
 
     ctx.clearRect(0, 0, width, height);
-    _drawLines(width, height, progress);
-    _drawBar(width, height, progress);
+    _drawLines(width, height, amount);
+    _drawBar(width, height, amount);
     if (stateManager.getIntensity() >= SETTINGS.bandFrom) _drawBand(width, height, elapsed);
     _drawDim(width, height);
 }

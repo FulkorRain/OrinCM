@@ -1,6 +1,7 @@
-import { stateManager, MIN_INTENSITY, MAX_INTENSITY, EVENT_INTENSITY_CHANGED, EVENT_INFECTION_CURED } from './state-manager.js';
+import { stateManager, EVENT_INTENSITY_CHANGED, EVENT_INFECTION_CURED } from './state-manager.js';
 import { isEffectsEnabled } from './targets.js';
 import { DIRECTOR_CONFIG, DIRECTOR_EFFECTS } from './effect-config.js';
+import { randomBetween, progress } from './effect-helpers.js';
 
 import { chaosText } from '../effects/chaos-text.js';
 import { corruptText } from '../effects/text-corruption.js';
@@ -51,21 +52,13 @@ const cooldownUntil = {};
 const burstTimers = {};
 const loadRolled = new Set();
 
-function _randomBetween(min, max) {
-    return min + Math.random() * (max - min);
-}
 
 function _pickFromRange(pair) {
-    return _randomBetween(pair[0], pair[1]);
-}
-
-function _progress() {
-    const intensity = stateManager.getIntensity();
-    return Math.max(0, Math.min(1, (intensity - MIN_INTENSITY) / (MAX_INTENSITY - MIN_INTENSITY)));
+    return randomBetween(pair[0], pair[1]);
 }
 
 function _chanceFor(entry) {
-    const base = DIRECTOR_CONFIG.chanceAtLowest + _progress() * (DIRECTOR_CONFIG.chanceAtHighest - DIRECTOR_CONFIG.chanceAtLowest);
+    const base = DIRECTOR_CONFIG.chanceAtLowest + progress() * (DIRECTOR_CONFIG.chanceAtHighest - DIRECTOR_CONFIG.chanceAtLowest);
     const weight = entry.settings.weight ?? 1;
     return Math.min(1, base * weight);
 }
@@ -201,21 +194,21 @@ function _tick() {
         console.error('Director tick failed', error);
     }
 
-    _scheduleTick(_randomBetween(DIRECTOR_CONFIG.tickMinMs, DIRECTOR_CONFIG.tickMaxMs));
+    _scheduleTick(randomBetween(DIRECTOR_CONFIG.tickMinMs, DIRECTOR_CONFIG.tickMaxMs));
 }
 
 function startDirector() {
     if (running) return;
     running = true;
 
-    quietUntil = performance.now() + _randomBetween(DIRECTOR_CONFIG.startDelayMinMs, DIRECTOR_CONFIG.startDelayMaxMs);
+    quietUntil = performance.now() + randomBetween(DIRECTOR_CONFIG.startDelayMinMs, DIRECTOR_CONFIG.startDelayMaxMs);
     if (isEffectsEnabled() && stateManager.getIntensity() > 0) {
         const skipped = _getSkipped();
         _syncPermanent(skipped);
         _syncAmbient(skipped);
         _syncLoad(skipped);
     }
-    _scheduleTick(_randomBetween(DIRECTOR_CONFIG.tickMinMs, DIRECTOR_CONFIG.tickMaxMs));
+    _scheduleTick(randomBetween(DIRECTOR_CONFIG.tickMinMs, DIRECTOR_CONFIG.tickMaxMs));
 }
 
 function stopDirector() {

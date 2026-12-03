@@ -1,5 +1,6 @@
 import { linkCorruption } from "./effects/link-corruption.js";
 import { getPristineText } from "./managers/targets.js";
+import { LINK_CORRUPTION } from "./managers/effect-config.js";
 import { addToCart, formatPrice } from "./cart.js";
 
 
@@ -66,7 +67,7 @@ const tabContentElement = document.getElementById("tab-content");
 const productActionsElement = document.getElementById("product-actions");
 const bannerImageElement = document.getElementById("banner-image");
 
-const CORRUPTABLE_SELECTOR = ".corruptable-text";
+const CORRUPTABLE_SELECTOR = LINK_CORRUPTION.selector;
 
 if (!tabContentElement || !productActionsElement || !bannerImageElement) {
     console.warn("One or more tab-system elements are missing");
@@ -135,7 +136,7 @@ function renderTab(tabId) {
     });
 }
 
-function lockCorruptableSizes() {
+function _lockCorruptableSizes() {
     tabContentElement.querySelectorAll(CORRUPTABLE_SELECTOR).forEach(el => {
         const textNode = [...el.childNodes].find(node => node.nodeType === Node.TEXT_NODE);
         if (!textNode) return;
@@ -149,9 +150,16 @@ function lockCorruptableSizes() {
         const rect = probe.getBoundingClientRect();
         probe.remove();
 
+        if (rect.width === 0) return;
+
         el.style.width = `${rect.width}px`;
         el.style.height = `${rect.height}px`;
     });
+}
+
+function startCorruptableLink() {
+    _lockCorruptableSizes();
+    linkCorruption.start();
 }
 
 tabButtons.forEach(btn => {
@@ -170,6 +178,11 @@ if (tabContentElement) {
     linkCorruption();
 }
 
-document.fonts.ready.then(lockCorruptableSizes);
+document.fonts.ready.then(startCorruptableLink);
 
-window.addEventListener("resize", lockCorruptableSizes);
+let resizeTimer = null;
+
+window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(lockCorruptableSizes, 200);
+});

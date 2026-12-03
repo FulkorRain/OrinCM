@@ -1,16 +1,13 @@
 import { stateManager, MAX_INTENSITY, EVENT_INTENSITY_CHANGED, EVENT_INFECTION_CURED } from '../managers/state-manager.js';
 import { getTextTargets, showRestingText, pickRandom, isEffectsEnabled } from '../managers/targets.js';
 import { MESSAGE_SWAP as SETTINGS } from '../managers/effect-config.js';
+import { randomBetween } from '../managers/effect-helpers.js';
 
 const EFFECT_ID = 'message-swap';
 
 let isActive = false;
 let endTimer = null;
 let targets = [];
-
-function _randomBetween(min, max) {
-    return min + Math.random() * (max - min);
-}
 
 function _getCount() {
     const intensity = stateManager.getIntensity();
@@ -67,7 +64,7 @@ function start(root) {
     });
 
     isActive = true;
-    endTimer = setTimeout(() => stop({ notify: true }), _randomBetween(SETTINGS.showMinMs, SETTINGS.showMaxMs));
+    endTimer = setTimeout(() => stop({ notify: true }), randomBetween(SETTINGS.showMinMs, SETTINGS.showMaxMs));
     return true;
 }
 

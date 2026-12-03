@@ -1,4 +1,4 @@
-import {LOGGING} from './effect-config.js';
+import { LOGGING } from './effect-config.js';
 
 const MIN_INTENSITY = 1;
 const MAX_INTENSITY = 10;
@@ -38,12 +38,12 @@ function _storageRemove(key) {
     }
 }
 
-function _emit(name, detail= {}) {
+function _emit(name, detail = {}) {
     if (name === EVENT_INTENSITY_CHANGED && LOGGING.logLevelChanges) {
         const note = detail.suppressed ? ' (suppressed by Inspect, a reload brings it back)' : detail.intensity === CURED_INTENSITY ? ' (cured) ' : '';
         console.log(`[effects] level ${detail.previous} -> ${detail.intensity}${note}`);
     }
-    document.dispatchEvent(new CustomEvent(name, {detail}));
+    document.dispatchEvent(new CustomEvent(name, { detail }));
 }
 
 function _clamp(value) {
@@ -63,7 +63,7 @@ function _readCured() {
 function _getPageId() {
     const fromBody = document.body ? document.body.dataset.pageId : undefined;
     if (fromBody) return fromBody;
-    const path = location.pathname.replace(/index\.html$/, '').replace(/\/+$/, '');
+    const path = location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '').replace(/^\/+|\/+$/g, '');
     return path || DEFAULT_PAGE_ID;
 }
 
@@ -78,7 +78,7 @@ function _loadAllEffects() {
 
 function _saveAllEffects(all) {
     _storageSet(EFFECTS_KEY, JSON.stringify(all));
-} 
+}
 
 const stateManager = (() => {
     let intensity = _readStoredIntensity();
@@ -95,7 +95,7 @@ const stateManager = (() => {
         const previous = intensity;
         intensity = next;
         _storageSet(STORAGE_KEY, intensity);
-        _emit(EVENT_INTENSITY_CHANGED, {intensity, previous, suppressed: false});
+        _emit(EVENT_INTENSITY_CHANGED, { intensity, previous, suppressed: false });
     }
 
     window.addEventListener('storage', (event) => {
@@ -105,7 +105,7 @@ const stateManager = (() => {
             const previous = intensity;
             intensity = _readStoredIntensity();
             if (!suppressed && intensity !== previous) {
-                _emit (EVENT_INTENSITY_CHANGED, {intensity, previous, suppressed: false});
+                _emit(EVENT_INTENSITY_CHANGED, { intensity, previous, suppressed: false });
             }
         } else if (event.key === EFFECTS_KEY && event.newValue === null && !suppressed) {
             _emit(EVENT_INFECTION_CURED);
@@ -113,7 +113,7 @@ const stateManager = (() => {
     });
 
     return {
-        getIntensity () {
+        getIntensity() {
             return suppressed ? 0 : intensity;
         },
         getStoredIntensity() {
@@ -138,7 +138,7 @@ const stateManager = (() => {
             _setIntensity(value);
         },
         increaseIntensity() {
-            _setIntensity(intensity + 1); 
+            _setIntensity(intensity + 1);
         },
         decreaseIntensity() {
             if (intensity === START_INTENSITY) return;
@@ -148,7 +148,7 @@ const stateManager = (() => {
             if (suppressed) return;
             const previous = intensity;
             suppressed = true;
-            _emit (EVENT_INTENSITY_CHANGED,{intensity: 0, previous, suppressed: true});
+            _emit(EVENT_INTENSITY_CHANGED, { intensity: 0, previous, suppressed: true });
         },
         cure() {
             if (suppressed) return;
@@ -161,7 +161,7 @@ const stateManager = (() => {
 
             intensity = CURED_INTENSITY;
             _storageSet(STORAGE_KEY, intensity);
-            _emit(EVENT_INTENSITY_CHANGED, {intensity, previous, suppressed: false});
+            _emit(EVENT_INTENSITY_CHANGED, { intensity, previous, suppressed: false });
         },
         saveEffectState(effectId, data) {
             if (suppressed || intensity === START_INTENSITY) return;
@@ -189,7 +189,7 @@ const stateManager = (() => {
             return !!page && Object.hasOwn(page, effectId);
         }
     }
-   
+
 })();
 
-export {stateManager, MIN_INTENSITY, MAX_INTENSITY, CURED_INTENSITY, EVENT_INTENSITY_CHANGED, EVENT_INFECTION_CURED};
+export { stateManager, MIN_INTENSITY, MAX_INTENSITY, CURED_INTENSITY, EVENT_INTENSITY_CHANGED, EVENT_INFECTION_CURED };

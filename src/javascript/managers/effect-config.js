@@ -71,12 +71,14 @@ export const FLICKER = {
     frameMs: 70,
     linesAtLowest: 6,
     linesAtHighest: 45,
-    maxLineHeight: 0.5,
+    minLineHeight: 0.5,
+    maxLineHeight: 1,
     alphaAtLowest: 0.12,
     alphaAtHighest: 0.4,
     barChanceAtLowest: 0.04,
     barChanceAtHighest: 0.3,
-    maxBarHeight: 5,
+    minBarHeight: 5,
+    maxBarHeight: 8,
     dimChance: 0.1,
     dimMax: 0.12,
     bandHeight: 60,
@@ -88,28 +90,37 @@ export const FLICKER = {
 export const SCREEN_SHAKE = {
     minIntensity: 1,
     targets: ['#app', 'main'],
-    stepMs: 80,
-    amplitudeAtLowest: 1,
-    amplitudeAtHighest: 3,
-    ghostCount: 9,
-    ghostOpacity: 0.8,
-    ghostSpread: 4,
+    stepMs: 100,
+    amplitudeAtLowest: 0.15,
+    amplitudeAtHighest: 0.9,
+    ghostCount: 6,
+    ghostOpacity: 0.5,
+    ghostSpread: 20,
 };
 
 export const IMAGE_WARP = {
     minIntensity: 1,
     maxImages: 1,
-    intervalAtLowestMs: 2500,
-    intervalAtHighestMs: 200,
     warpSeconds: 0.3,
-    resetSeconds: 0.4,
-    scaleX: 0.06,
-    scaleY: 0.08,
-    skewX: 6,
-    skewY: 3,
-    hue: 20,
-    blur: 2,
-    saturate: 0.5
+    resetSeconds: 0.5,
+    waveAtLowest: 2,
+    waveAtHighest: 18,
+    waveLength: 60,
+    waveSpeed: 6,
+    waveJitter: 0.08,
+    jitterMs: 70,
+    stripHeight: 3,
+    maxPixelRatio: 1,
+    colorAtLowest: 0,
+    colorAtHighest: 1,
+    colorSpeed: 5,
+    hue: 25,
+    blur: 1.5,
+    saturate: 0.6,
+    episodeAtLowestMs: [400, 900],
+    episodeAtHighestMs: [5000, 9000],
+    gapAtLowestMs: [3000, 7000],
+    gapAtHighestMs: [300, 800],
 };
 
 export const SCREEN_DECAY = {
@@ -131,7 +142,7 @@ export const SCREEN_DECAY = {
 
 export const PERMANENT_DISSOLVE = {
     minIntensity: 2,
-    imageSrc: '/images/index_banner.png',
+    imageSrc: '/images/mall_background.png',
     maxCoverage: 0.2,
     coverageCurve: 2,
     secondsForFullScreen: 10,
@@ -222,14 +233,23 @@ export const BAIT = {
 export const BANNER = {
     selector: '[data-banner]',
     stageClass: 'banner-ad__stage',
-    specialSrc: '/images/special.png',
     corruptSuffix: '-corrupt',
+    normalSrcs: [
+        '/images/banner-1.png',
+        '/images/banner-2.png',
+        '/images/banner-3.png',
+        '/images/banner-4.png',
+        '/images/banner-5.png',
+    ],
+    specialSrcs: [
+        '/images/special.png',
+    ],
 }
 
 export const BANNER_CORRUPTION = {
     minIntensity: 1,
     corruptChanceAtLowest: 0.05,
-    corruptChanceAthighest: 0.7,
+    corruptChanceAtHighest: 0.7,
     specialChanceAtLowest: 0.05,
     specialChanceAtHighest: 0.3,
     rollWindowMs: 5000,
@@ -309,7 +329,7 @@ export const JUMP_PAGES = {
 
 
 export const MASTER_SWITCH = {
-    enabled: true, // ON & OFF SWITCH
+    enabled: false, // ON & OFF SWITCH
     allowUrlOverride: true,
     urlParam: 'effects',
     rememberFor: 'session'

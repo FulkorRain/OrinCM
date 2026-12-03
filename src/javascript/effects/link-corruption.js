@@ -1,6 +1,7 @@
 import {stateManager, EVENT_INTENSITY_CHANGED, EVENT_INFECTION_CURED} from '../managers/state-manager.js';
 import {getTextTargets, getRestingText, showRestingText, pickRandom, isEffectsEnabled} from '../managers/targets.js';
 import { LINK_CORRUPTION as SETTINGS } from '../managers/effect-config.js';
+import { randomBetween } from '../managers/effect-helpers.js';
 
 const GLYPHS = [...new Set([...SETTINGS.glitchChars].filter(char => !/\s/.test(char)))];
 
@@ -10,9 +11,6 @@ let cycleTimer = null;
 let targets = [];
 
 
-function _randomBetween(min, max) {
-    return min + Math.random() * (max - min);
-}
 
 function _randomGlyph() {
     return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
@@ -58,7 +56,14 @@ function _restoreTargets() {
 }
 
 function _schedulePause() {
-    cycleTimer = setTimeout(_startBurst, _randomBetween(SETTINGS.pauseMinMs, SETTINGS.pauseMaxMs));
+    cycleTimer = setTimeout(() => {
+        try {
+            _startBurst();
+        } catch (error) {
+            console.error('Link corruption burst failed', error);
+            if (isActive) _schedulePause();
+        }
+    }, randomBetween(SETTINGS.pauseMinMs, SETTINGS.pauseMaxMs));
 }
 
 function _startBurst() {
@@ -71,7 +76,7 @@ function _startBurst() {
 
     _tick();
     tickTimer = setInterval(_tick, SETTINGS.tickMs);
-    cycleTimer = setTimeout(_endBurst, _randomBetween(SETTINGS.burstMinMs, SETTINGS.burstMaxMs));
+    cycleTimer = setTimeout(_endBurst, randomBetween(SETTINGS.burstMinMs, SETTINGS.burstMaxMs));
 }
 
 function _endBurst() {
@@ -116,5 +121,9 @@ document.addEventListener(EVENT_INFECTION_CURED, stop);
 document.addEventListener(EVENT_INTENSITY_CHANGED, (event) => {
     if (event.detail.suppressed) stop();
 });
+
+linkCorruption.start = start;
+linkCorruption.stop = stop;
+linkCorruption.isActive = () => isActive;
 
 export {linkCorruption};

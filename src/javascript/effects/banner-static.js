@@ -3,16 +3,13 @@ import {stateManager, MIN_INTENSITY, MAX_INTENSITY, EVENT_INTENSITY_CHANGED, EVE
 import { isEffectsEnabled } from '../managers/targets.js';
 import { getBannerTargets } from '../managers/banner-manager.js';
 import { BANNER_STATIC as SETTINGS} from '../managers/effect-config.js';
+import { randomBetween } from '../managers/effect-helpers.js';
 
 const EFFECT_ID = 'banner-static';
 
 let isActive = false;
 let frameTimer = null;
 let overlays = [];
-
-function _randomBetween(min, max) {
-    return min + Math.random() * (max- min);
-}
 
 function _getAlpha() {
     const intensity = stateManager.getIntensity();
@@ -50,7 +47,7 @@ function _drawFrame(overlay) {
     }
 
     if (Math.random() < SETTINGS.tearChance) {
-        const bandHeight = Math.max(1, Math.round(height * _randomBetween(SETTINGS.tearMinFraction, SETTINGS.tearMaxFraction)));
+        const bandHeight = Math.max(1, Math.round(height * randomBetween(SETTINGS.tearMinFraction, SETTINGS.tearMaxFraction)));
         const top = Math.floor(Math.random() * Math.max(1, height - bandHeight));
         for (let y = top; y < Math.min(height, top + bandHeight); y++) {
             for (let x = 0; x < width; x++) {

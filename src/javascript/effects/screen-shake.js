@@ -1,6 +1,7 @@
-import { stateManager, MIN_INTENSITY, MAX_INTENSITY, EVENT_INTENSITY_CHANGED, EVENT_INFECTION_CURED } from '../managers/state-manager.js';
+import { stateManager, EVENT_INTENSITY_CHANGED, EVENT_INFECTION_CURED } from '../managers/state-manager.js';
 import { isEffectsEnabled } from '../managers/targets.js';
 import { SCREEN_SHAKE as SETTINGS } from '../managers/effect-config.js';
+import { progress } from '../managers/effect-helpers.js';
 
 const EFFECT_ID = 'screen-shake';
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -16,10 +17,6 @@ let current = { x: 0, y: 0 };
 let previousTransform = '';
 let previousFilter = '';
 
-function _progress() {
-    const intensity = stateManager.getIntensity();
-    return Math.max(0, Math.min(1, (intensity - MIN_INTENSITY) / (MAX_INTENSITY - MIN_INTENSITY)));
-}
 
 function _findTarget() {
     for (const selector of SETTINGS.targets) {
@@ -30,7 +27,7 @@ function _findTarget() {
 }
 
 function _getAmplitude() {
-    return SETTINGS.amplitudeAtLowest + _progress() * (SETTINGS.amplitudeAtHighest - SETTINGS.amplitudeAtLowest);
+    return SETTINGS.amplitudeAtLowest + progress() * (SETTINGS.amplitudeAtHighest - SETTINGS.amplitudeAtLowest);
 }
 
 function _svgNode(name, attributes = {}) {

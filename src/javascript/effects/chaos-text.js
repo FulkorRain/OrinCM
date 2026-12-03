@@ -3,7 +3,7 @@ import {getTextTargets, getRestingText, showRestingText, pickRandom, isEffectsEn
 import {CHAOS_TEXT as SETTINGS} from '../managers/effect-config.js';
 
 const EFFECT_ID = 'chaos-text';
-const GLYPHS = [...SETTINGS.glitchChars];
+const GLYPHS = [...new Set([...SETTINGS.glitchChars].filter(char => !/\s/.test(char)))];
 
 let isActive = false;
 let tickTimer = null;
@@ -47,6 +47,8 @@ function stop ({notify = false} = {}) {
 
     clearInterval(tickTimer);
     clearTimeout(endTimer);
+    tickTimer = null;
+    endTimer = null;
 
     targets.forEach(node => {
         if (node.isConnected) showRestingText(node);
