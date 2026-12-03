@@ -143,5 +143,8 @@ p {
     font-weight: 400;
     font-style: normal;
     margin-left: 150px;
-    font-size: 80px;
+}
+
+#music-player {
+    cursor: pointer;
 }

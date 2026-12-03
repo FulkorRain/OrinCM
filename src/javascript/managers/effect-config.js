@@ -141,8 +141,8 @@ export const SCREEN_DECAY = {
 };
 
 export const PERMANENT_DISSOLVE = {
-    minIntensity: 2,
-    imageSrc: '/images/mall_background.png',
+    minIntensity: 8,
+    imageSrc: new URL('../../assets/images/index_banner.png', import.meta.url).href,
     maxCoverage: 0.2,
     coverageCurve: 2,
     secondsForFullScreen: 10,

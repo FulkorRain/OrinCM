@@ -8,8 +8,11 @@
     <link href="https://fonts.cdnfonts.com/css/bookman-old-style" rel="stylesheet">
     <script src = "../javascript/news.js" defer></script>
     <script src = "../javascript/global-lightbox.js" defer></script>
+    <script type="module" src="../javascript/news-timeline.js"></script>
+    <script type="module" src="../javascript/news-golem.js"></script>
     <script type="module" src="../javascript/managers/effect-boot.js"></script>
     <title>News</title>
+    <script type="module" src="../javascript/haven-popup.js"></script>
 </head>
 <body data-page-id="news">
 
@@ -40,7 +43,7 @@
                     <h6>Published May 01, 2000</h6>
                 <div class = "paragraphs">
                     <!-- EDITABLE -->
-                    <p>Today marks the fourth straight month of intense flooding across Alberta and northern Montana, and most of Hartshorn Creek has now been evacuated.</p>
+                    <p>Today marks the fourth straight month of intense flooding across Alberta and northern Montana, and most of Hartsorn Creek has now been evacuated.</p>
                     <p>RCMP are aiding efforts to locate remaining residents after the body of Marge Deckland was discovered by police in her basement last Wednesday. She was featured in our obituary section.</p>
 
                     <p>“It’s urgent people find a way to higher ground,” said RCMP officer Marsh, “whether that be the facilities available in Banff and Lake Louise or South into Waterton.”</p>
@@ -53,6 +56,35 @@
                 </div>
                 </div>
             </div> 
+
+            <div id = "mall-opening-content" class = "content-page" style = "display: none;">
+                <div class = "main-text">
+                    <h1>Myriad Mall Grand Opening</h1>
+                    <h6>Published January 4, 2000</h6>
+                <div class = "paragraphs">
+                    <p>For those of us with the shopping bug, this weekend promises to be a real treat as an extravagant and long anticipated new shopping complex throws open its doors. And our own Vicky Byatt was allowed inside to take an exclusive early peek.</p>
+                    <p>We were immediately struck by the sense of grandeur before we even stepped through the concrete arch of Myriad Mall’s spacious entryway. Futurist and classical touches are cohesively modernized with vibrant colour, much of this the brainchild of Dorian Stader, popular architect of Nu Frontiers in a partnership with Hartsorn Creek’s own Ogdoad Industrial. And we were told an emphasis has been placed on ease of maintenance so that these colourful spaces can look vibrant for many years to come.</p>
+                    <p>Inside we were soon surrounded by a cornucopia (or dare we say “myriad”?) of delightful retail outlets, with plans for an indoor pool and mini-golf course in phase two, but we headed straight to the food court where a variety of culinary options awaited. The only hiccup was that somebody seemed to have burnt the popcorn and the acrid smell diminished our appetites a little. Also we couldn’t seem to locate any of the servers. But with the chaotic scheduling of a project like this such things are expected as new staff get trained, and when the kinks are worked out we’re excited to try the mini-churros at the mall’s Mexican restaurant Casa de Samba.</p>
+                    <p>So come on down this weekend, grab an afternoon snack, and indulge in a bit of retail therapy. (I know we will!) And by the way, a few spaces are still left for any vendors who might want to consider applying through the official mall website, though we were told spots are being claimed fast. And expect further updates here at the Gazette as soon as Vicky’s allowed at those mini-churros.</p>
+                    <p>Nu Frontiers had planned to hold their grand opening this past weekend to ring in the new millennium, and various unexpected delays and some last-minute artistic perfectionism might have thrown a few flies into that ointment but the mood was high when we dropped by. It seemed everyone involved with Myriad Mall’s extensive construction knew that they’d been part of something truly special, guaranteed to put Hartsorn Creek on the map.</p>
+                </div>
+                </div>
+            </div>
+
+            <div id = "mall-advert-content" class = "content-page" style = "display: none;">
+                <div class = "main-text">
+                    <h1>Advertorial: Myriad Mall</h1>
+                    <h6>Published February 14, 1998</h6>
+                <div class = "paragraphs">
+                    <p>A new community shopping centre is scheduled to open its doors early next year, and a number of exciting and trendy brand-name stores already have plans to take advantage of this exciting opportunity.</p>
+                    <p>We at the Gazette are pleased to let you know that you can add your own business to the list by filling out a lease application at the link below:<br>
+<a href="./nuhorizons.html">[mall website]</a></p>
+                    <p>Myriad Mall is a joint venture of Nu Frontiers and Ogdoad Industrial and will boast over <span class="glitch-number" data-no-effects>▓▓▓,▓▓▓</span> square feet of shops and amenities.</p>
+                    <p>We’ll surely be covering Myriad Mall again as construction is completed, and we look forward to seeing you (and your local businesses) there!</p>
+                    <p>This article is paid content in partnership with Nu Frontiers</p>
+                </div>
+                </div>
+            </div>
 
             <div id = "kneeling-hub-content" class = "content-page" style = "display: none;">
                 <div class = "main-text">
@@ -109,44 +141,44 @@
 
 <div id = "obituary-content" class = "content-page" style = "display: none;">
   <div class = "obituary-container">
-    <div class = "obituary-head">
+    <div class = "obituary-head obit-marge">
         <img src = "#" width = 100px height = 100px>
         <div class = "obituary-head-text">
             <h1>Obituaries : Marge Deckland</h1>
             <h3>Published April 27, 2000</h3>
         </div>
     </div>
-    <div class = "obituary-body">
+    <div class = "obituary-body obit-marge">
         <p>Marge Deckland (born February 02, 1958) was discovered by police yesterday in her basement apartment.</p>
         <p>The precise date and circumstances of her death are not publicly known currently, but she is now the 97th recorded victim of the flooding and evacuation.</p>
         <p>Marge leaves behind a brother and niece, and many friends from the Reader’s Club who intent to carry on the torch of literacy and wish to extend their heartfelt condolences to the family at this time.</p>
     </div>
 
-    <div class = "obituary-head">
-        <img src = "#" width = 100px height = 100px>
-        <div class = "obituary-head-text">
-            <h1>Obituary : Amber Stader</h1>
-            <h3>Published March 08, 2000</h3>
-        </div>
-    </div>
-    <div class = "obituary-body">
-        <p>Amber Stader (born May 19, 1980) passed away this morning after a long battle with spinal cancer.</p>
-        <p>Her father Dorian, recent beneficiary of a large contract payout earlier this year after his much anticipated Myriad Mall project was devastatingly cancelled days before opening due to the extreme flooding, has pledged he will continue funding cancer research as a legacy to his daughter’s memory.</p>
-        <p>“She was a special girl,” says Dorian. “Anyone who met her would agree she was one in a million.”</p>
-        <p>Amber had hoped to go into journalism before her illness had put these dreams out of reach, and she was known to encourage others to chase their own passions on her behalf.</p>
-        <p>In Amber’s own words: “Our future is never set in stone.”</p>
-    </div>
-
-    <div class = "obituary-head">
+    <div class = "obituary-head obit-victoria" hidden>
         <img src = "#" width = 100px height = 100px>
         <div class = "obituary-head-text">
             <h1>Obituary: Victoria Byatt</h1>
             <h3>Published March 23, 2000</h3>
         </div>
     </div>
-    <div class = "obituary-body">
+    <div class = "obituary-body obit-victoria" hidden>
         <p>Police have identified the body of Victoria Byatt after a lengthy search. She was discovered on the Waxwing Basin ‘chipping sparrow’ hiking path wearing her signature trench coat and high heels, a deadly and puzzling choice for such adverse weather conditions.</p>
         <p>‘Vicky’ had worked right here at the Gazette up until January of this year, and her incisive brand of hard-hitting journalism will be dearly missed by our staff and subscribers alike, yet we hope this closure will grant some semblance of peace to her friends and family after weeks of painful speculation.</p>
+    </div>
+
+    <div class = "obituary-head">
+        <img src = "#" width = 100px height = 100px>
+        <div class = "obituary-head-text">
+            <h1>Obituary : Amber Stader</h1>
+            <h3 class="timeline-text" data-alt="Published January 31, 2000" data-no-effects>Published March 08, 2000</h3>
+        </div>
+    </div>
+    <div class = "obituary-body">
+        <p>Amber Stader (born May 19, 1980) passed away this morning after a long battle with spinal cancer.</p>
+        <p class="timeline-text" data-alt="Her father Dorian, architect of the recently opened Myriad Mall, has pledged to continue funding cancer research as a legacy to his daughter’s memory." data-no-effects>Her father Dorian, recent beneficiary of a large contract payout earlier this year after his much anticipated Myriad Mall project was devastatingly cancelled days before opening due to the extreme flooding, has pledged he will continue funding cancer research as a legacy to his daughter’s memory.</p>
+        <p>“She was a special girl,” says Dorian. “Anyone who met her would agree she was one in a million.”</p>
+        <p>Amber had hoped to go into journalism before her illness had put these dreams out of reach, and she was known to encourage others to chase their own passions on her behalf.</p>
+        <p>In Amber’s own words: “Our future is never set in stone.”</p>
     </div>
   </div>
 </div>

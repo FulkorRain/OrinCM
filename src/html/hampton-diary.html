@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hampton's Haven</title>
     <link rel="stylesheet" href="../styles/hampton-diary.css">
-    <script src="../javascript/overlay.js" defer></script>
-    <script src="../javascript/diary.js" defer></script>
+    <script type="module" src="../javascript/overlay.js"></script>
+    <script type="module" src="../javascript/haven-rat.js"></script>
+    <script type="module" src="../javascript/diary.js"></script>
+    <script type="module" src="../javascript/haven-scare.js"></script>
     <script type="module" src="../javascript/managers/effect-boot.js"></script>
     <style>
         /* OVERLAY STYLES */
@@ -69,12 +71,19 @@
         }
         /* OVERLAY STYLES */
     </style>
+    <script type="module" src="../javascript/haven-popup.js"></script>
 </head>
 <body class="no-scroll" data-page-id="hampton-diary">
 
     <section id="modular-overlay" data-version="v1">
         <h1>HAMPTON'S HAVEN</h1>
-        <img src="image_edc4fb.png" alt="Rathere" class="overlay-img">
+        <div class="rat-track" data-no-effects>
+            <div class="rat-runner" data-pose="dance">
+                <img src="../assets/images/rat_dance.gif" alt="Hampton the rat dancing" class="rat-pose rat-pose-dance">
+                <img src="../assets/images/rat_run_left.gif" alt="" class="rat-pose rat-pose-left">
+                <img src="../assets/images/rat_run_right.gif" alt="" class="rat-pose rat-pose-right">
+            </div>
+        </div>
         <!-- EDITABLE -->
         <p class="overlay-text">
             MY NAME IS MONA AND THIS IS A WEBSITE MY UNCLE HELPED ME MAKE FOR MY PET RAT HAMPTON WHO IS THE BEST RAT IN THE WORLD WIDE WEB!!!
@@ -88,13 +97,17 @@
                 <a href="#" class="sidebar-btn" data-target="home-content">The Rat King</a>
                 <a href="#" class="sidebar-btn" data-target="egypt-content">Egypt Project</a>
                 <a href="#" class="sidebar-btn" data-target="prehistoric-content">Pre History<br>Project</a>
-                <a href="#" class="sidebar-btn">My Doll<br>Collection</a>
+                <a href="#" class="sidebar-btn" data-target="doll-content">My Doll<br>Collection</a>
             </div>
 
             <div class="main-content">
                 <div class="header-section">
                     <h1>Hampton's Haven</h1>
-                    <img src="#" alt="Dancing Rat" class="rat-gif">
+                    <img src="../assets/images/rat_dance.gif" alt="Dancing Rat" class="rat-gif">
+                </div>
+
+                <div id = "petrol-content" class = "content-page" style = "display: none;" data-no-effects>
+                    <p>I've gone to see the Petrol Man. He's taken all my dolls away.</p>
                 </div>
 
                 <!-- EDITABLE -->
@@ -126,6 +139,16 @@
                     <p>When mommy took me to the dinosaur museum I also had dreams after that they were made alive again, but that dream didn’t scare me because I like dinosaurs and I know they like me back.</p>
                     <a href = "#"><img src = "../assets/images/hampton_diary_dino.gif" height = "300px" width="300px"></a>
                     <p>I’m am so excited to visit my uncle and his friend and see the spiral fossils :)</p>
+                </div>
+                <!-- EDITABLE -->
+                <div id = "doll-content" class = "content-page" style = "display: none;">
+                    <div class = "doll-shelf">
+                        <img src = "../assets/images/Doll1.gif">
+                        <img src = "../assets/images/Doll2.gif">
+                        <img src = "../assets/images/Doll3.gif">
+                        <img src = "../assets/images/Doll4.gif">
+                        <img src = "../assets/images/Doll5.gif">
+                    </div>
                 </div>
 
                 <div class="footer-section">

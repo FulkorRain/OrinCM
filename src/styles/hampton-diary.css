@@ -63,7 +63,7 @@ body {
         }
 
         .rat-gif {
-            width: 80px;
+            width: 120px;
             height: auto;
         }
 
@@ -113,3 +113,60 @@ body {
         .bottom-nav a:visited {
             color: magenta;
         }
+        
+        .doll-shelf {
+            margin-top: 100px;
+            border-bottom: solid 10px #7f3f0c;
+            display: inline-block;
+        }
+        #doll-content {
+            text-align: center;
+        }
+
+body #modular-overlay {
+    justify-content: safe center;
+    overflow-y: auto;
+}
+
+.header-section {
+    flex-wrap: wrap;
+}
+
+.rat-track {
+    --rat-width: clamp(120px, 24vh, 200px);
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    height: calc(var(--rat-width) * 0.77);
+    margin-bottom: 20px;
+}
+
+.rat-runner {
+    position: absolute;
+    top: 0;
+    left: calc(50% - var(--rat-width) / 2);
+    width: var(--rat-width);
+    height: 100%;
+}
+
+.rat-pose {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    visibility: hidden;
+}
+
+.rat-pose-dance {
+    top: calc(var(--rat-width) * -0.096);
+}
+
+.rat-pose-left,
+.rat-pose-right {
+    top: calc(var(--rat-width) * 0.344);
+}
+
+.rat-runner[data-pose="dance"] .rat-pose-dance,
+.rat-runner[data-pose="left"] .rat-pose-left,
+.rat-runner[data-pose="right"] .rat-pose-right {
+    visibility: visible;
+}

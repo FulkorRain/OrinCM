@@ -18,6 +18,20 @@ body {
 
 
 
+.header-container {
+    position: relative;
+}
+
+.header-container .news-golem {
+    position: absolute;
+    width: auto;
+    margin: 0;
+    border: 0;
+    transform: translateX(-50%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 99%);
+    mask-image: linear-gradient(to bottom, #000 82%, transparent 99%);
+}
+
 .left-sidebar,
 .right-sidebar {
     width: 200px;
@@ -154,9 +168,25 @@ main {
     margin-bottom: 35px;
 }
 
-.obituary-body+.obituary-head {
+.obituary-body:not([hidden]) ~ .obituary-head {
     border-top: 1px solid black;
     padding-top: 25px;
+}
+
+.obituary-head[hidden],
+.obituary-body[hidden] {
+    display: none;
+}
+
+.glitch-number {
+    display: inline-block;
+    min-width: 7ch;
+    font-family: monospace;
+}
+
+.timeline-glitch {
+    transform: translateX(2px);
+    text-shadow: -2px 0 rgba(255, 0, 0, 0.6), 2px 0 rgba(0, 0, 255, 0.6);
 }
 
 .obituary-body p {
@@ -171,10 +201,6 @@ main {
 
     main {
         order: -1;
-    }
-
-    .header-container {
-        height: 15vh;
     }
 
     .left-sidebar,
