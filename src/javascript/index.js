@@ -115,7 +115,7 @@ function renderTab(tabId) {
     }
 
     tabContentElement.innerHTML = tab.articleHTML;
-    lockCorruptableSizes();
+    _lockCorruptableSizes();
     productActionsElement.innerHTML = tab.products.length ? tab.products.map(p =>
         `
         <button type="button" class="mailing-list-button product-add-btn" data-product-id="${p.id}">

@@ -7,6 +7,7 @@ const FIRST_SCARE_URL = './404pages/diary-jumpscare-404.html?to=obituaries';
 const SECOND_SCARE_URL = './404pages/jumpscare-404.html';
 const PLAIN_404_URL = './404pages/diary-404.html';
 const ARRIVAL_LEVEL = 1;
+const SECOND_ARRIVE_LEVEL = 8;
 
 let leaving = false;
 
@@ -59,6 +60,10 @@ document.querySelector('.navs').addEventListener('click', event => {
 
     const exits = readExits();
     saveExits(exits + 1);
+
+    if (exits === 1 && stateManager.getIntensity() <= 4 && stateManager.getIntensity() >= 1) {
+        stateManager.setIntensity(SECOND_ARRIVE_LEVEL);
+    }
     window.location.href = exits === 0 ? FIRST_SCARE_URL : SECOND_SCARE_URL;
 });
 

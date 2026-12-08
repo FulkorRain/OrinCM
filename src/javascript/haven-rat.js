@@ -1,5 +1,6 @@
 const DANCE_MS = 6440;
 const RUN_WIDTHS_PER_SECOND = 1.4;
+const RAT_SIDE_PADDING = 200;
 
 const track = document.querySelector('.rat-track');
 const rat = track.querySelector('.rat-runner');

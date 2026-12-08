@@ -5,6 +5,7 @@ import { HIGH_INFECTION } from './scare-settings.js';
 const GOLEM_SRC = new URL('../assets/images/golem_stalker.png', import.meta.url).href;
 const STORE_KEY = 'golem_news_golem';
 
+
 const APPROACH = [
     { height: 0.13, feet: 0.57 },
     { height: 0.18, feet: 0.60 },

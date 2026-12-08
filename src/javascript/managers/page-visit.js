@@ -1,6 +1,6 @@
 import { stateManager } from "./state-manager.js";
 import { isEffectsEnabled } from "./targets.js";
-import {ESCALATION, JUMP_PAGES} from './effect-config.js';
+import {ESCALATION} from './effect-config.js';
 
 const VISITS_KEY = 'golem_page_visits';
 
@@ -41,16 +41,6 @@ function _markJumped(pageId) {
     _saveVisits(all);
 }
 
-function _applyJump(pageId, jump, record) {
-    if (record.jumped) return;
-    _markJumped(pageId);
-
-    if (stateManager.isCured()) return;
-    if (jump.level > stateManager.getStoredIntensity()) {
-        stateManager.setIntensity(jump.level);
-    }
-}
-
 function _getChance(visits) {
     if (visits < 2) return 0;
     const chance = ESCALATION.startChance + (visits - 2) * ESCALATION.chanceGrowthPerVisit;
@@ -77,11 +67,9 @@ function runPageVisit() {
     if (!isEffectsEnabled()) return;
 
     const pageId = stateManager.getPageId();
-    const jump = JUMP_PAGES[pageId];
     const record = _recordVisit(pageId);
 
-    if (jump) _applyJump(pageId, jump, record);
-    else _rollForEscalation(record.visits);
+    _rollForEscalation(record.visits);
 }
 
 export {runPageVisit};

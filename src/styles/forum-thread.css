@@ -58,6 +58,9 @@ a:hover {
   align-items: center;
   width: 85%;
   position: relative;
+
+  --bulletin-normal-img: url("../../public/images/sadbulletin.png");
+  --bulletin-corrupt-img: url("../../public/images/corrupt-bulletin.png");
 }
 
 .search-container::after {
@@ -68,7 +71,7 @@ a:hover {
   height: 100%;
   transform: translateY(-50%);
   z-index: 2;
-  background-image: url("/images/sadbulletin.png");
+  background-image: var(--bulletin-normal-img);
   background-size: contain;
 
   background-repeat: no-repeat;
@@ -83,6 +86,10 @@ a:hover {
   opacity: 1;
   pointer-events: auto;
   cursor: not-allowed;
+}
+
+.search-container.is-active.is-corrupt::after {
+  background-image: var(--bulletin-corrupt-img);
 }
 
 #searchForm {

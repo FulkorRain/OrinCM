@@ -3,11 +3,8 @@
   --effects-scanline-gap: 2px;
   --effects-vignette-color: rgba(0, 0, 0, .85);
   --effects-vignette-clear: 50%;
-  --banner-bg: #1a1a1a;
-  --banner-ratio-leaderboard: 1920 / 640;
-  --banner-ratio-rectangle: 300 / 250;
-  --banner-width-leaderboard: 100%;
-  --banner-width-rectangle: 300px;
+  --banner-ratio: 1920 / 640;
+  --banner-width: 100%;
   --banner-spacing: 1.5rem;
 }
 
@@ -39,21 +36,14 @@ body.vignette::after {
   position: relative;
   display: block;
   width: 100%;
-  max-width: var(--banner-width-leaderboard);
-  aspect-ratio: var(--banner-ratio-leaderboard);
   margin: var(--banner-spacing) auto;
   overflow: hidden;
   background: var(--banner-bg);
 }
 
-.banner-ad--leaderboard {
-  max-width: var(--banner-width-leaderboard);
-  aspect-ratio: var(--banner-ratio-leaderboard);
-}
-
-.banner-ad--rectangle {
-  max-width: var(--banner-width-rectangle);
-  aspect-ratio: var(--banner-ratio-rectangle);
+.banner-ad {
+  max-width: var(--banner-width);
+  aspect-ratio: var(--banner-ratio);
 }
 
 .banner-ad a,

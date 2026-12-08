@@ -48,6 +48,7 @@ main {
     will-change: transform;
     pointer-events: none;
     z-index: 500;
+    visibility: hidden;
 }
 
 .figure-glitch {

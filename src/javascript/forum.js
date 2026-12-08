@@ -1,6 +1,5 @@
 import { EVENT_INFECTION_CURED, EVENT_INTENSITY_CHANGED, stateManager } from './managers/state-manager.js';
 
-// stateManager.setIntensity(2);
 const MIN_INTENSITY = 5;
 
 function getVisibleThreads() {
@@ -102,25 +101,6 @@ function buildPagination() {
 
 buildForumIndex();
 
-const search = document.querySelector(".search-container");
-const goButton = document.querySelector(".retro-button");
-const originalButtonText = goButton ? goButton.textContent : "GO";
 
-function updateSearchBlock() {
-  if (!search) return;
-
-  const blocked = stateManager.getIntensity() >= MIN_INTENSITY;
-
-  search.classList.toggle("is-active", blocked);
-  search.inert = blocked;
-  if (goButton) {
-    goButton.textContent = blocked ? "NO" : originalButtonText;
-  }
-}
-
-
-updateSearchBlock();
-document.addEventListener(EVENT_INFECTION_CURED, updateSearchBlock);
 document.addEventListener(EVENT_INFECTION_CURED,  buildForumIndex);
-document.addEventListener(EVENT_INTENSITY_CHANGED, updateSearchBlock);
 document.addEventListener(EVENT_INTENSITY_CHANGED, buildForumIndex);

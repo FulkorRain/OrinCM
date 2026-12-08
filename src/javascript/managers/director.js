@@ -13,7 +13,7 @@ import { screenDecay } from '../effects/screen-decay.js';
 import { dissolve } from '../effects/dissolve.js';
 import { messageSwap } from '../effects/message-swap.js';
 import { permanentDecay } from '../effects/permanent_decay.js';
-import { earwig } from '../effects/earwig.js';
+// import { earwig } from '../effects/earwig.js';
 import { bannerCorruption } from '../effects/banner-corruption.js';
 import { bannerSwitch } from '../effects/banner-switch.js';
 import { bannerSize } from '../effects/banner-size.js';
@@ -30,7 +30,7 @@ const registry = [];
     dissolve,
     messageSwap,
     permanentDecay,
-    earwig,
+    // earwig,
     bannerCorruption,
     bannerSwitch,
     bannerSize,

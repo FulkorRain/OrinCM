@@ -322,14 +322,9 @@ export const ESCALATION = {
     maxLevelFromVisits: 4,
 };
 
-export const JUMP_PAGES = {
-    'mall': {level: 1},
-    'jumpscare-404': {level: 8},
-};
-
 
 export const MASTER_SWITCH = {
-    enabled: false, // ON & OFF SWITCH
+    enabled: true, // ON & OFF SWITCH
     allowUrlOverride: true,
     urlParam: 'effects',
     rememberFor: 'session'

@@ -120,12 +120,12 @@ p {
 }
 
 .bottom-nav {
-    font-size: 20px;
+    font-size: 22px;
     font-family: Arial, sans-serif;
 }
 
 .bottom-nav a {
-    color: black;
+    color: rgb(80, 80, 241);
     text-decoration: none;
 }
 

@@ -1,7 +1,7 @@
 import {gsap} from "https://cdn.jsdelivr.net/npm/gsap@3.15.0/index.js";
 
 const startDelayMs = 100;
-const travelDuration = 2.5;
+const travelDuration = 3.0;
 const edgeBuffer = 100;
 
 function getStartTransform(element) {
@@ -9,7 +9,7 @@ function getStartTransform(element) {
 
     const y = (window.innerHeight - rect.top) + edgeBuffer;
 
-    const x = (window.innerWidth / 6) - edgeBuffer; 
+    const x = (window.innerWidth / 6) + edgeBuffer; 
 
     return {x , y};
 }
@@ -46,7 +46,7 @@ function playFigureRise() {
     const staticSound = document.getElementById("static");
 
     const waveStartDelaySeconds = 0.5;
-    const soundDelaySeconds = 3;
+    const soundDelaySeconds = 2;
 
     if(!riseElement || !glitchElement) return null;
 
@@ -54,7 +54,7 @@ function playFigureRise() {
     let timeline;
 
     if(prefersReducedMotion) {
-        gsap.set(riseElement, {opacity: 0});
+        gsap.set(riseElement, {opacity: 0, visibility: "visible"});
         timeline = gsap.to(riseElement, {
             opacity: 1,
             duration: 1,
@@ -62,10 +62,22 @@ function playFigureRise() {
         });
     } else {
         const start = getStartTransform(riseElement);
-        gsap.set(riseElement, {x: start.x, y:start.y});
+        gsap.set(riseElement, {x: start.x, y:start.y, visibility: "visible"});
 
         timeline = gsap.timeline({delay: startDelayMs/ 1000});
 
+        
+        timeline.call(() => {
+            glitchElement.classList.add("is-glitching");
+        }, null, soundDelaySeconds);
+        
+        timeline.to(riseElement, {
+            x: 200,
+            y: 100,
+            duration: travelDuration,
+            ease: "power2.out"
+        });
+        
         timeline.call(() => {    
             if (staticSound) {
                 staticSound.loop = true;
@@ -78,17 +90,6 @@ function playFigureRise() {
                 }
             }
         }, null, 0);
-
-        timeline.call(() => {
-            glitchElement.classList.add("is-glitching");
-        }, null, soundDelaySeconds);
-
-        timeline.to(riseElement, {
-            x: 0,
-            y: 100,
-            duration: travelDuration,
-            ease: "power2.out"
-        });
 
         timeline.call(() => {
             footerElement.classList.add("is-waving");
