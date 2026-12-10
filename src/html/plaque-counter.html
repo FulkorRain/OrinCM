@@ -1,36 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Visitor Plaque | Prairie Golem Press</title>
+  <title>Plaque Counter</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Tinos:wght@700&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="../styles/plaque-counter.css">
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@900&family=Tinos:wght@700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/plaque-counter.css">
+  <script type="module" src="../javascript/plaque-counter.js"></script>
 </head>
 
 <body class="plaque-page">
 
   <main class="plaque-page__stage">
 
-    <section class="plaque" aria-label="Visitor counter plaque">
+    <section class="plaque" aria-label="Memorial plaque">
       <div class="plaque__rim">
         <div class="plaque__face">
 
           <span class="plaque__screw plaque__screw--left" aria-hidden="true"></span>
           <span class="plaque__screw plaque__screw--right" aria-hidden="true"></span>
 
-          <h1 class="plaque__title">Visitors</h1>
+          <h1 class="plaque__text plaque__title">Emmet Elkins - Born 1850</h1>
 
           <div class="plaque__window">
-            <span class="counter__value" id="counter-value">000099</span>
+            <div class="counter">
+              <span class="counter__word" dir="rtl" lang="he">
+                <span class="counter__letter counter__letter--mem">מ</span>
+                <span class="counter__letter counter__letter--tav">ת</span>
+              </span>
+              <span class="counter__value" id="counter-value">99</span>
+            </div>
           </div>
 
-          <p class="plaque__subtitle">Counter</p>
+          <p class="plaque__text plaque__caption" id="plaque-caption">Deceased for ninety-nine years</p>
 
         </div>
       </div>
@@ -38,8 +44,6 @@
 
   </main>
 
-  <!-- <script type="module" src="js/plaque-counter.js"></script> -->
 
 </body>
-
 </html>
