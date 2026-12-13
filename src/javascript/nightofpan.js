@@ -33,7 +33,26 @@ audio.addEventListener('play', () => {
 audio.addEventListener('pause', () => {
     button.src = "../assets/images/music_button_pause.png";
 })
-document.querySelector('.guestbook-btn').addEventListener('click', () => {
+const CLICKED_MS = 250;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const enterButton = document.getElementById('overlay-button');
+
+function showClicked(element) {
+    element.classList.add('is-clicked');
+    setTimeout(() => element.classList.remove('is-clicked'), CLICKED_MS);
+}
+
+enterButton.addEventListener('click', event => {
+    event.stopImmediatePropagation();
+    enterButton.classList.add('is-clicked');
+    setTimeout(() => {
+        document.getElementById('modular-overlay').remove();
+        document.body.classList.remove('no-scroll');
+    }, reducedMotion.matches ? 0 : CLICKED_MS);
+}, true);
+
+document.querySelector('.guestbook-btn').addEventListener('click', event => {
+    showClicked(event.currentTarget);
     document.querySelectorAll('.content-page').forEach(page => {
         page.style.display = 'none';
     });

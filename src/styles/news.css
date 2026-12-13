@@ -32,6 +32,17 @@ body {
     mask-image: linear-gradient(to bottom, #000 82%, transparent 99%);
 }
 
+.left-column {
+    flex-shrink: 0;
+}
+
+.side-banner {
+    display: block;
+    width: 200px;
+    height: auto;
+    margin-top: 20px;
+}
+
 .left-sidebar,
 .right-sidebar {
     width: 200px;
@@ -197,6 +208,16 @@ main {
 
     .content {
         flex-direction: column;
+    }
+
+    .left-column {
+        display: contents;
+    }
+
+    .side-banner {
+        order: 1;
+        width: 160px;
+        margin: 20px auto;
     }
 
     main {

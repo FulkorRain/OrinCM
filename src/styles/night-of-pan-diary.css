@@ -97,12 +97,35 @@ p {
 }
 
 .guestbook-btn {
-    background-color: white;
-    border: 2px solid black;
-    padding: 10px 30px;
-    font-size: 24px;
+    background: none;
+    border: 0;
+    padding: 0;
+    line-height: 0;
     cursor: pointer;
-    font-family: Arial, sans-serif;
+}
+
+.guestbook-btn img {
+    width: 260px;
+    max-width: 70vw;
+    height: auto;
+}
+
+.btn-up {
+    display: block;
+}
+
+.btn-down {
+    display: none;
+}
+
+.is-clicked .btn-up,
+button:active .btn-up {
+    display: none;
+}
+
+.is-clicked .btn-down,
+button:active .btn-down {
+    display: block;
 }
 
 .hit-counter {
@@ -179,4 +202,16 @@ p {
 .guestbook-website a {
     color: #66b3ff;
     font-weight: bold;
+}
+
+.spooky-pumpkin {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+    image-rendering: pixelated;
+}
+
+.spooky-pumpkin[hidden] {
+    display: none;
 }
