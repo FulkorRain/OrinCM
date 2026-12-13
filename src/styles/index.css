@@ -32,8 +32,8 @@
 
 .sidebar li {
     position: relative;
-    width: 170px;
-    aspect-ratio: 3000 / 1790;
+    width: 230px;
+    aspect-ratio: 540 / 230;
     background-size: 100% 100%;
     background-repeat: no-repeat;
     display: flex;
@@ -44,14 +44,14 @@
     color: #fff;
     text-shadow: 0 1px 2px #000, 0 0 4px #000;
     font-weight: bold;
-    font-size: 15px;
+    font-size: 17px;
     line-height: 1.1;
     display: flex;
     flex-grow: 1;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 12% 12% 8%;
+    padding: 0 8%;
 }
 
 .clay-announcements { background-image: url(../assets/images/clay_announcements.png); }
@@ -374,7 +374,7 @@ body {
 
     .sidebar li {
         width: 100%;
-        max-width: 190px;
+        max-width: 250px;
     }
 
     .main-content {
