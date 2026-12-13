@@ -33,3 +33,9 @@ audio.addEventListener('play', () => {
 audio.addEventListener('pause', () => {
     button.src = "../assets/images/music_button_pause.png";
 })
+document.querySelector('.guestbook-btn').addEventListener('click', () => {
+    document.querySelectorAll('.content-page').forEach(page => {
+        page.style.display = 'none';
+    });
+    document.getElementById('guestbook-content').style.display = 'block';
+});

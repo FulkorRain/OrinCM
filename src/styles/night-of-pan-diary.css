@@ -148,3 +148,35 @@ p {
 #music-player {
     cursor: pointer;
 }
+
+.guestbook-title {
+    color: orange;
+    margin: 0 0 20px;
+}
+
+.guestbook-entry {
+    padding: 20px 0;
+    border-top: 1px solid white;
+}
+
+.guestbook-entry:first-of-type {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.guestbook-entry p {
+    margin-bottom: 10px;
+}
+
+.guestbook-name {
+    font-size: 18px;
+}
+
+.guestbook-website {
+    color: white;
+}
+
+.guestbook-website a {
+    color: #66b3ff;
+    font-weight: bold;
+}

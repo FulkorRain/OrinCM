@@ -152,8 +152,16 @@
                     </div>
                 </div>
 
+                <div id = "guestbook-content" class = "content-page" style = "display: none;" data-no-effects>
+                    <h2 class="guestbook-title">Guestbook</h2>
+                    <div class="guestbook-entry">
+                        <p class="guestbook-name"><em>the diver</em></p>
+                        <p class="guestbook-text" aria-label="Illegible text"></p>
+                    </div>
+                </div>
+
                 <div class="footer-section">
-                   <img class = "guestbook-btn" src = "../assets/images/haven_guestbook_button.gif" width = "288" height = "177">
+                   <img class = "guestbook-btn" src = "../assets/images/haven_guestbook_button.gif" width = "288" height = "177" role="button" tabindex="0" alt="Guestbook">
                     <div class="hit-counter">01234</div>
                     <div class="banner-ad" data-banner>
 
@@ -165,5 +173,6 @@
                 </div>
             </div>
         </div>
+        <script type="module" src="../javascript/haven-guestbook.js"></script>
 </body>
 </html>

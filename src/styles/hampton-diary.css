@@ -63,7 +63,7 @@ h1 {
 }
 
 .rat-gif {
-    width: 120px;
+    width: 200px;
     height: auto;
 }
 
@@ -84,6 +84,33 @@ p {
 
 .guestbook-btn {
     cursor: pointer;
+}
+
+.guestbook-title {
+    margin: 0 0 20px;
+}
+
+.guestbook-entry {
+    padding: 20px 0;
+    border-top: 1px solid black;
+}
+
+.guestbook-entry:first-of-type {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.guestbook-name {
+    margin: 0 0 10px;
+    font-size: 18px;
+}
+
+.guestbook-text {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-all;
+    font-family: monospace;
+    font-size: 16px;
 }
 
 .hit-counter {
@@ -159,7 +186,9 @@ body #modular-overlay {
 
 .rat-pose-left,
 .rat-pose-right {
-    top: calc(var(--rat-width) * 0.344);
+    left: -25%;
+    width: 150%;
+    top: calc(var(--rat-width) * 0.065);
 }
 
 .rat-runner[data-pose="dance"] .rat-pose-dance,

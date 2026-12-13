@@ -7,8 +7,8 @@ const DOLL_SRC = new URL('../assets/images/crawling_doll.gif', import.meta.url).
 const POPUP_SRC = new URL('../assets/images/haven_alert_popup.png', import.meta.url).href;
 const POPUP_TEXT = 'Emergency Alert System. Something has noticed you. Immediately cease all internet activity and deauthenticate all modems and routers.';
 
-const DOLL_WIDTH = 80;
-const DOLL_HEIGHT = 150;
+const DOLL_WIDTH = 160;
+const DOLL_HEIGHT = 300;
 const TIMER_END_KEY = 'golem_haven_timer_end';
 const MIN_DELAY_MS = 1200;
 const ON_HAVEN = window.location.pathname.includes('hampton-diary');
