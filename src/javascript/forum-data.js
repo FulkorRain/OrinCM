@@ -547,7 +547,7 @@ Yes, you. If you want to keep your account don’t make me explain this again.`
         avatar: "https://placehold.co/80x80",
         date: "05-27-1999, 12:30 PM",
         signature: "Who knows her smile has known a perfect thing.",
-        text: `What always confused me is the official timeline. How could they go from first Apollo lunar landings to fully operational moon bases within a few years? I know the official narrative is "concrete from moonrock" plus that molecular stacking stuff, if that's even real science.`
+        text: `What always confused me is the official timeline. How could they go from first Apollo lunar landings to fully operational moon bases within a few years? I know the official narrative is "concrete from moonrock" plus that molecular bonding stuff, if that's even real science.`
       },
       {
         author: "i_wok_alone",
@@ -580,7 +580,18 @@ Yes, you. If you want to keep your account don’t make me explain this again.`
         avatar: "https://placehold.co/80x80",
         date: "05-27-1999, 03:00 PM",
         signature: '<a href="../html/spark.html">The Irreplaceable Spark</a>',
-        text: `Hmm I guess you SHEEP PEOPLE still haven't figured out that "COMMUNISM" is a CIA PSYOP, yet you gobble up every file drop like TEAT MILK. Disappointing yet expected. If any of you are thirsty for an actual breakdown of what the "government" is doing to us I explain it all on THE IRREPLACEABLE SPARK [website link]`
+        text: `Hmm I guess you SHEEP PEOPLE still haven't figured out that "COMMUNISM" is a CIA PSYOP, yet you gobble up every file drop like TEAT MILK. Disappointing yet expected. If any of you are thirsty for an actual breakdown of what the "government" is doing to us I explain it all on THE IRREPLACEABLE SPARK. Follow the TRUTH at the link in my signature.`
+      },
+      {
+        author: "❀Rosicrucian❊Druid⏾࣪",
+        userTitle: "Poster Boy",
+        joinDate: "Dec 1997",
+        postCount: 513,
+        location: '<a href="../html/night-of-pan-diary.html">Night of Pan</a>',
+        avatar: "https://placehold.co/80x80",
+        date: "11-16-1999, 01:03 AM",
+        signature: "Citizen of Starship Earth",
+        text: `Governments and kings control only those thoughts which we give to them. Yet you continually divert discussions towards these terrestrial topics. Truly we are sad for you.`
       },
       {
         author: "_aco1Yte_",
@@ -651,7 +662,7 @@ Yes, you. If you want to keep your account don’t make me explain this again.`
         text: `Dear reader, there were a great many aspects of last night's premiere performance of Triptych which I found quite baffling:<br><br>
                <p style="text-indent: 40px;">the choice to premiere on a remote yet kitschy low-caliber vacation haunt;</p><br>
                <p style="text-indent: 40px;">the questionable choice of lead soprano Leola Paolini and composer Arrigo Zann, both of whom have in defense done respectable work together with Rigoletto without the need to cross an ocean to debase themselves in experimental genre dreck (to bury my own lead);</p><br>
-               <p style="text-indent: 40px;">the uneven mix of normal spoken dialogue and recitative, which seemed to follow no known human aural logic;</p><br>
+               <p style="text-indent: 40px;">the uneven mix of normal spoken dialogue and recitative, interspersed occasionally with a custom-built glass armonica in a manner which seemed to follow no known human aural logic;</p><br>
                <p style="text-indent: 40px;">the bizarre and tonally-uneven script and storyline, which I struggle to even recall now despite the many infuriating inconsistencies that so vexed me in the moment and so thoroughly tormented my slumber;</p><br>
                <p style="text-indent: 40px;">the choice of source material, selected solely for the associated controversies I'm sure and inelegantly contorted across the titular three acts;</p><br>
                <p style="text-indent: 40px;">the obtuse and unattractive playbills (of which I have shared a photograph, to spite specific prohibitions on doing so, as I feel the perpetrators of last evening's debacle owe me this much);</p><br>
