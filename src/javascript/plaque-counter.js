@@ -3,10 +3,11 @@ const CAPTION_ID = 'plaque-caption';
 const WINDOW_SELECTOR = '.plaque__window';
 const COUNTER_SELECTOR = '.counter';
 const FACE_SELECTOR = '.plaque__face';
-const WORD_SELECTOR = '.counter.word';
+const WORD_SELECTOR = '.counter__word';
 const LETTER_SELECTOR = '.counter__letter';
 const MEM_SELECTOR = '.counter__letter--mem';
 const TAV_SELECTOR = '.counter__letter--tav';
+const GHOST_SELECTOR = '.counter__ghost';
 
 const STORAGE_KEY = 'plaque-counter-number';
 
@@ -23,6 +24,10 @@ const SHUDDER_MS = 450;
 const FALL_MS = 900;
 const DIGITS_DELAY_MS = 650;
 const CAPTION_DELAY_MS = 800;
+const FLICKER_MS = 500;
+
+const REDIRECT_URL = './final-page.html';
+const REDIRECT_DELAY_MS = 3000;
 
 
 const ONES = [
@@ -58,14 +63,14 @@ function numberToWords(digits) {
 
     const groups = [];
     for (let end = clean.length; end > 0; end -= 3) {
-        groups.unshift(parseInt(clean.slice(Math.max(0, end - 3), end), 10))
+        groups.unshift(parseInt(clean.slice(Math.max(0, end - 3), end), 10));
     }
 
     const words = [];
     groups.forEach((group, i) => {
         if (group === 0) return;
         const scale = SCALES[groups.length - 1 - i];
-        words.push(threeDigitsToWords(group) = (scale ? ' ' + scale : ''));
+        words.push(threeDigitsToWords(group) + (scale ? ' ' + scale : ''));
     });
 
     return words.join(' ');
@@ -88,7 +93,7 @@ function loadSavedNumber() {
 }
 
 function saveNumber(digits) {
-    try { localStorage.setItem(STORAGE_KEY, digits === '' ? '0' : digits) } catch (e) { }
+    try { localStorage.setItem(STORAGE_KEY, digits === '' ? '0' : digits); } catch (e) { }
 }
 
 function clearSavedNumber() {
@@ -104,10 +109,14 @@ function init() {
     const tav = document.querySelector(TAV_SELECTOR);
     const caption = document.getElementById(CAPTION_ID);
 
-    if (!windowEl || !counter || !face || !word || !mem || !tav || !caption) {
+    if (!windowElement || !counter || !face || !word || !mem || !tav || !caption) {
         console.warn('plaque-counter: an element is missing from the HTML, so the script did not start.');
         return;
     }
+    let locked = false;
+    let lockedDigits = '';
+    let captionTimer = null;
+    let ready = false;
 
     function snapshotAttributes(element) {
         const attributes = {};
@@ -129,7 +138,7 @@ function init() {
                 changed = true;
             }
         }
-        for (const [name,value] of Object.entries(expected)){
+        for (const [name, value] of Object.entries(expected)) {
             if (element.getAttribute(name) !== value) {
                 element.setAttribute(name, value);
                 changed = true;
@@ -140,6 +149,7 @@ function init() {
 
     function guardPlaque() {
         let fixed = false;
+
         face.querySelectorAll(WINDOW_SELECTOR).forEach((n) => {
             if (n !== windowElement) {
                 n.remove();
@@ -173,33 +183,39 @@ function init() {
             fixed = true;
         }
 
+        windowElement.querySelectorAll(LETTER_SELECTOR).forEach((n) => {
+            if (n !== mem && n !== tav) {
+                n.remove();
+                fixed = true;
+            }
+        });
+        if (word.children.length !== 2 || word.children[0] !== mem || word.children[1] !== tav) {
+            word.replaceChildren(mem, tav);
+            fixed = true;
+        }
+
         if (restoreAttributes(word, wordAttributes)) fixed = true;
         if (restoreAttributes(mem, memAttributes)) fixed = true;
         if (restoreAttributes(tav, tavAttributes)) fixed = true;
         if (mem.textContent !== memText) {
-            mem.textContent = memText; 
+            mem.textContent = memText;
             fixed = true;
         }
-        if(tav.textContent !== tavText) {
+        if (tav.textContent !== tavText) {
             tav.textContent = tavText;
             fixed = true;
         }
 
-        if (counter.flassList.contains('is-evicted') !== locked) {
+        if (counter.classList.contains('is-evicted') !== locked) {
             counter.classList.toggle('is-evicted', locked);
             fixed = true;
         }
 
         if (fixed) {
-            Observer.takeRecords();
+            observer.takeRecords();
             faceObserver.takeRecords();
         }
     }
-
-    let locked = false;
-    let lockedDigits = '';
-    let captionTimer = null;
-    let ready = false;
 
     function getValueElement() {
         return document.getElementById(COUNTER_ID);
@@ -209,5 +225,169 @@ function init() {
         const element = getValueElement();
         const text = element ? element.textContent : '';
         const digits = text.replace(/\D/g, '');
+
+        if (digits.length > MAX_DIGITS) {
+            element.textContent = OVERFLOW_NUMBER;
+            observer.takeRecords();
+            return OVERFLOW_NUMBER;
+        }
+        return digits;
     }
+
+    function setCaption(text) {
+        if (caption.textContent !== text) caption.textContent = text;
+        const scale = Math.max(CAPTION_MIN_SCALE, Math.min(1, CAPTION_FIT_CHARS / text.length));
+        caption.style.setProperty('--caption-scale', scale.toFixed(3));
+    }
+
+    function stopAnimations() {
+        clearTimeout(captionTimer);
+        captionTimer = null;
+        windowElement.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+        caption.getAnimations().forEach((a) => a.cancel());
+        document.querySelectorAll(GHOST_SELECTOR).forEach((g) => g.remove());
+    }
+
+    function blink(pattern, onValues, offValues) {
+        return pattern.map(([offset, isOn]) => ({
+            offset,
+            ...(isOn ? onValues : offValues),
+            easing: 'steps(1, end)',
+        }));
+    }
+
+    function swapCaptionLater(text, delay) {
+        captionTimer = setTimeout(() => {
+            setCaption(text);
+            caption.animate(
+                blink([[0, 0], [0.2, 1], [0.35, 0], [0.5, 1], [0.6, 0], [0.75, 1]], { opacity: 1 }, { opacity: 0 }),
+                { duration: FLICKER_MS }
+            );
+        }, delay);
+    }
+
+    function flickerDigitsIn(delay) {
+        const element = getValueElement();
+        if (!element) return;
+        const style = getComputedStyle(element);
+        const on = { color: style.color, textShadow: style.textShadow };
+        const off = { color: 'transparent', textShadow: 'none' };
+        const frames = blink([[0, 0], [0.3, 1], [0.45, 0], [0.6, 1], [0.7, 0], [0.85, 1]], on, off);
+        frames.push({ offset: 1, ...on });
+        element.animate(frames, { duration: FLICKER_MS, delay, fill: 'backwards' });
+    }
+
+    function playKickOut(captionText) {
+        counter.classList.add('is-evicted');
+
+        const cell = mem.getBoundingClientRect().width;
+        const counterBox = counter.getBoundingClientRect();
+        const faceBox = face.getBoundingClientRect();
+
+        const ghost = tav.cloneNode(true);
+        ghost.classList.add('counter__ghost');
+        ghost.style.left = counterBox.left - faceBox.left + 'px';
+        ghost.style.top = counterBox.top - faceBox.top + 'px';
+        face.appendChild(ghost);
+
+        const total = SHUDDER_MS + FALL_MS;
+        const fallStart = SHUDDER_MS / total;
+        ghost.animate(
+            [
+                { offset: 0, transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
+                { offset: fallStart * 0.15, transform: 'translate(-3px, 1px) rotate(-2deg)' },
+                { offset: fallStart * 0.3, transform: 'translate(3px, -1px) rotate(2deg)' },
+                { offset: fallStart * 0.45, transform: 'translate(-4px, 2px) rotate(-3deg)' },
+                { offset: fallStart * 0.6, transform: 'translate(4px, -2px) rotate(3deg)' },
+                { offset: fallStart * 0.8, transform: 'translate(-2px, 0) rotate(-1deg)' },
+                {
+                    offset: fallStart,
+                    transform: 'translate(0, 0) rotate(0deg)',
+                    opacity: 1,
+                    easing: 'cubic-bezier(0.5, 0, 0.9, 0.6)',
+                },
+                {
+                    offset: 1,
+                    transform: `translate(${-cell * 1.7}px, ${cell * 2.4}px) rotate(-80deg)`,
+                    opacity: 0,
+                },
+            ],
+            { duration: total, fill: 'forwards' }
+        ).onfinish = () => ghost.remove();
+
+        windowElement.animate(
+            [
+                { transform: 'translate(0, 0)', filter: 'brightness(1)' },
+                { transform: 'translate(-2px, 1px)', filter: 'brightness(0.6)', offset: 0.2 },
+                { transform: 'translate(3px, -1px)', filter: 'brightness(1)', offset: 0.4 },
+                { transform: 'translate(-3px, 0)', filter: 'brightness(0.5)', offset: 0.6 },
+                { transform: 'translate(2px, 1px)', filter: 'brightness(0.9)', offset: 0.8 },
+                { transform: 'translate(0, 0)', filter: 'brightness(1)' },
+            ],
+            { duration: SHUDDER_MS }
+        );
+
+        mem.animate(
+            [{ transform: `translateX(${cell}px)` }, { transform: 'translateX(0)' }],
+            { duration: FALL_MS * 0.6, delay: SHUDDER_MS, easing: 'ease-out', fill: 'backwards' }
+        );
+
+        flickerDigitsIn(DIGITS_DELAY_MS);
+        swapCaptionLater(captionText, CAPTION_DELAY_MS);
+    }
+
+    function redirectLater(animationMs) {
+        setTimeout(() => {
+            window.location.href = REDIRECT_URL;
+        }, animationMs + REDIRECT_DELAY_MS);
+    }
+
+    function update() {
+        guardPlaque();
+
+        if (locked) {
+            const element = getValueElement();
+            if (element && element.textContent !== lockedDigits) {
+                element.textContent = lockedDigits;
+                observer.takeRecords();
+            }
+            return;
+        }
+
+        const digits = readDigits();
+
+        if (digits.length < EVICT_AT_DIGITS) {
+            setCaption(buildCaption(digits, false));
+            if (ready) saveNumber(digits);
+            return;
+        }
+
+        const captionText = buildCaption(digits, true);
+        locked = true;
+        lockedDigits = digits;
+        clearSavedNumber();
+        stopAnimations();
+
+        playKickOut(captionText);
+        redirectLater(Math.max(SHUDDER_MS + FALL_MS, DIGITS_DELAY_MS + FLICKER_MS, CAPTION_DELAY_MS + FLICKER_MS));
+    }
+
+    const savedNumber = loadSavedNumber();
+    const startElement = getValueElement();
+    if (savedNumber !== null && startElement) startElement.textContent = savedNumber;
+
+    const observer = new MutationObserver(update);
+    observer.observe(windowElement, { childList: true, characterData: true, attributes: true, subtree: true });
+
+    const faceObserver = new MutationObserver(guardPlaque);
+    faceObserver.observe(face, { childList: true });
+
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted) window.location.reload();
+    });
+
+    update();
+    ready = true;
 }
+
+init();

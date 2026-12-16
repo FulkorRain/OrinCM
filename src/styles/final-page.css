@@ -1,0 +1,150 @@
+:root {
+    --paper-green: #c3cdb1;
+    --chat-bg: #ffffff;
+    --text-color: #000000;
+
+    --main-font: 'Bookman Old Style', serif;
+    --chat-font: 'Times New Roman', Times, serif;
+
+    --page-margin: 40px;
+    --content-max-width: 1250px;
+    --fade-height: 110px;
+    --chat-width: 460px;
+
+    --page-width: 900px;
+    --side-padding: 40px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: var(--main-font);
+}
+
+body {
+    margin: 0;
+    background-color: var(--paper-green);
+    color: var(--text-color);
+}
+
+.content {
+    display: flex;
+    gap: 15px;
+    padding: var(--page-margin) var(--side-padding);
+    max-width: var(--page-width);
+    margin: 0 auto;
+}
+
+main {
+    flex: 1;
+}
+
+.main-container {
+    width: 100%;
+}
+
+.paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.news-img {
+    width: 50%;
+    height: auto;
+    align-self: center;
+}
+
+.comment-container {
+    margin-top: 50px;
+    padding-top: 20px;
+    font-size: 0.9rem;
+    max-width: var(--content-max-width);
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.signup {
+    margin-bottom: 15px;
+}
+
+.signup img {
+    display: block;
+    max-width: 100%;
+}
+
+.comment-entry {
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.comment-entry p {
+    margin: 2px 0;
+}
+
+.comment-special,
+.comment-special p {
+    font-family: var(--chat-font);
+    text-shadow: 0 0 1px rgba(0, 0, 0, 0.6);
+}
+
+.fade-divider {
+    position: relative;
+    height: var(--fade-height);
+    margin-top: 60px;
+    background-color: var(--chat-bg);
+}
+
+.fade-divider::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--paper-green);
+    -webkit-mask-image: url("../../public/images/fade-mask.svg");
+    mask-image: url("../../public/images/fade-mask.svg");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+.chat-section {
+    background-color: var(--chat-bg);
+    padding: 30px var(--page-margin) 120px;
+    min-height: 40vh;
+}
+
+.chat-section,
+.chat-section * {
+    font-family: var(--chat-font);
+}
+
+.chat-log {
+    list-style: none;
+    max-width: var(--chat-width);
+    margin: 0 auto;
+    font-size: 1.2rem;
+    line-height: 1.35;
+}
+
+.truth-glitch {
+    display: inline-block;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.timeline-glitch {
+    transform: translateX(2px);
+}
+
+@media (max-width: 768px) {
+    .content {
+        flex-direction: column;
+    }
+
+    .news-img {
+        width: 100%;
+        height: auto;
+    }
+}

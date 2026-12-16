@@ -324,7 +324,7 @@ export const ESCALATION = {
 
 
 export const MASTER_SWITCH = {
-    enabled: true, // ON & OFF SWITCH
+    enabled: false, // ON & OFF SWITCH
     allowUrlOverride: true,
     urlParam: 'effects',
     rememberFor: 'session'
