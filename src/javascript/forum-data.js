@@ -648,15 +648,15 @@ Yes, you. If you want to keep your account don’t make me explain this again.`
         avatar: "../../public/images/user-icon.png",
         date: "02-19-1998, 08:44 PM",
         signature: "The opposite of war isn't peace, it's creation.",
-        text: `Dear reader, there were a great many aspects of last night's premiere performance of Triptych which I found quite baffling:<br><br>
-               <p style="text-indent: 40px;">the choice to premiere on a remote yet kitschy low-caliber vacation haunt;</p><br>
-               <p style="text-indent: 40px;">the questionable choice of lead soprano Leola Paolini and composer Arrigo Zann, both of whom have in defense done respectable work together with Rigoletto without the need to cross an ocean to debase themselves in experimental genre dreck (to bury my own lead);</p><br>
-               <p style="text-indent: 40px;">the uneven mix of normal spoken dialogue and recitative, which seemed to follow no known human aural logic;</p><br>
-               <p style="text-indent: 40px;">the bizarre and tonally-uneven script and storyline, which I struggle to even recall now despite the many infuriating inconsistencies that so vexed me in the moment and so thoroughly tormented my slumber;</p><br>
-               <p style="text-indent: 40px;">the choice of source material, selected solely for the associated controversies I'm sure and inelegantly contorted across the titular three acts;</p><br>
-               <p style="text-indent: 40px;">the obtuse and unattractive playbills (of which I have shared a photograph, to spite specific prohibitions on doing so, as I feel the perpetrators of last evening's debacle owe me this much);</p><br>
-               <p style="text-indent: 40px;">and to top it all off, the final sickly-yellow cherry on the black-spotted banana split, the privilege of being sat next to someone ostentatiously going by the moniker "Matador" who I did later learn to be a bona fide ex-convict on prison transfer, most likely consigned to view this dreadful musical theatre debacle as part of repaying their debt to society.</p><br>
-               <p style="text-indent: 40px;">Perhaps I should count myself lucky that this dangerous individual never even arrived at their seat. Profoundly understandable, though if they had arrived and begun a murder spree then perhaps I and others could have been spared this entire war crime against the arts.</p><br>
+        text: `Dear reader, there were a great many aspects of last night's premiere performance of Triptych which I found quite baffling:
+               <p style="text-indent: 40px;">the choice to premiere on a remote yet kitschy low-caliber vacation haunt;</p>
+               <p style="text-indent: 40px;">the questionable choice of lead soprano Leola Paolini and composer Arrigo Zann, both of whom have in defense done respectable work together with Rigoletto without the need to cross an ocean to debase themselves in experimental genre dreck (to bury my own lead);</p>
+               <p style="text-indent: 40px;">the uneven mix of normal spoken dialogue and recitative, which seemed to follow no known human aural logic;</p>
+               <p style="text-indent: 40px;">the bizarre and tonally-uneven script and storyline, which I struggle to even recall now despite the many infuriating inconsistencies that so vexed me in the moment and so thoroughly tormented my slumber;</p>
+               <p style="text-indent: 40px;">the choice of source material, selected solely for the associated controversies I'm sure and inelegantly contorted across the titular three acts;</p>
+               <p style="text-indent: 40px;">the obtuse and unattractive playbills (of which I have shared a photograph, to spite specific prohibitions on doing so, as I feel the perpetrators of last evening's debacle owe me this much);</p>
+               <p style="text-indent: 40px;">and to top it all off, the final sickly-yellow cherry on the black-spotted banana split, the privilege of being sat next to someone ostentatiously going by the moniker "Matador" who I did later learn to be a bona fide ex-convict on prison transfer, most likely consigned to view this dreadful musical theatre debacle as part of repaying their debt to society.</p>
+               <p style="text-indent: 40px;">Perhaps I should count myself lucky that this dangerous individual never even arrived at their seat. Profoundly understandable, though if they had arrived and begun a murder spree then perhaps I and others could have been spared this entire war crime against the arts.</p>
                2 out of 7 stars<br>
                [Gif image of playbill, links to SuperVillains product page]`
       }

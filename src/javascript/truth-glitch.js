@@ -1,7 +1,7 @@
 const GLITCH_SETTINGS = {
-    minDelay: 1000,
-    maxDelay: 3000,
-    glitchDuration: 250,
+    minDelay: 5000,
+    maxDelay: 10000,
+    glitchDuration: 150,
 };
 
 const glitchLinks = document.querySelectorAll('.truth-glitch');

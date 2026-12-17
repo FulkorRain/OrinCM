@@ -21,7 +21,7 @@ import { screenDecay } from './effects/screen-decay.js';
 import { dissolve } from './effects/dissolve.js';
 import { messageSwap } from './effects/message-swap.js';
 import { permanentDecay } from './effects/permanent_decay.js';
-import { earwig } from './effects/earwig.js';
+// import { earwig } from './effects/earwig.js';
 import { bannerCorruption } from './effects/banner-corruption.js';
 import { bannerSize } from './effects/banner-size.js';
 import { bannerStatic } from './effects/banner-static.js';
@@ -92,11 +92,11 @@ const EFFECTS = [
         name: 'Permanent Decay',
         info: 'One section of the page slowly fills with dead squares. Saved across reloads.'
     },
-    {
-        effect: earwig,
-        name: 'Earwig',
-        info: 'Bug crawling on and off the screen.'
-    },
+    // {
+    //     effect: earwig,
+    //     name: 'Earwig',
+    //     info: 'Bug crawling on and off the screen.'
+    // },
     {
         effect: bannerCorruption,
         name: 'Banner Corruption',

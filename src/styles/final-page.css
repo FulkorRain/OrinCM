@@ -132,6 +132,7 @@ main {
     display: inline-block;
     text-decoration: none;
     cursor: pointer;
+    /* font-weight: bold; */
 }
 
 .timeline-glitch {

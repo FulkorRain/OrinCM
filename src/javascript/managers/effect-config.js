@@ -142,7 +142,7 @@ export const SCREEN_DECAY = {
 
 export const PERMANENT_DISSOLVE = {
     minIntensity: 8,
-    imageSrc: new URL('../../assets/images/index_banner.png', import.meta.url).href,
+    imageSrc: new URL('../../../public/images/mall_background.png', import.meta.url).href,
     maxCoverage: 0.2,
     coverageCurve: 2,
     secondsForFullScreen: 10,
@@ -306,7 +306,7 @@ export const DIRECTOR_EFFECTS = {
     'dissolve': { enabled: true, mode: 'session' },
     'message-swap': {enabled: true, mode: 'once', cooldownMs: COOLDOWN, },
     'permanent-decay': {enabled: false, mode: 'permanent'},
-    'earwig': {enabled: true, mode: 'burst', durationMs: [30000, 60000], cooldownMs: [60000, 120000]},
+    // 'earwig': {enabled: true, mode: 'burst', durationMs: [30000, 60000], cooldownMs: [60000, 120000]},
     'banner-corruption': {enabled: true, mode: 'load'},
     'banner-switch': {enabled: true, mode: 'burst', durationMs: [300, 1500], cooldownMs: [10000, 30000]},
     'banner-size': {enabled: true, mode: 'burst', durationMs: [3000, 8000], cooldownMs: [30000, 60000]},
@@ -324,7 +324,7 @@ export const ESCALATION = {
 
 
 export const MASTER_SWITCH = {
-    enabled: false, // ON & OFF SWITCH
+    enabled: true, // ON & OFF SWITCH
     allowUrlOverride: true,
     urlParam: 'effects',
     rememberFor: 'session'

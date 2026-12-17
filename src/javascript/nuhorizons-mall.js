@@ -12,7 +12,7 @@ const SECOND_ARRIVE_LEVEL = 8;
 let leaving = false;
 
 const SOUND_ID = "mall-music";
-const SOUND_VOLUME = 0.25;
+const SOUND_VOLUME = 0.35;
 
 function readExits() {
     try {
@@ -45,7 +45,10 @@ function shuffleText() {
 function arrive() {
     leaving = false;
     shuffleText();
+    // console.log(stateManager.isUninfected());
+    // console.log(stateManager.getIntensity());
     if (!scaresOn() || !stateManager.isUninfected()) return;
+    console.log("past the last line");
     playSound();
     saveExits(0);
     stateManager.setIntensity(ARRIVAL_LEVEL);
@@ -53,8 +56,10 @@ function arrive() {
 
 function playSound() {
     const sound = document.getElementById(SOUND_ID);
+    console.log("here");
     if (!sound) return;
     try {
+        console.log("here here");
         sound.volume = SOUND_VOLUME;
         sound.currentTime = 0;
         const playPromise = sound.play();
