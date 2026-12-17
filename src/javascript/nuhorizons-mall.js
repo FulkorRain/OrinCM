@@ -11,6 +11,9 @@ const SECOND_ARRIVE_LEVEL = 8;
 
 let leaving = false;
 
+const SOUND_ID = "mall-music";
+const SOUND_VOLUME = 0.25;
+
 function readExits() {
     try {
         return Number(localStorage.getItem(EXITS_KEY)) || 0;
@@ -43,8 +46,26 @@ function arrive() {
     leaving = false;
     shuffleText();
     if (!scaresOn() || !stateManager.isUninfected()) return;
+    playSound();
     saveExits(0);
     stateManager.setIntensity(ARRIVAL_LEVEL);
+}
+
+function playSound() {
+    const sound = document.getElementById(SOUND_ID);
+    if (!sound) return;
+    try {
+        sound.volume = SOUND_VOLUME;
+        sound.currentTime = 0;
+        const playPromise = sound.play();
+        if (playPromise) {
+            playPromise.catch((error) => {
+                console.error("mall music could not play", error);
+            });
+        }
+    } catch (error) {
+        console.error("mall music error:", error);
+    }
 }
 
 document.querySelector('.navs').addEventListener('click', event => {

@@ -1,10 +1,10 @@
 const IMAGE_SELECTOR = ".amber-image";
 const TRIGGER_FROM_PAGE = "jumpscare-404";
-const START_DELAY = 2500;
+const START_DELAY = 1500;
 
 const SEQUENCE = [
-    {file: "amber_photo_1.5.png", hold: 1300},
-    {file: "amber_photo_2.png", hold: 300},
+    {file: "amber_photo_1.5.png", hold: 100, sound: "amber-noise"},
+    {file: "amber_photo_2.png", hold: 300, sound: null},
 ];
 
 const ONLY_ONCE_PER_SESSION = false;
@@ -14,15 +14,37 @@ const image = document.querySelector(IMAGE_SELECTOR);
 const normalSrc = image ? image.getAttribute('src') : null;
 let effectTimer = null;
 
+const SOUND_VOLUME = 1.0;
+
 const steps = normalSrc ? SEQUENCE.map((step) => ({
     src: normalSrc.replace(/[^/]+$/, step.file),
-    hold: step.hold
+    hold: step.hold,
+    sound: step.sound
 })) : [];
 
 steps.forEach((step) => {
     const preload = new Image();
     preload.src = step.src;
 });
+
+function playSound(soundId) {
+    if (!soundId) return;
+    const sound = document.getElementById(soundId);
+    if (!sound) return;
+
+    try {
+        sound.volume = SOUND_VOLUME;
+        sound.currentTime = 0;
+        const playPromise = sound.play();
+        if (playPromise) {
+            playPromise.catch((error) => {
+                console.error("sound could not play:", soundId, error);
+            });
+        }
+    } catch (error) {
+        console.error("sound error:", soundId, error);
+    }
+}
 
 function cameFromTriggerPage() {
     if (!document.referrer) return false;
@@ -51,6 +73,7 @@ function showStep(index) {
     try {
         if (index < steps.length) {
             image.src = steps[index].src;
+            playSound(steps[index].sound);
             effectTimer = setTimeout(() => showStep(index+1), steps[index].hold);
         } else {
             image.src = normalSrc;

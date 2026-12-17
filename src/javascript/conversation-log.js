@@ -2,13 +2,16 @@ const STORAGE_KEY = 'conversationFixed';
 
 const JUMPSCARE_REDIRECT_URL = '404pages/diary-jumpscare-404.html';
 
-const DISTORTION_DURATION_MS = 1400;
+const DISTORTION_DURATION_MS = 5000;
 
 const DISTORTION_TICK_MS = 70;
 
 const GLITCH_CHARS = '!@#$%^&*<>/\\|~▓▒░';
 
 const DISTORT_TRIGGER_THRESHOLD = 0.1;
+
+const SOUND_ID = "mall-music";
+const SOUND_VOLUME = 0.25;
 
 const NORMAL_MESSAGES = [
   { speaker: 'Vic23', text: 'Hey are you around?' },
@@ -155,10 +158,32 @@ function runDistortionThenRedirect(zone, logEl) {
 
   const scrambleInterval = setInterval(() => scrambleOnce(zone), DISTORTION_TICK_MS);
 
+  playSound();
+
   setTimeout(() => {
     clearInterval(scrambleInterval);
     window.location.href = JUMPSCARE_REDIRECT_URL;
   }, DISTORTION_DURATION_MS);
+}
+
+function playSound() {
+  const sound = document.getElementById(SOUND_ID);
+  if (!sound) return;
+  console.log("in here");
+
+  try {
+    sound.volume = SOUND_VOLUME;
+    sound.currentTime = 0;
+    const playPromise = sound.play();
+    console.log("sound played probably?");
+    if (playPromise) {
+      playPromise.catch((error) => {
+        console.error("msn mall music sound error:", error);
+      });
+    }
+  } catch (error) {
+    console.error("msn mall music could not play:", error);
+  }
 }
 
 

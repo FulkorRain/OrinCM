@@ -142,10 +142,6 @@ main {
     gap: 20px;
 }
 
-.obituary-head img {
-    width: 100px;
-    height: 100px;
-}
 
 .obituary-head-text {
     display: flex;
