@@ -5,6 +5,7 @@ import { addToCart, formatPrice } from "./cart.js";
 import { stateManager, EVENT_INTENSITY_CHANGED } from "./managers/state-manager.js";
 import { isEffectsEnabled } from "./managers/targets.js";
 import { HIGH_INFECTION } from "./scare-settings.js";
+import { play } from "./rain-transition.js";
 
 
 function placeholderBanner(label) {
@@ -185,7 +186,12 @@ function startCorruptableLink() {
 tabButtons.forEach(btn => {
     btn.addEventListener("click", (event) => {
         event.preventDefault();
-        renderTab(btn.dataset.target);
+        const target = btn.dataset.target;
+        if (target === "announcements" || target === currentTabId) {
+            renderTab(target);
+            return;
+        }
+        play(() => renderTab(target));
     });
 });
 

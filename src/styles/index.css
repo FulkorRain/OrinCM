@@ -328,7 +328,7 @@
 body {
     margin: 0;
     padding: 0;
-    background-color: #c0c0c0;
+    background: #1b1613 url(../assets/images/index_background.jpg) center / cover fixed;
     display: flex;
     justify-content: center;
 }
