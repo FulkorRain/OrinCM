@@ -1,4 +1,4 @@
-import { stateManager } from "./state-manager.js";
+import { stateManager, EVENT_INFECTION_CURED } from "./state-manager.js";
 import { isEffectsEnabled } from "./targets.js";
 import {ESCALATION} from './effect-config.js';
 
@@ -50,7 +50,6 @@ function _getChance(visits) {
 function _rollForEscalation(visits) {
     if (!ESCALATION.enabled) return;
     if (!isEffectsEnabled()) return;
-    if (stateManager.isCured()) return;
     if (stateManager.isUninfected()) return;
 
     if (Math.random() >= _getChance(visits)) return;
@@ -71,5 +70,12 @@ function runPageVisit() {
 
     _rollForEscalation(record.visits);
 }
+
+document.addEventListener(EVENT_INFECTION_CURED, () => {
+    fallbackStore = null;
+    try {
+        localStorage.removeItem(VISITS_KEY);
+    } catch {}
+});
 
 export {runPageVisit};

@@ -32,7 +32,7 @@ function saveExits(count) {
 }
 
 function scaresOn() {
-    return isEffectsEnabled() && !stateManager.isCured();
+    return isEffectsEnabled();
 }
 
 function shuffleText() {

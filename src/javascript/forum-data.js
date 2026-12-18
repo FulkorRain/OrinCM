@@ -658,7 +658,7 @@ Yes, you. If you want to keep your account don’t make me explain this again.`
                <p style="text-indent: 40px;">and to top it all off, the final sickly-yellow cherry on the black-spotted banana split, the privilege of being sat next to someone ostentatiously going by the moniker "Matador" who I did later learn to be a bona fide ex-convict on prison transfer, most likely consigned to view this dreadful musical theatre debacle as part of repaying their debt to society.</p>
                <p style="text-indent: 40px;">Perhaps I should count myself lucky that this dangerous individual never even arrived at their seat. Profoundly understandable, though if they had arrived and begun a murder spree then perhaps I and others could have been spared this entire war crime against the arts.</p>
                2 out of 7 stars<br>
-               [Gif image of playbill, links to SuperVillains product page]`
+               <a href="../../index.html?tab=super-villains"><img src="../../../public/images/playbill.png"/ height=400> </a>`
       }
     ]
   },
@@ -861,7 +861,7 @@ Yes, you. If you want to keep your account don’t make me explain this again.`
         location: "half shell",
         avatar: "../../public/images/user-icon.png",
         signature: "Thumb >< Clan",
-        text: `You mean this Unibomber cabin? [cabin warehouse photo]`
+        text: `You mean this Unibomber cabin? <br/> <img src="../../../public/images/cabin-warehouse.webp" height=300/>`
       },
       {
         author: "₊.·✮Posh✮·.₊",

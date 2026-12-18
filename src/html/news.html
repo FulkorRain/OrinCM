@@ -1,32 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href = "../styles/news.css">
-    <link rel="stylesheet" href = "../styles/global-lightbox.css">
+    <link rel="stylesheet" href="../styles/news.css">
+    <link rel="stylesheet" href="../styles/global-lightbox.css">
+    <link rel="stylesheet" href="../styles/plaque-counter.css">
     <link href="https://fonts.cdnfonts.com/css/bookman-old-style" rel="stylesheet">
-    <script src = "../javascript/news.js" defer></script>
-    <script src = "../javascript/global-lightbox.js" defer></script>
+    <script src="../javascript/news.js" defer></script>
+    <script src="../javascript/global-lightbox.js" defer></script>
     <script type="module" src="../javascript/news-timeline.js"></script>
     <script type="module" src="../javascript/news-golem.js"></script>
     <script type="module" src="../javascript/managers/effect-boot.js"></script>
+    <script type="module" src="../javascript/plaque-counter.js"></script>
     <title>News</title>
     <script type="module" src="../javascript/haven-popup.js"></script>
     <script defer src="../javascript/news-amber.js"></script>
 </head>
+
 <body data-page-id="news">
 
     <header>
-        <div class = "header-container">
-            <img src = "../assets/images/news_banner.png">
+        <div class="header-container">
+            <img src="../assets/images/news_banner.png">
         </div>
     </header>
 
-    <div class = "content">
+    <div class="content">
 
-        <nav class = "left-sidebar">
-            <ul class = "nav-links-left">
+        <nav class="left-sidebar">
+            <ul class="nav-links-left">
                 <!-- EDITABLE -->
                 <li><a href="#" class="sidebar-btn" data-target="home-content">Rain Continues</a></li>
                 <li><a href="#" class="sidebar-btn" data-target="kneeling-hub-content">The Keeling Head Pub</a></li>
@@ -36,160 +40,301 @@
         </nav>
 
         <main>
-            <div class = "main-container">
-            <div id = "home-content" class = "content-page">
-                <div class = "main-text">
-                    <!-- EDITABLE -->
-                    <h1>Rain Continues</h1>
-                    <h6>Published May 01, 2000</h6>
-                <div class = "paragraphs">
-                    <!-- EDITABLE -->
-                    <p>Today marks the fourth straight month of intense flooding across Alberta and northern Montana, and most of Hartsorn Creek has now been evacuated.</p>
-                    <p>RCMP are aiding efforts to locate remaining residents after the body of Marge Deckland was discovered by police in her basement last Wednesday. She was featured in our obituary section.</p>
+            <div class="main-container">
+                <div id="home-content" class="content-page">
+                    <div class="main-text">
+                        <!-- EDITABLE -->
+                        <h1>Rain Continues</h1>
+                        <h6>Published May 01, 2000</h6>
+                        <div class="paragraphs">
+                            <!-- EDITABLE -->
+                            <p>Today marks the fourth straight month of intense flooding across Alberta and northern
+                                Montana, and most of Hartsorn Creek has now been evacuated.</p>
+                            <p>RCMP are aiding efforts to locate remaining residents after the body of Marge Deckland
+                                was discovered by police in her basement last Wednesday. She was featured in our
+                                obituary section.</p>
 
-                    <p>“It’s urgent people find a way to higher ground,” said RCMP officer Marsh, “whether that be the facilities available in Banff and Lake Louise or South into Waterton.”</p>
-                    <img class = "news-img lightbox-img" src ="../assets/images/news_photos_1.png">
-                    <p>Despite coordinated efforts, long processing times and slowdowns at the US border have left many still stranded on highways, though Marsh again urged against attempting shortcuts on backroads.</p>
+                            <p>“It’s urgent people find a way to higher ground,” said RCMP officer Marsh, “whether that
+                                be the facilities available in Banff and Lake Louise or South into Waterton.”</p>
+                            <img class="news-img lightbox-img" src="../assets/images/news_photos_1.png">
+                            <p>Despite coordinated efforts, long processing times and slowdowns at the US border have
+                                left many still stranded on highways, though Marsh again urged against attempting
+                                shortcuts on backroads.</p>
 
-                    <p>The statue of town founder Emmet Elken is completely submerged now. Some have said that it seemed to be waving goodbye to passing search boats with one outstretched hand still visible above the waterline, while other reports have claimed that the statue had mysteriously disappeared. A fitting final mystery for our once-quiet town known for its outsized share of urban legends.</p>
-                    <img class = "news-img lightbox-img" src ="../assets/images/news_photos_2.jpg">
-                    <p>We who remain at the Gazette intend to document all further developments in this story. We’re not giving up our journalistic mission to serve our community, and we hope you continue to tune in for the latest updates on the situation and that you and your family are able to stay safe.</p>
+                            <p>The statue of town founder Emmet Elken is completely submerged now. Some have said that
+                                it seemed to be waving goodbye to passing search boats with one outstretched hand still
+                                visible above the waterline, while other reports have claimed that the statue had
+                                mysteriously disappeared. A fitting final mystery for our once-quiet town known for its
+                                outsized share of urban legends.</p>
+                            <img class="news-img lightbox-img" src="../assets/images/news_photos_2.jpg">
+                            <p>We who remain at the Gazette intend to document all further developments in this story.
+                                We’re not giving up our journalistic mission to serve our community, and we hope you
+                                continue to tune in for the latest updates on the situation and that you and your family
+                                are able to stay safe.</p>
+                        </div>
+                    </div>
                 </div>
+
+                <div id="mall-opening-content" class="content-page" style="display: none;">
+                    <div class="main-text">
+                        <h1>Myriad Mall Grand Opening</h1>
+                        <h6>Published January 4, 2000</h6>
+                        <div class="paragraphs">
+                            <p>For those of us with the shopping bug, this weekend promises to be a real treat as an
+                                extravagant and long anticipated new shopping complex throws open its doors. And our own
+                                Vicky Byatt was allowed inside to take an exclusive early peek.</p>
+                            <p>We were immediately struck by the sense of grandeur before we even stepped through the
+                                concrete arch of Myriad Mall’s spacious entryway. Futurist and classical touches are
+                                cohesively modernized with vibrant colour, much of this the brainchild of Dorian Stader,
+                                popular architect of Nu Frontiers in a partnership with Hartsorn Creek’s own Ogdoad
+                                Industrial. And we were told an emphasis has been placed on ease of maintenance so that
+                                these colourful spaces can look vibrant for many years to come.</p>
+                            <p>Inside we were soon surrounded by a cornucopia (or dare we say “myriad”?) of delightful
+                                retail outlets, with plans for an indoor pool and mini-golf course in phase two, but we
+                                headed straight to the food court where a variety of culinary options awaited. The only
+                                hiccup was that somebody seemed to have burnt the popcorn and the acrid smell diminished
+                                our appetites a little. Also we couldn’t seem to locate any of the servers. But with the
+                                chaotic scheduling of a project like this such things are expected as new staff get
+                                trained, and when the kinks are worked out we’re excited to try the mini-churros at the
+                                mall’s Mexican restaurant Casa de Samba.</p>
+                            <p>So come on down this weekend, grab an afternoon snack, and indulge in a bit of retail
+                                therapy. (I know we will!) And by the way, a few spaces are still left for any vendors
+                                who might want to consider applying through the official mall website, though we were
+                                told spots are being claimed fast. And expect further updates here at the Gazette as
+                                soon as Vicky’s allowed at those mini-churros.</p>
+                            <p>Nu Frontiers had planned to hold their grand opening this past weekend to ring in the new
+                                millennium, and various unexpected delays and some last-minute artistic perfectionism
+                                might have thrown a few flies into that ointment but the mood was high when we dropped
+                                by. It seemed everyone involved with Myriad Mall’s extensive construction knew that
+                                they’d been part of something truly special, guaranteed to put Hartsorn Creek on the
+                                map.</p>
+                        </div>
+                    </div>
                 </div>
-            </div> 
 
-            <div id = "mall-opening-content" class = "content-page" style = "display: none;">
-                <div class = "main-text">
-                    <h1>Myriad Mall Grand Opening</h1>
-                    <h6>Published January 4, 2000</h6>
-                <div class = "paragraphs">
-                    <p>For those of us with the shopping bug, this weekend promises to be a real treat as an extravagant and long anticipated new shopping complex throws open its doors. And our own Vicky Byatt was allowed inside to take an exclusive early peek.</p>
-                    <p>We were immediately struck by the sense of grandeur before we even stepped through the concrete arch of Myriad Mall’s spacious entryway. Futurist and classical touches are cohesively modernized with vibrant colour, much of this the brainchild of Dorian Stader, popular architect of Nu Frontiers in a partnership with Hartsorn Creek’s own Ogdoad Industrial. And we were told an emphasis has been placed on ease of maintenance so that these colourful spaces can look vibrant for many years to come.</p>
-                    <p>Inside we were soon surrounded by a cornucopia (or dare we say “myriad”?) of delightful retail outlets, with plans for an indoor pool and mini-golf course in phase two, but we headed straight to the food court where a variety of culinary options awaited. The only hiccup was that somebody seemed to have burnt the popcorn and the acrid smell diminished our appetites a little. Also we couldn’t seem to locate any of the servers. But with the chaotic scheduling of a project like this such things are expected as new staff get trained, and when the kinks are worked out we’re excited to try the mini-churros at the mall’s Mexican restaurant Casa de Samba.</p>
-                    <p>So come on down this weekend, grab an afternoon snack, and indulge in a bit of retail therapy. (I know we will!) And by the way, a few spaces are still left for any vendors who might want to consider applying through the official mall website, though we were told spots are being claimed fast. And expect further updates here at the Gazette as soon as Vicky’s allowed at those mini-churros.</p>
-                    <p>Nu Frontiers had planned to hold their grand opening this past weekend to ring in the new millennium, and various unexpected delays and some last-minute artistic perfectionism might have thrown a few flies into that ointment but the mood was high when we dropped by. It seemed everyone involved with Myriad Mall’s extensive construction knew that they’d been part of something truly special, guaranteed to put Hartsorn Creek on the map.</p>
+                <div id="mall-advert-content" class="content-page" style="display: none;">
+                    <div class="main-text">
+                        <h1>Advertorial: Myriad Mall</h1>
+                        <h6>Published February 14, 1998</h6>
+                        <div class="paragraphs">
+                            <p>A new community shopping centre is scheduled to open its doors early next year, and a
+                                number of exciting and trendy brand-name stores already have plans to take advantage of
+                                this exciting opportunity.</p>
+                            <p>We at the Gazette are pleased to let you know that you can add your own business to the
+                                list by filling out a lease application
+                                <a href="./nuhorizons.html">on their website</a>.
+                            </p>
+                            <p>Myriad Mall is a joint venture of Nu Frontiers and Ogdoad Industrial and will boast over
+                                <span class="glitch-number" data-no-effects>▓▓▓,▓▓▓</span> square feet of shops and
+                                amenities.</p>
+                            <p>We’ll surely be covering Myriad Mall again as construction is completed, and we look
+                                forward to seeing you (and your local businesses) there!</p>
+                            <p>This article is paid content in partnership with Nu Frontiers</p>
+                        </div>
+                    </div>
                 </div>
+
+                <div id="kneeling-hub-content" class="content-page" style="display: none;">
+                    <div class="main-text">
+                        <h1>Community Spotlight : The Keeling Head Pub</h1>
+                        <h6>Published October 14, 1999</h6>
+                        <div class="paragraphs">
+                            <!-- EDITABLE -->
+                            <p>There are few in Hartsorn Creek unfamiliar with this local haunt, and even those passing
+                                through are prone to drop in for a whistle-whetting. But even some of us locals might be
+                                unsure of the story behind its moniker, and in the spirit of the spooky season as paper
+                                ghosts and witches were busily erected around us, we decided to ask them about the Pub’s
+                                eccentric name.</p>
+
+                            <p>Throughout sailing history latitude was easy, they told us. A sextant could find the
+                                angle between the horizon and Polaris, or the sun at zenith, and one knew their position
+                                North or South of the equator. Longitude was much trickier, requiring a time dimension.
+                            </p>
+
+                            <p>Before reliable chronometers, naval vessels tried to make do with all sorts of methods
+                                for determining when the sun was overhead some known place like London in order to make
+                                their East-West measurement, such as wounded ship dogs that would yelp in pain in
+                                response to acts performed an ocean away at precisely noon.</p>
+                            <img class="news-img-pub lightbox-img" src="../assets/images/news_photos_3.png">
+                            <p>Such was the proclaimed purpose of the thing in the brine jar, namesake of The Keeling
+                                Head Pub. The barkeep refers to it affectionately as “Murphy.” A head, shrunken in the
+                                South American style, for convenience one presumes, which would let out a cry when its
+                                body was struck or manipulated in some fashion at the agreed navigational hour.</p>
+
+                            <p>Some claim that the head still functions and retains the capacity to scream, though none
+                                of our sources claim to know or speculate on the location of the body, the artifact
+                                having supposedly been found alone hanging in a rusted birdcage within the drowned cabin
+                                of a wreck just off the Labrador coast.</p>
+                            <img class="news-img-pub lightbox-img" src="../assets/images/news_photos_4.png">
+                            <p>Until one of our daring readers locates it, we recommend keeping time the old-fashioned
+                                way the next time you stop by for a pint, though the friendly ambiance, and engaging
+                                local performers on Monday open-mic nights, might still make the hours slip by faster
+                                than intended. We also heartily recommend the pulled pork sandwich.</p>
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <div id = "mall-advert-content" class = "content-page" style = "display: none;">
-                <div class = "main-text">
-                    <h1>Advertorial: Myriad Mall</h1>
-                    <h6>Published February 14, 1998</h6>
-                <div class = "paragraphs">
-                    <p>A new community shopping centre is scheduled to open its doors early next year, and a number of exciting and trendy brand-name stores already have plans to take advantage of this exciting opportunity.</p>
-                    <p>We at the Gazette are pleased to let you know that you can add your own business to the list by filling out a lease application 
-                        <a href="./nuhorizons.html">on their website</a>.</p>
-                    <p>Myriad Mall is a joint venture of Nu Frontiers and Ogdoad Industrial and will boast over <span class="glitch-number" data-no-effects>▓▓▓,▓▓▓</span> square feet of shops and amenities.</p>
-                    <p>We’ll surely be covering Myriad Mall again as construction is completed, and we look forward to seeing you (and your local businesses) there!</p>
-                    <p>This article is paid content in partnership with Nu Frontiers</p>
+                <div id="statue-content" class="content-page" style="display: none;">
+                    <div class="main-text">
+                        <!-- EDITABLE -->
+                        <h1>The Man Behind the Statue</h1>
+                        <h6>Published September 24, 1999</h6>
+                        <div class="paragraphs">
+                            <!-- EDITABLE -->
+                            <p>I suspect nobody ends up with the kind of wealth my family has without a few black marks
+                                on the record. You wouldn’t know it from my grandfather’s landscaping biz, or my aunt’s
+                                charity work overseas (the latter verging on an extended vacation at this point). But it
+                                isn’t from either of them that you likely know the name Elkins.</p>
+
+                            <p>If Hartsorn Creek has one memorable landmark (at least until that mall ever gets built)
+                                it’s the big cast iron statue in the traffic circle on main street, with those little
+                                clay-like flecks around the plaque and the feet like in the Book of Daniel (or could be
+                                that the local magpies are eating something they shouldn’t be). Below the name Emmet
+                                Elkins one notices a bolted-on section of the plaque of more recent addition, and
+                                instead of birth and death dates this portion reads “dead for ninety-nine years,” with
+                                the word “death” rendered in Hebrew as מת. A bit ostentatious for my tastes perhaps, but
+                                then I’m not the sort wanting a statue erected in my honor. (Editor’s note: Probably for
+                                the best.)</p>
+
+                            <p>I was biking to the office this week when the Emmet Elkins statue caught my attention,
+                                with his arm outstretched in that characteristic “see what I’ve given you” pose, and
+                                decided the approaching centennial of his death makes this as good a time as any to take
+                                a trip back into some family history and share my findings with you loyal readers, warts
+                                and all. After all, Emet in Hebrew means Truth.</p>
+
+                            <p>To our collective disappointment, the details I was able to scrounge up thus far are
+                                frustratingly scant. Through a combination of internet research and trips to Harebell
+                                Library I was able to piece together a reasonable picture of the man’s family circa the
+                                19th century. Patrynomic name Iosifovich, Elkins had a brother Efim, and their parents
+                                Tsilia and Abram sent Emmet away with the family housekeeper (unnamed) shortly after
+                                their immigration to Bulgaria in 1867. Few legible photographs of Emmet seem to exist,
+                                though his intermittently malnourished frame certainly could not have lived up to the
+                                giant that graces our main street, but many records exist of his accomplishments.</p>
+
+                            <p>Involvement in the CP Rail line connecting Lethbridge and northern Montana was an early
+                                feather in his cap and, alongside his involvement with Agnes Deans Cameron’s tar sands
+                                work, seemingly kickstarted much of the family fortune, though it also entailed the
+                                usual regrettable details such as the exploitation of Chinese laborers and the
+                                displacement of Blackfoot and Métiis, alongside other likely regrettable externalities.
+                                Still I couldn’t help feeling a sense of pride learning in more detail how an immigrant
+                                of humble beginnings was able to build such a legacy, and perhaps the Elkins’ ongoing
+                                charity work counted for something in the balance.</p>
+
+                            <p>Yet it troubled me that, after hours more research than I had initially intended for this
+                                article, I have not yet managed to find even a precise birth or death date for Emmet or
+                                link any of the details of his life up with my own family tree, as though some black
+                                hole lies at the centre of it all. I’m certain Emmet Iosifovich Elkins and I share
+                                blood, yet he remains as distant and mythical to me as that commemorative statue
+                                gesturing out at his prairie kingdom.</p>
+
+                            <p>And perhaps in the end this is for the best. Despite periodically lofty ambitions, my own
+                                flesh happens to be quite mortal, as a simple yet tiring bike ride into the office amply
+                                demonstrates. And though I intend to keep on riding, striving to condition my body and
+                                even leave my own mark in some small way, the burdens of colonialism and the legends of
+                                Canada’s age of industry are perhaps best left contained in bodies of iron and clay.</p>
+
+                            <p>Editor’s disclaimer: we have been requested by a private individual to maintain the
+                                tradition of updating the plaque mentioned here. An up-to-date version (see below) will
+                                be displayed as part of this article going forward, in commemoration of the Elkins
+                                legacy.</p>
+
+                            <section class="plaque" aria-label="Memorial plaque">
+                                <div class="plaque__rim">
+                                    <div class="plaque__face">
+
+                                        <span class="plaque__screw plaque__screw--left" aria-hidden="true"></span>
+                                        <span class="plaque__screw plaque__screw--right" aria-hidden="true"></span>
+
+                                        <div class="plaque__window">
+                                            <div class="counter">
+                                                <span class="counter__word" dir="rtl" lang="he">
+                                                    <span class="counter__letter counter__letter--mem">מ</span>
+                                                    <span class="counter__letter counter__letter--tav">ת</span>
+                                                </span>
+                                                <span class="counter__value DATA-EDITABLE" id="counter-value">99</span>
+                                            </div>
+                                        </div>
+
+                                        <p class="plaque__text plaque__caption" id="plaque-caption">Deceased for
+                                            ninety-nine years</p>
+
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
                 </div>
+
+                <div id="obituary-content" class="content-page" style="display: none;">
+                    <div class="obituary-container">
+                        <div class="obituary-head obit-marge">
+                            <img src="#" width=100px height=100px>
+                            <div class="obituary-head-text">
+                                <h1>Obituaries : Marge Deckland</h1>
+                                <h3>Published April 27, 2000</h3>
+                            </div>
+                        </div>
+                        <div class="obituary-body obit-marge">
+                            <p>Marge Deckland (born February 02, 1958) was discovered by police yesterday in her
+                                basement apartment.</p>
+                            <p>The precise date and circumstances of her death are not publicly known currently, but she
+                                is now the 97th recorded victim of the flooding and evacuation.</p>
+                            <p>Marge leaves behind a brother and niece, and many friends from the Reader’s Club who
+                                intent to carry on the torch of literacy and wish to extend their heartfelt condolences
+                                to the family at this time.</p>
+                        </div>
+
+                        <div class="obituary-head obit-victoria" hidden>
+                            <img src="#" width=100px height=100px>
+                            <div class="obituary-head-text">
+                                <h1>Obituary: Victoria Byatt</h1>
+                                <h3>Published March 23, 2000</h3>
+                            </div>
+                        </div>
+                        <div class="obituary-body obit-victoria" hidden>
+                            <p>Police have identified the body of Victoria Byatt after a lengthy search. She was
+                                discovered on the Waxwing Basin ‘chipping sparrow’ hiking path wearing her signature
+                                trench coat and high heels, a deadly and puzzling choice for such adverse weather
+                                conditions.</p>
+                            <p>‘Vicky’ had worked right here at the Gazette up until January of this year, and her
+                                incisive brand of hard-hitting journalism will be dearly missed by our staff and
+                                subscribers alike, yet we hope this closure will grant some semblance of peace to her
+                                friends and family after weeks of painful speculation.</p>
+                        </div>
+
+                        <div class="obituary-head">
+                            <img src="../../public/images/amber_photo_1.png" class="amber-image">
+                            <audio id="amber-noise" src="../../public/audio/amber-noise.wav" preload="auto"></audio>
+                            <div class="obituary-head-text">
+                                <h1>Obituary : Amber Stader</h1>
+                                <h3 class="timeline-text" data-alt="Published January 31, 2000" data-no-effects>
+                                    Published March 08, 2000</h3>
+                            </div>
+                        </div>
+                        <div class="obituary-body">
+                            <p>Amber Stader (born May 19, 1980) passed away this morning after a long battle with spinal
+                                cancer.</p>
+                            <p class="timeline-text"
+                                data-alt="Her father Dorian, architect of the recently opened Myriad Mall, has pledged to continue funding cancer research as a legacy to his daughter’s memory."
+                                data-no-effects>Her father Dorian, recent beneficiary of a large contract payout earlier
+                                this year after his much anticipated Myriad Mall project was devastatingly cancelled
+                                days before opening due to the extreme flooding, has pledged he will continue funding
+                                cancer research as a legacy to his daughter’s memory.</p>
+                            <p>“She was a special girl,” says Dorian. “Anyone who met her would agree she was one in a
+                                million.”</p>
+                            <p>Amber had hoped to go into journalism before her illness had put these dreams out of
+                                reach, and she was known to encourage others to chase their own passions on her behalf.
+                            </p>
+                            <p>In Amber’s own words: “Our future is never set in stone.”</p>
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <div id = "kneeling-hub-content" class = "content-page" style = "display: none;">
-                <div class = "main-text">
-    <h1>Community Spotlight : The Keeling Head Pub</h1>
-    <h6>Published October 14, 1999</h6>
-    <div class = "paragraphs">
-        <!-- EDITABLE -->
-        <p>There are few in Hartsorn Creek unfamiliar with this local haunt, and even those passing through are prone to drop in for a whistle-whetting. But even some of us locals might be unsure of the story behind its moniker, and in the spirit of the spooky season as paper ghosts and witches were busily erected around us, we decided to ask them about the Pub’s eccentric name.</p>
+                <div class="comment-container">
+                    <div class="signup">
 
-        <p>Throughout sailing history latitude was easy, they told us. A sextant could find the angle between the horizon and Polaris, or the sun at zenith, and one knew their position North or South of the equator. Longitude was much trickier, requiring a time dimension.</p>
-
-        <p>Before reliable chronometers, naval vessels tried to make do with all sorts of methods for determining when the sun was overhead some known place like London in order to make their East-West measurement, such as wounded ship dogs that would yelp in pain in response to acts performed an ocean away at precisely noon.</p>
-        <img class = "news-img-pub lightbox-img" src ="../assets/images/news_photos_3.png">
-        <p>Such was the proclaimed purpose of the thing in the brine jar, namesake of The Keeling Head Pub. The barkeep refers to it affectionately as “Murphy.” A head, shrunken in the South American style, for convenience one presumes, which would let out a cry when its body was struck or manipulated in some fashion at the agreed navigational hour.</p>
-
-        <p>Some claim that the head still functions and retains the capacity to scream, though none of our sources claim to know or speculate on the location of the body, the artifact having supposedly been found alone hanging in a rusted birdcage within the drowned cabin of a wreck just off the Labrador coast.</p>
-        <img class = "news-img-pub lightbox-img" src ="../assets/images/news_photos_4.png">
-        <p>Until one of our daring readers locates it, we recommend keeping time the old-fashioned way the next time you stop by for a pint, though the friendly ambiance, and engaging local performers on Monday open-mic nights, might still make the hours slip by faster than intended. We also heartily recommend the pulled pork sandwich.</p>
-    </div>
-</div>
-            </div> 
-
-<div id = "statue-content" class = "content-page" style = "display: none;">
-  <div class = "main-text">
-    <!-- EDITABLE -->
-    <h1>The Man Behind the Statue</h1>
-    <h6>Published September 24, 1999</h6>
-    <div class = "paragraphs">
-        <!-- EDITABLE -->
-        <p>I suspect nobody ends up with the kind of wealth my family has without a few black marks on the record. You wouldn’t know it from my grandfather’s landscaping biz, or my aunt’s charity work overseas (the latter verging on an extended vacation at this point). But it isn’t from either of them that you likely know the name Elkins.</p>
-
-        <p>If Hartsorn Creek has one memorable landmark (at least until that mall ever gets built) it’s the big cast iron statue in the traffic circle on main street, with those little clay-like flecks around the plaque and the feet like in the Book of Daniel (or could be that the local magpies are eating something they shouldn’t be). Below the name Emmet Elkins one notices a bolted-on section of the plaque of more recent addition, and instead of birth and death dates this portion reads “dead for ninety-nine years,” with the word “death” rendered in Hebrew as מת. A bit ostentatious for my tastes perhaps, but then I’m not the sort wanting a statue erected in my honor. (Editor’s note: Probably for the best.)</p>
-
-        <p>I was biking to the office this week when the Emmet Elkins statue caught my attention, with his arm outstretched in that characteristic “see what I’ve given you” pose, and decided the approaching centennial of his death makes this as good a time as any to take a trip back into some family history and share my findings with you loyal readers, warts and all. After all, Emet in Hebrew means Truth.</p>
-
-        <p>To our collective disappointment, the details I was able to scrounge up thus far are frustratingly scant. Through a combination of internet research and trips to Harebell Library I was able to piece together a reasonable picture of the man’s family circa the 19th century. Patrynomic name Iosifovich, Elkins had a brother Efim, and their parents Tsilia and Abram sent Emmet away with the family housekeeper (unnamed) shortly after their immigration to Bulgaria in 1867. Few legible photographs of Emmet seem to exist, though his intermittently malnourished frame certainly could not have lived up to the giant that graces our main street, but many records exist of his accomplishments.</p>
-
-        <p>Involvement in the CP Rail line connecting Lethbridge and northern Montana was an early feather in his cap and, alongside his involvement with Agnes Deans Cameron’s tar sands work, seemingly kickstarted much of the family fortune, though it also entailed the usual regrettable details such as the exploitation of Chinese laborers and the displacement of Blackfoot and Métiis, alongside other likely regrettable externalities. Still I couldn’t help feeling a sense of pride learning in more detail how an immigrant of humble beginnings was able to build such a legacy, and perhaps the Elkins’ ongoing charity work counted for something in the balance.</p>
-
-        <p>Yet it troubled me that, after hours more research than I had initially intended for this article, I have not yet managed to find even a precise birth or death date for Emmet or link any of the details of his life up with my own family tree, as though some black hole lies at the centre of it all. I’m certain Emmet Iosifovich Elkins and I share blood, yet he remains as distant and mythical to me as that commemorative statue gesturing out at his prairie kingdom.</p>
-
-        <p>And perhaps in the end this is for the best. Despite periodically lofty ambitions, my own flesh happens to be quite mortal, as a simple yet tiring bike ride into the office amply demonstrates. And though I intend to keep on riding, striving to condition my body and even leave my own mark in some small way, the burdens of colonialism and the legends of Canada’s age of industry are perhaps best left contained in bodies of iron and clay.</p>
-
-        <p>Editor’s disclaimer: we have been requested by a private individual to maintain the tradition of updating the plaque mentioned here. An up-to-date version (see below) will be displayed as part of this article going forward, in commemoration of the Elkins legacy.</p>
-        
-        <div class="article-image">
-            <img src="plaque.png" alt="Dead for ninety-nine years.">
-            <!-- EDITABLE -->
-            <p class="caption">“Dead for ninety-nine years.”</p>
-        </div>
-    </div>
-</div>
-</div> 
-
-<div id = "obituary-content" class = "content-page" style = "display: none;">
-  <div class = "obituary-container">
-    <div class = "obituary-head obit-marge">
-        <img src = "#" width = 100px height = 100px>
-        <div class = "obituary-head-text">
-            <h1>Obituaries : Marge Deckland</h1>
-            <h3>Published April 27, 2000</h3>
-        </div>
-    </div>
-    <div class = "obituary-body obit-marge">
-        <p>Marge Deckland (born February 02, 1958) was discovered by police yesterday in her basement apartment.</p>
-        <p>The precise date and circumstances of her death are not publicly known currently, but she is now the 97th recorded victim of the flooding and evacuation.</p>
-        <p>Marge leaves behind a brother and niece, and many friends from the Reader’s Club who intent to carry on the torch of literacy and wish to extend their heartfelt condolences to the family at this time.</p>
-    </div>
-
-    <div class = "obituary-head obit-victoria" hidden>
-        <img src = "#" width = 100px height = 100px>
-        <div class = "obituary-head-text">
-            <h1>Obituary: Victoria Byatt</h1>
-            <h3>Published March 23, 2000</h3>
-        </div>
-    </div>
-    <div class = "obituary-body obit-victoria" hidden>
-        <p>Police have identified the body of Victoria Byatt after a lengthy search. She was discovered on the Waxwing Basin ‘chipping sparrow’ hiking path wearing her signature trench coat and high heels, a deadly and puzzling choice for such adverse weather conditions.</p>
-        <p>‘Vicky’ had worked right here at the Gazette up until January of this year, and her incisive brand of hard-hitting journalism will be dearly missed by our staff and subscribers alike, yet we hope this closure will grant some semblance of peace to her friends and family after weeks of painful speculation.</p>
-    </div>
-
-    <div class = "obituary-head">
-        <img src = "../../public/images/amber_photo_1.png" class="amber-image">
-        <audio id="amber-noise" src="../../public/audio/amber-noise.wav" preload="auto"></audio>
-        <div class = "obituary-head-text">
-            <h1>Obituary : Amber Stader</h1>
-            <h3 class="timeline-text" data-alt="Published January 31, 2000" data-no-effects>Published March 08, 2000</h3>
-        </div>
-    </div>
-    <div class = "obituary-body">
-        <p>Amber Stader (born May 19, 1980) passed away this morning after a long battle with spinal cancer.</p>
-        <p class="timeline-text" data-alt="Her father Dorian, architect of the recently opened Myriad Mall, has pledged to continue funding cancer research as a legacy to his daughter’s memory." data-no-effects>Her father Dorian, recent beneficiary of a large contract payout earlier this year after his much anticipated Myriad Mall project was devastatingly cancelled days before opening due to the extreme flooding, has pledged he will continue funding cancer research as a legacy to his daughter’s memory.</p>
-        <p>“She was a special girl,” says Dorian. “Anyone who met her would agree she was one in a million.”</p>
-        <p>Amber had hoped to go into journalism before her illness had put these dreams out of reach, and she was known to encourage others to chase their own passions on her behalf.</p>
-        <p>In Amber’s own words: “Our future is never set in stone.”</p>
-    </div>
-  </div>
-</div>
-
-                <div class = "comment-container">
-                    <div class = "signup">
-                        
-                        <a href = "./newsletter.html">
-                            <img src = "../assets/images/news_signup.png">
+                        <a href="./newsletter.html">
+                            <img src="../assets/images/news_signup.png">
                         </a>
 
                     </div>
@@ -199,15 +344,17 @@
         </main>
 
         <!-- EDITABLE -->
-        <nav class = "right-sidebar">
-            <ul class = "nav-links-right">
+        <nav class="right-sidebar">
+            <ul class="nav-links-right">
                 <li><a href="./404pages/news-404.html">About us</a></li>
                 <li><a href="#" class="sidebar-btn" data-target="obituary-content">Obituaries</a></li>
-                <li>Follow our team at <a href="../html/forum.html"><span style = "color: blue">Bulletin Bytes!</span></a></li>
+                <li>Follow our team at <a href="../html/forum.html"><span style="color: blue">Bulletin Bytes!</span></a>
+                </li>
             </ul>
             <img src="../../public/video/deerskull4thestate_small.gif" alt="Deer Skull" id="deerSkull">
         </nav>
 
     </div>
 </body>
+
 </html>

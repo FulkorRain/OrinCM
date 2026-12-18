@@ -103,7 +103,7 @@ function stop() {
 function start() {
     if (isActive) return false;
     if (!isEffectsEnabled()) return false;
-    if (stateManager.isCured() || stateManager.isSuppressed()) return false;
+    if (stateManager.isSuppressed()) return false;
     if (!document.querySelector(SETTINGS.selector)) return false;
 
     isActive = true;

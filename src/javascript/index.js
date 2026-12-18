@@ -3,6 +3,7 @@ import { getPristineText } from "./managers/targets.js";
 import { LINK_CORRUPTION } from "./managers/effect-config.js";
 import { addToCart, formatPrice } from "./cart.js";
 
+const DEFAULT_TAB_ID = "announcements";
 
 function placeholderBanner(label) {
     const svg =
@@ -115,7 +116,7 @@ function renderTab(tabId) {
     }
 
     tabContentElement.innerHTML = tab.articleHTML;
-    _lockCorruptableSizes();
+    lockCorruptableSizes();
     productActionsElement.innerHTML = tab.products.length ? tab.products.map(p =>
         `
         <button type="button" class="mailing-list-button product-add-btn" data-product-id="${p.id}">
@@ -135,8 +136,16 @@ function renderTab(tabId) {
         btn.setAttribute("aria-current", isActive ? "page" : "false");
     });
 }
+function getInitialTabId() {
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get("tab");
 
-function _lockCorruptableSizes() {
+    const exists = STORE_TABS.some(t => t.id === requested);
+    return exists ? requested : DEFAULT_TAB_ID;
+}
+
+
+function lockCorruptableSizes() {
     tabContentElement.querySelectorAll(CORRUPTABLE_SELECTOR).forEach(el => {
         const textNode = [...el.childNodes].find(node => node.nodeType === Node.TEXT_NODE);
         if (!textNode) return;
@@ -158,7 +167,7 @@ function _lockCorruptableSizes() {
 }
 
 function startCorruptableLink() {
-    _lockCorruptableSizes();
+    lockCorruptableSizes();
     linkCorruption.start();
 }
 
@@ -169,10 +178,7 @@ tabButtons.forEach(btn => {
     });
 });
 
-const initiallyActive = document.querySelector("[data-target].active") || tabButtons[0];
-if (initiallyActive) {
-    renderTab(initiallyActive.dataset.target);
-}
+renderTab(getInitialTabId());
 
 if (tabContentElement) {
     linkCorruption();
@@ -184,5 +190,5 @@ let resizeTimer = null;
 
 window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(_lockCorruptableSizes, 200);
+    resizeTimer = setTimeout(lockCorruptableSizes, 200);
 });

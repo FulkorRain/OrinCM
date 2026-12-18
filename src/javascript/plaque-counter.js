@@ -1,3 +1,6 @@
+import { stateManager } from "./managers/state-manager.js";
+
+const ROOT_SELECTOR = '.plaque';
 const COUNTER_ID = 'counter-value';
 const CAPTION_ID = 'plaque-caption';
 const WINDOW_SELECTOR = '.plaque__window';
@@ -100,13 +103,14 @@ function clearSavedNumber() {
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) { }
 }
 
-function init() {
-    const windowElement = document.querySelector(WINDOW_SELECTOR);
-    const counter = document.querySelector(COUNTER_SELECTOR);
-    const face = document.querySelector(FACE_SELECTOR);
-    const word = document.querySelector(WORD_SELECTOR);
-    const mem = document.querySelector(MEM_SELECTOR);
-    const tav = document.querySelector(TAV_SELECTOR);
+function startPlaque(root) {
+
+    const windowElement = root.querySelector(WINDOW_SELECTOR);
+    const counter = root.querySelector(COUNTER_SELECTOR);
+    const face = root.querySelector(FACE_SELECTOR);
+    const word = root.querySelector(WORD_SELECTOR);
+    const mem = root.querySelector(MEM_SELECTOR);
+    const tav = root.querySelector(TAV_SELECTOR);
     const caption = document.getElementById(CAPTION_ID);
 
     if (!windowElement || !counter || !face || !word || !mem || !tav || !caption) {
@@ -245,7 +249,7 @@ function init() {
         captionTimer = null;
         windowElement.getAnimations({ subtree: true }).forEach((a) => a.cancel());
         caption.getAnimations().forEach((a) => a.cancel());
-        document.querySelectorAll(GHOST_SELECTOR).forEach((g) => g.remove());
+        face.querySelectorAll(GHOST_SELECTOR).forEach((g) => g.remove());
     }
 
     function blink(pattern, onValues, offValues) {
@@ -369,6 +373,7 @@ function init() {
         stopAnimations();
 
         playKickOut(captionText);
+        stateManager.cure();
         redirectLater(Math.max(SHUDDER_MS + FALL_MS, DIGITS_DELAY_MS + FLICKER_MS, CAPTION_DELAY_MS + FLICKER_MS));
     }
 
@@ -382,12 +387,25 @@ function init() {
     const faceObserver = new MutationObserver(guardPlaque);
     faceObserver.observe(face, { childList: true });
 
-    window.addEventListener('pageshow', (event) => {
-        if (event.persisted) window.location.reload();
-    });
-
     update();
     ready = true;
 }
 
-init();
+const startedPlaques = new WeakSet();
+
+function findPlaques() {
+    document.querySelectorAll(ROOT_SELECTOR).forEach((root) => {
+        if (startedPlaques.has(root)) return;
+        startedPlaques.add(root);
+        startPlaque(root);
+    });
+}
+
+const pageObserver = new MutationObserver(findPlaques);
+pageObserver.observe(document.documentElement, {childList: true, subtree: true});
+
+window.addEventListener('pageshow', (event) => {
+    if (event.persisted) window.location.reload();
+});
+
+findPlaques();
