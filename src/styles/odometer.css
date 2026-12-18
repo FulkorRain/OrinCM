@@ -1,0 +1,53 @@
+.odometer {
+    --odometer-cell-height: 40px;
+    display: inline-flex;
+    gap: 2px;
+    padding: 4px;
+    border: 2px solid #55657f;
+    border-radius: 6px;
+    background: #0e1522;
+    box-shadow: inset 0 0 6px #000;
+    font-family: monospace;
+    letter-spacing: 0;
+}
+
+.odometer__digit {
+    position: relative;
+    width: 26px;
+    height: var(--odometer-cell-height);
+    overflow: hidden;
+    border-radius: 3px;
+    background: linear-gradient(#4a5a76, #26324a 50%, #151d2e);
+}
+
+.odometer__digit::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0.55), transparent 30%, transparent 70%, rgba(0, 0, 0, 0.55));
+    pointer-events: none;
+}
+
+.odometer__strip {
+    display: flex;
+    flex-direction: column;
+    transform: translateY(0);
+    will-change: transform;
+}
+
+.odometer__strip span {
+    display: block;
+    height: var(--odometer-cell-height);
+    line-height: var(--odometer-cell-height);
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    color: #eef3fb;
+}
+
+.odometer__separator {
+    align-self: center;
+    color: #eef3fb;
+    font-size: 30px;
+    font-weight: bold;
+}

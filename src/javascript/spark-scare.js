@@ -2,6 +2,7 @@ import { stateManager, EVENT_INTENSITY_CHANGED } from './managers/state-manager.
 import { isEffectsEnabled } from './managers/targets.js';
 import { createEarwigBalls } from './spark-earwigs.js';
 import { HIGH_INFECTION } from './scare-settings.js';
+import { playSound } from './sound.js';
 
 const SETTINGS = {
     lightsOutFrom: HIGH_INFECTION,
@@ -12,6 +13,7 @@ const TORCHES_OUT = {
     left: new URL('../assets/images/spark_torch_out_left.png', import.meta.url).href,
     right: new URL('../assets/images/spark_torch_out_right.png', import.meta.url).href,
 };
+const SPOOKY_NOISE = new URL('../assets/audio/spooky_noise.wav', import.meta.url).href;
 const LIT_BACKGROUND = new URL('../assets/images/spark_background.png', import.meta.url).href;
 
 const root = document.documentElement;
@@ -34,9 +36,11 @@ function lightsOut() {
     earwigs = createEarwigBalls(document.querySelector('.bug-zone'), lightsOn);
 }
 
-function lightsOn() {
+function lightsOn(silent) {
     if (!lightsAreOut) return;
     lightsAreOut = false;
+
+    if (silent !== true) playSound(SPOOKY_NOISE);
 
     earwigs.scatter();
 
@@ -59,5 +63,5 @@ document.querySelectorAll('.sidebar-btn').forEach(link => link.addEventListener(
 document.addEventListener(EVENT_INTENSITY_CHANGED, event => {
     if (event.detail.intensity !== 0) return;
     root.classList.remove('spark-swapped');
-    lightsOn();
+    lightsOn(true);
 });
