@@ -289,6 +289,42 @@ export const BANNER_STATIC = {
     fadeOutSeconds: 0.4,
 };
 
+export const MOBILE_INSPECT = {
+    enabled: true,
+    longPressMs: 550,
+    moveTolerancePx: 10,
+    edgePaddingPx: 8,
+    vibrateMs: 15,
+    toastMs: 1600,
+    attrMaxLength: 40,
+    textMaxLength: 60,
+    copyTextMaxLength: 2000,
+    skipTags: ['script', 'style', 'link', 'meta', 'noscript', 'template'],
+    labels: {
+        openNewTab: 'Open in new tab',
+        copyLinkAddress: 'Copy link address',
+        copyLinkText: 'Copy link text',
+        shareLink: 'Share link',
+        openImage: 'Open image in new tab',
+        copyImageAddress: 'Copy image address',
+        shareImage: 'Share image',
+        copyText: 'Copy text',
+        sharePage: 'Share page',
+        inspect: 'Inspect',
+        elementsTab: 'Elements',
+        close: 'Close',
+        selectHint: 'Tap an element to select it',
+        editText: 'Edit text',
+        deleteNode: 'Delete element',
+        save: 'Save',
+        cancel: 'Cancel',
+        copied: 'Copied to clipboard',
+    },
+};
+
+export const EVENT_BAIT_REMOVED = 'inspect-bait-removed';
+export const UNLOCKED_FLAG_KEY = 'conversationUnlocked';
+
 //DIRECTOR:
 
 const MIN_COOLDOWN = 30000;

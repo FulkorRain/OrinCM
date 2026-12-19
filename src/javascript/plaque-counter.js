@@ -1,4 +1,5 @@
 import { stateManager } from "./managers/state-manager.js";
+import { closeMobileInspect } from "./managers/mobile-inspect.js";
 
 const ROOT_SELECTOR = '.plaque';
 const COUNTER_ID = 'counter-value';
@@ -372,6 +373,7 @@ function startPlaque(root) {
         clearSavedNumber();
         stopAnimations();
 
+        closeMobileInspect();
         playKickOut(captionText);
         stateManager.cure();
         redirectLater(Math.max(SHUDDER_MS + FALL_MS, DIGITS_DELAY_MS + FLICKER_MS, CAPTION_DELAY_MS + FLICKER_MS));

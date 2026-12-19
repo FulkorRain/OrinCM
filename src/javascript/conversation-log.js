@@ -1,6 +1,8 @@
+import { EVENT_BAIT_REMOVED, UNLOCKED_FLAG_KEY } from "./managers/effect-config.js";
+
 const STORAGE_KEY = 'conversationFixed';
 
-const JUMPSCARE_REDIRECT_URL = '404pages/diary-jumpscare-404.html';
+const REDIRECT_URL = './nuhorizons.html';
 
 const DISTORTION_DURATION_MS = 5000;
 
@@ -10,8 +12,10 @@ const GLITCH_CHARS = '!@#$%^&*<>/\\|~▓▒░';
 
 const DISTORT_TRIGGER_THRESHOLD = 0.1;
 
-const SOUND_ID = "mall-music";
-const SOUND_VOLUME = 0.25;
+const UNLOCKED_READ_DURATION_MS = 15000;
+
+let isUnlocked = false;
+let distortionTimers = null;
 
 const NORMAL_MESSAGES = [
   { speaker: 'Vic23', text: 'Hey are you around?' },
@@ -158,34 +162,46 @@ function runDistortionThenRedirect(zone, logEl) {
 
   const scrambleInterval = setInterval(() => scrambleOnce(zone), DISTORTION_TICK_MS);
 
-  playSound();
-
-  setTimeout(() => {
+  const redirectTimeout = setTimeout(() => {
     clearInterval(scrambleInterval);
-    window.location.href = JUMPSCARE_REDIRECT_URL;
+    window.location.href = REDIRECT_URL;
   }, DISTORTION_DURATION_MS);
+
+  distortionTimers = {scrambleInterval, redirectTimeout};
 }
 
-function playSound() {
-  const sound = document.getElementById(SOUND_ID);
-  if (!sound) return;
-  console.log("in here");
+function runUnlockedReadThenRedirect(zone, logEl) {
+  zone.classList.remove('pre-reveal', 'distort-active');
+  logEl.classList.remove('distort-active-bg');
 
-  try {
-    sound.volume = SOUND_VOLUME;
-    sound.currentTime = 0;
-    const playPromise = sound.play();
-    console.log("sound played probably?");
-    if (playPromise) {
-      playPromise.catch((error) => {
-        console.error("msn mall music sound error:", error);
-      });
-    }
-  } catch (error) {
-    console.error("msn mall music could not play:", error);
+  zone.replaceChildren();
+  renderMessages(DISTORTABLE_MESSAGES, zone);
+  setTimeout(() => {
+    window.location.href = REDIRECT_URL;
+  }, UNLOCKED_READ_DURATION_MS);
+}
+
+function unlock(zone, logEl) {
+  if (isUnlocked) return;
+  isUnlocked = true;
+
+  if (distortionTimers) {
+    clearInterval(distortionTimers.scrambleInterval);
+    clearTimeout(distortionTimers.redirectTimeout);
+    distortionTimers = null;
+    runUnlockedReadThenRedirect(zone, logEl);
   }
 }
 
+function consumeUnlockedFlag() {
+  try {
+    const hasKey = localStorage.getItem(UNLOCKED_FLAG_KEY) === 'true';
+    localStorage.removeItem(UNLOCKED_FLAG_KEY);
+    return hasKey;
+  } catch (error) {
+    return false;
+  }
+}
 
 function init() {
   const logContainer = document.getElementById('conversationLog');
@@ -203,13 +219,22 @@ function init() {
     return;
   }
 
+  isUnlocked = consumeUnlockedFlag();
+
+  document.addEventListener(EVENT_BAIT_REMOVED, () => unlock(distortZone, logContainer));
+
   distortZone.classList.add('pre-reveal');
 
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         observer.unobserve(distortZone);
-        runDistortionThenRedirect(distortZone, logContainer);
+        if (isUnlocked) {
+          runUnlockedReadThenRedirect(distortZone, logContainer);
+        } else {
+
+          runDistortionThenRedirect(distortZone, logContainer);
+        }
       }
     });
   }, { threshold: DISTORT_TRIGGER_THRESHOLD });

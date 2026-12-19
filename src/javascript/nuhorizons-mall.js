@@ -45,8 +45,6 @@ function shuffleText() {
 function arrive() {
     leaving = false;
     shuffleText();
-    // console.log(stateManager.isUninfected());
-    // console.log(stateManager.getIntensity());
     if (!scaresOn() || !stateManager.isUninfected()) return;
     console.log("past the last line");
     playSound();

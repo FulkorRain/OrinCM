@@ -4,14 +4,34 @@ const startDelayMs = 100;
 const travelDuration = 3.0;
 const edgeBuffer = 100;
 
+const fullEndX = 200;
+const fullEndY = 100;
+
+const exitsStorageKey = "golem_mall_exits";
+const peekTriggerValue = 1;
+const peekVisibleFraction = 0.40;
+
+function isPeekMode() {
+    try {
+        const value = localStorage.getItem(exitsStorageKey);
+        return Number(value) === peekTriggerValue;
+    } catch (error) {
+        return false;
+    }
+}
+
 function getStartTransform(element) {
     const rect = element.getBoundingClientRect();
-
     const y = (window.innerHeight - rect.top) + edgeBuffer;
-
     const x = (window.innerWidth / 6) + edgeBuffer; 
-
     return {x , y};
+}
+
+function getPeekEndTransformation(element) {
+    const rect = element.getBoundingClientRect();
+    const visiblePx = rect.height * peekVisibleFraction;
+    const y = (window.innerHeight - rect.top) - visiblePx;
+    return {x: fullEndX, y};
 }
 
 const waveSwitchMinMs = 100;
@@ -62,6 +82,7 @@ function playFigureRise() {
         });
     } else {
         const start = getStartTransform(riseElement);
+        const end = isPeekMode() ? getPeekEndTransformation(riseElement) : {x: fullEndX, y: fullEndY};
         gsap.set(riseElement, {x: start.x, y:start.y, visibility: "visible"});
 
         timeline = gsap.timeline({delay: startDelayMs/ 1000});
@@ -72,8 +93,8 @@ function playFigureRise() {
         }, null, soundDelaySeconds);
         
         timeline.to(riseElement, {
-            x: 200,
-            y: 100,
+            x: end.x,
+            y: end.y,
             duration: travelDuration,
             ease: "power2.out"
         });
