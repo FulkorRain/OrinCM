@@ -31,25 +31,35 @@
 }
 
 .sidebar li {
-    background-color: red;
-    border: 2px black solid;
-    height: 50px;
+    position: relative;
+    width: 230px;
+    aspect-ratio: 540 / 230;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
     display: flex;
-    padding: 5px;
 }
 
 .sidebar a {
     text-decoration: none;
-    background-color: white;
-    color: black;
+    color: #fff;
+    text-shadow: 0 1px 2px #000, 0 0 4px #000;
     font-weight: bold;
-    font-size: 16px;
+    font-size: 17px;
+    line-height: 1.1;
     display: flex;
     flex-grow: 1;
     justify-content: center;
     align-items: center;
     text-align: center;
+    padding: 0 8%;
 }
+
+.clay-announcements { background-image: url(../assets/images/clay_announcements.png); }
+.clay-space_dracula { background-image: url(../assets/images/clay_space_dracula.png); }
+.clay-demon_gate { background-image: url(../assets/images/clay_demon_gate.png); }
+.clay-supervillains { background-image: url(../assets/images/clay_supervillains.png); }
+.clay-about { background-image: url(../assets/images/clay_about.png); }
+.clay-contact { background-image: url(../assets/images/clay_contact.png); }
 
 .main-content-grid {
     display: grid;
@@ -275,7 +285,7 @@
 }
 
 .sidebar li:hover {
-    background-color: #b30000;
+    filter: brightness(1.15);
     transform: scale(1.05);
     transition: all 0.2s ease;
     cursor: pointer;
@@ -284,17 +294,15 @@
 
 
 .sidebar li:active {
-    background-color: red;
+    filter: brightness(0.9);
     transform: scale(1.0);
     transition: all 0.1s ease;
 }
 
-.sidebar a {
-    transition: background-color 0.2s ease;
-}
 
-.sidebar a.active {
-    background-color: #f3d3d0
+
+.sidebar li:has(a.active) {
+    filter: brightness(1.2) drop-shadow(0 0 6px #f3d3d0);
 }
 
 .header-container img {
@@ -320,7 +328,7 @@
 body {
     margin: 0;
     padding: 0;
-    background-color: #c0c0c0;
+    background: #1b1613 url(../assets/images/index_background.jpg) center / cover fixed;
     display: flex;
     justify-content: center;
 }
@@ -360,6 +368,13 @@ body {
 
     .sidebar ul {
         margin-right: 0;
+        grid-template-columns: 1fr 1fr;
+        justify-items: center;
+    }
+
+    .sidebar li {
+        width: 100%;
+        max-width: 250px;
     }
 
     .main-content {
@@ -376,7 +391,12 @@ body {
     }
 
     .header-container {
-        height: 15vh;
+        height: auto;
+    }
+
+    .header-container img {
+        height: auto;
+        display: block;
     }
 }
 

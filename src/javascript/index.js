@@ -2,6 +2,10 @@ import { linkCorruption } from "./effects/link-corruption.js";
 import { getPristineText } from "./managers/targets.js";
 import { LINK_CORRUPTION } from "./managers/effect-config.js";
 import { addToCart, formatPrice } from "./cart.js";
+import { stateManager, EVENT_INTENSITY_CHANGED } from "./managers/state-manager.js";
+import { isEffectsEnabled } from "./managers/targets.js";
+import { HIGH_INFECTION } from "./scare-settings.js";
+import { play } from "./rain-transition.js";
 
 const DEFAULT_TAB_ID = "announcements";
 
@@ -108,6 +112,25 @@ productActionsElement.addEventListener("click", (event) => {
     showAddedFeedback(buttonElement, product);
 });
 
+let currentTabId = null;
+const mobileQuery = window.matchMedia("(max-width: 768px)");
+const BANNER_NO_GOLEM = new URL("../assets/images/index_banner_no_golem.png", import.meta.url).href;
+const BANNER_NO_GOLEM_MOBILE = new URL("../assets/images/index_banner_no_golem_mobile.png", import.meta.url).href;
+
+function applyBanner() {
+    const tab = STORE_TABS.find(t => t.id === currentTabId);
+    if (!tab || !bannerImageElement) return;
+    let src = tab.bannerImage;
+    if (tab.id === "announcements" && isEffectsEnabled() && stateManager.getIntensity() >= HIGH_INFECTION) {
+        src = mobileQuery.matches ? BANNER_NO_GOLEM_MOBILE : BANNER_NO_GOLEM;
+    }
+    if (bannerImageElement.getAttribute("src") !== src) bannerImageElement.src = src;
+    bannerImageElement.alt = tab.bannerAlt;
+}
+
+document.addEventListener(EVENT_INTENSITY_CHANGED, applyBanner);
+mobileQuery.addEventListener("change", applyBanner);
+
 function renderTab(tabId) {
     const tab = STORE_TABS.find(t => t.id === tabId);
     if (!tab) {
@@ -125,10 +148,8 @@ function renderTab(tabId) {
         </button>
         `).join("") : "";
 
-    if (bannerImageElement) {
-        bannerImageElement.src = tab.bannerImage;
-        bannerImageElement.alt = tab.bannerAlt;
-    }
+    currentTabId = tabId;
+    applyBanner();
 
     tabButtons.forEach(btn => {
         const isActive = btn.dataset.target === tabId;
@@ -174,7 +195,12 @@ function startCorruptableLink() {
 tabButtons.forEach(btn => {
     btn.addEventListener("click", (event) => {
         event.preventDefault();
-        renderTab(btn.dataset.target);
+        const target = btn.dataset.target;
+        if (target === "announcements" || target === currentTabId) {
+            renderTab(target);
+            return;
+        }
+        play(() => renderTab(target));
     });
 });
 

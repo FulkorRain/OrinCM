@@ -6,12 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Night Of Pan</title>
     <link rel="stylesheet" href="../styles/night-of-pan-diary.css">
+    <link rel="stylesheet" href="../styles/odometer.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
     <script type="module" src="../javascript/managers/effect-boot.js"></script>
     <script src="../javascript/overlay.js" defer></script>
     <script src="../javascript/nightofpan.js" defer></script>
+    <script type="module" src="../javascript/odometer.js"></script>
+    <script type="module" src="../javascript/pan-pumpkins.js"></script>
     <script type="module" src="../javascript/managers/effect-boot.js"></script>
     <style>
         #modular-overlay {
@@ -66,14 +69,17 @@
         }
 
         #modular-overlay[data-version="v2"] #overlay-button {
-            background: #8b8bff;
-            border: 3px solid #ff00ff;
-            border-radius: 12px;
-            padding: 10px 55px;
-            font-size: 4.5rem;
-            font-family: "Comic Sans MS", "Chalkboard SE", cursive;
-            color: #000;
+            background: none;
+            border: 0;
+            padding: 0;
+            line-height: 0;
         }
+
+        #overlay-button img {
+            width: min(240px, 40vw);
+            height: auto;
+        }
+
 
         #overlay-button:active {
             transform: scale(0.95);
@@ -97,7 +103,10 @@
         <h1 class="v2-title">Night of Pan</h1>
         <p class="v2-subtitle">A sanctum for those with open eyes <img src="../assets/images/pan_eyes.gif" width="160"
                 height="48"></p>
-        <button id="overlay-button">Enter</button>
+        <button id="overlay-button" type="button" aria-label="Enter">
+            <img class="btn-up" src="../assets/images/pan_enter_normal.png" alt="">
+            <img class="btn-down" src="../assets/images/pan_enter_clicked.png" alt="">
+        </button>
     </section>
 
     <div class="layout-container">
@@ -127,6 +136,7 @@
             </div>
 
             <div id="home-content" class="content-page">
+                <img class="spooky-pumpkin" src="../assets/images/spooky_pumpkin_1.png" alt="" hidden data-no-effects>
                 <!-- EDITABLE -->
                 <p>I won’t be sending any more web traffic his way than necessary, I’ll leave his guestbook ravings so
                     you can see all you need to, but here are some screenshots I collected. Those who know their Sacred
@@ -145,8 +155,9 @@
             </div>
 
             <div id="example1-content" class="content-page" style="display: none;">
+                <img class="spooky-pumpkin" src="../assets/images/spooky_pumpkin_2.png" alt="" hidden data-no-effects>
                 <!-- EDITABLE -->
-                <img src="../assets/images/pan_pumpkin_ghost.gif" width="333" height="157">
+                <img class="whimsy-pumpkin" src="../assets/images/pan_pumpkin_ghost.gif" width="333" height="157">
                 <p>Happy Sauin once-fools and sexy ghouls! Many of you know this as the time of year when the spirits
                     get more active. But what you may not know is that the thinning of the veil has some other effects
                     like amplifying memories of past lives.</p>
@@ -167,6 +178,7 @@
             </div>
 
             <div id="example2-content" class="content-page" style="display: none;">
+                <img class="spooky-pumpkin" src="../assets/images/spooky_pumpkin_3.png" data-rotten="3" alt="" hidden data-no-effects>
                 <!-- EDITABLE -->
                 <p>The panic that’s captured the minds of the masses this lunar cycle has been the looming millennium
                     and the fear that our precious computer gods will abandon us. But fear not, a great change in
@@ -191,6 +203,7 @@
             </div>
 
             <div id="example3-content" class="content-page" style="display: none;">
+                <img class="spooky-pumpkin" src="../assets/images/spooky_pumpkin_4.png" data-rotten="4" alt="" hidden data-no-effects>
                 <!-- EDITABLE -->
                 <p>Purim Sameach my Jewish friends! As many know, this Monday and Tuesday we celebrate the anniversary
                     of the defeat of Haman *cue LOUD NOISES!* and we feast on triangles representing his ears. So even
@@ -221,10 +234,33 @@
 
             </div>
 
-            <div class="footer-section">
-                <button class="guestbook-btn" onclick="window.location.href='../html/spark.html'">Guestbook</button>
+            <div id="guestbook-content" class="content-page" style="display: none;">
+                <h2 class="guestbook-title">Guestbook</h2>
+                <div class="guestbook-entry">
+                    <p class="guestbook-name"><em>TruthWolf23</em></p>
+                    <p class="guestbook-website">Website: <a href="../html/spark.html">the irreplaceable spark</a></p>
+                    <p>We can all see you're a SHILL for big government! Don't think you're hidden behind this HIPPY shit we all can see you're being paid by NASA and the CIA. Maybe you should give some of that money to smeone who can make you a readible website instead of this sissy fake STAR crap?? Eat shit!!</p>
+                </div>
+                <div class="guestbook-entry">
+                    <p class="guestbook-name"><em>Fulcanelli</em></p>
+                    <p class="guestbook-website">Website: <a href="#">Elixir_of_Life</a></p>
+                    <p>Bless you for carrying the torch of wisdom in this corrupted world. Keep spreading the light!<br>
+                        If you get a chance, have a look at my Beaded Creations store on Youngmonkey. I've recently branched out into Celtic stuff and some Morrigan prayer beads might just help keep y'all safe from those Fomorians you mentioned ;)<br>
+                        The divine in me honors the divine in you. &lt;3</p>
+                </div>
+                <div class="guestbook-entry">
+                    <p class="guestbook-name"><em>Kimberly</em></p>
+                    <p>I'm going to ABCO later do you need more yeast?</p>
+                </div>
+            </div>
 
-                <div class="hit-counter">01234</div>
+            <div class="footer-section">
+                <button class="guestbook-btn" type="button" aria-label="Guestbook">
+                    <img class="btn-up" src="../assets/images/pan_guestbook_normal.png" alt="">
+                    <img class="btn-down" src="../assets/images/pan_guestbook_clicked.png" alt="">
+                </button>
+
+                <div class="hit-counter" data-odometer="01234" data-no-effects>01234</div>
 
                 <div class="banner-ad" data-banner>
                     <img src="../../public/images/banner-2" alt="Ad Banner">
