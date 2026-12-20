@@ -24,6 +24,13 @@ const comments = {
             website: "",
             websiteUrl: "",
             text: "Does any one no if they take Costco membership card in the US?"
+        },
+        {
+            user: "Vicky23",
+            website: "",
+            websiteUrl: "",
+            text: "Amber if you see this can you please reach out? I tried texting your dad... I just need to know that you made it out okay.",
+            onlyOn: "final-page",
         }
     ],
     "mall-opening-content": [
@@ -84,6 +91,8 @@ const comments = {
 
 const container = document.querySelector('.comment-container');
 
+const finalPage = document.body.dataset.pageId;
+
 function renderComments(targetId) {
     const existingComments = container.querySelectorAll('.comment-entry');
     existingComments.forEach(comment => comment.remove());
@@ -92,6 +101,11 @@ function renderComments(targetId) {
 
     if (currentComments) {
         currentComments.forEach(comment => {
+
+            if (comment.onlyOn && comment.onlyOn !== finalPage) {
+                return;
+            }
+
             const commentDiv = document.createElement('div');
             commentDiv.className = 'comment-entry';
             

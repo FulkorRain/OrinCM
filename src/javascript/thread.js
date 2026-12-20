@@ -67,7 +67,7 @@ function buildPostTable(post) {
     userPanel.innerHTML = `
         <a href="404pages/forum-404.html" class="username">${escapeHTML(post.author)}</a>
         <div class="user-title">${escapeHTML(post.userTitle)}</div>
-        <img src="${escapeHTML(post.avatar)}" class="avatar" alt="avatar">
+        <img src="${escapeHTML(post.avatar)}" class="avatar" alt="avatar" height=80 width=80>
         <div class="user-stats">
             Join Date: ${escapeHTML(post.joinDate)}<br>
             Posts: ${post.postCount}<br>
@@ -145,6 +145,10 @@ function findThread(id) {
     if (PUBLIC_THREADS[i].id === id) {
       return PUBLIC_THREADS[i];
     }
+  }
+
+  if (id === SPECIAL_THREAD.id) {
+    return SPECIAL_THREAD;
   }
 
   return null;

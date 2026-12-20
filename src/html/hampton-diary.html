@@ -18,7 +18,13 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: #ffff88;
+            background-image: url('../assets/images/haven_background.png');
+            background-position: center center;
+            background-size: 300px;
+            background-attachment: fixed;
+            color: black;
+            margin: 0;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -26,6 +32,7 @@
             z-index: 10000;
             text-align: center;
             font-family: "Comic Sans MS", "Chalkboard SE", cursive;
+            box-sizing: border-box;
         }
 
         #modular-overlay h1 {
@@ -145,15 +152,30 @@
                     </div>
                 </div>
 
+                <div id = "guestbook-content" class = "content-page" style = "display: none;" data-no-effects>
+                    <h2 class="guestbook-title">Guestbook</h2>
+                    <div class="guestbook-entry">
+                        <p class="guestbook-name"><em>the diver</em></p>
+                        <p class="guestbook-text" aria-label="Illegible text"></p>
+                    </div>
+                </div>
+
                 <div class="footer-section">
-                   <img class = "guestbook-btn" src = "../assets/images/haven_guestbook_button.gif" width = "288" height = "177">
+                   <img class = "guestbook-btn" src = "../assets/images/haven_guestbook_button.gif" width = "288" height = "177" role="button" tabindex="0" alt="Guestbook">
                     <div class="hit-counter">01234</div>
-                    <img src="#" alt="Ad Banner" class="banner-ad">
-                    <div class="bottom-nav">
-                        <a href="#">[Back]</a> <a href="./night-of-pan-diary.html">[Next]</a>
+                    <div class="banner-ad" data-banner>
+
+                        <img src="../../public/images/banner-1" alt="Ad Banner" class="banner-ad">
+                    </div>
+                    <div class="webring">
+                        <p class="webring-title">WebRing</p>
+                        <div class="bottom-nav">
+                            <a href="#">[Back]</a> <a href="./night-of-pan-diary.html">[Next]</a>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+        <script type="module" src="../javascript/haven-guestbook.js"></script>
 </body>
 </html>

@@ -6,7 +6,6 @@ const CURED_INTENSITY = 0;
 const START_INTENSITY = 0;
 const STORAGE_KEY = 'golem_spooky_intensity';
 const EFFECTS_KEY = 'golem_effects_state';
-const CURED_KEY = 'golem_infection_cured';
 const DEFAULT_PAGE_ID = 'home';
 
 const EVENT_INTENSITY_CHANGED = 'intensity-changed';
@@ -56,14 +55,13 @@ function _readStoredIntensity() {
     return Math.min(MAX_INTENSITY, Math.max(CURED_INTENSITY, parsed));
 }
 
-function _readCured() {
-    return _storageGet(CURED_KEY) === '1';
-}
-
 function _getPageId() {
     const fromBody = document.body ? document.body.dataset.pageId : undefined;
     if (fromBody) return fromBody;
-    const path = location.pathname.replace(/index\.html$/, '').replace(/\/+$/, '');
+    const path = location.pathname
+        .replace(/index\.html$/, '')
+        .replace(/\.html$/, '')
+        .replace(/^\/+|\/+$/g, '');
     return path || DEFAULT_PAGE_ID;
 }
 
@@ -78,16 +76,14 @@ function _loadAllEffects() {
 
 function _saveAllEffects(all) {
     _storageSet(EFFECTS_KEY, JSON.stringify(all));
-} 
+}
 
 const stateManager = (() => {
     let intensity = _readStoredIntensity();
-    let cured = _readCured();
     let suppressed = false;
 
     function _setIntensity(next) {
         if (suppressed) return;
-        if (cured) return;
         if (!Number.isFinite(next)) return;
         next = _clamp(Math.round(next));
         if (next === intensity) return;
@@ -99,13 +95,11 @@ const stateManager = (() => {
     }
 
     window.addEventListener('storage', (event) => {
-        if (event.key === CURED_KEY) {
-            cured = _readCured();
-        } else if (event.key === STORAGE_KEY) {
+        if (event.key === STORAGE_KEY) {                                                     // ← CHANGED (was "else if"; the CURED_KEY branch before it is gone)
             const previous = intensity;
             intensity = _readStoredIntensity();
             if (!suppressed && intensity !== previous) {
-                _emit (EVENT_INTENSITY_CHANGED, {intensity, previous, suppressed: false});
+                _emit(EVENT_INTENSITY_CHANGED, {intensity, previous, suppressed: false});
             }
         } else if (event.key === EFFECTS_KEY && event.newValue === null && !suppressed) {
             _emit(EVENT_INFECTION_CURED);
@@ -113,7 +107,7 @@ const stateManager = (() => {
     });
 
     return {
-        getIntensity () {
+        getIntensity() {
             return suppressed ? 0 : intensity;
         },
         getStoredIntensity() {
@@ -125,11 +119,8 @@ const stateManager = (() => {
         isSuppressed() {
             return suppressed;
         },
-        isCured() {
-            return cured;
-        },
         isUninfected() {
-            return !cured && intensity === START_INTENSITY;
+            return intensity === START_INTENSITY;                                            // ← CHANGED (no cured check)
         },
         getPageId() {
             return _getPageId();
@@ -138,7 +129,7 @@ const stateManager = (() => {
             _setIntensity(value);
         },
         increaseIntensity() {
-            _setIntensity(intensity + 1); 
+            _setIntensity(intensity + 1);
         },
         decreaseIntensity() {
             if (intensity === START_INTENSITY) return;
@@ -148,14 +139,12 @@ const stateManager = (() => {
             if (suppressed) return;
             const previous = intensity;
             suppressed = true;
-            _emit (EVENT_INTENSITY_CHANGED,{intensity: 0, previous, suppressed: true});
+            _emit(EVENT_INTENSITY_CHANGED, {intensity: 0, previous, suppressed: true});
         },
         cure() {
             if (suppressed) return;
-            if (cured || intensity === CURED_INTENSITY) return;
+            if (intensity === CURED_INTENSITY) return;                                       // ← CHANGED (no cured check)
             const previous = intensity;
-            cured = true;
-            _storageSet(CURED_KEY, '1');
             _storageRemove(EFFECTS_KEY);
             _emit(EVENT_INFECTION_CURED);
 
@@ -189,7 +178,7 @@ const stateManager = (() => {
             return !!page && Object.hasOwn(page, effectId);
         }
     }
-   
+
 })();
 
 export {stateManager, MIN_INTENSITY, MAX_INTENSITY, CURED_INTENSITY, EVENT_INTENSITY_CHANGED, EVENT_INFECTION_CURED};

@@ -1,0 +1,265 @@
+*:where(.plaque, .plaque *) {
+  box-sizing: border-box;
+}
+
+.plaque {
+  --plaque-size: 20px;
+  --plaque-width: 30em;
+  --scoop-radius: 1.8em;
+  --rim-width: 0.6em;
+
+  --counter-font-size: 4.3em;
+  --digit-advance: 0.5em;
+  --digit-gap: 0.03em;
+  --cell-height: 0.98em;
+  --cell-divider-width: 0.035em;
+
+  --font-text: "Tinos", "Times New Roman", Times, serif;
+  --font-hebrew: "Frank Ruhl Libre", "Times New Roman", serif;
+
+  --rim-base-light: #c4c27c;
+  --rim-base-dark: #a0a74e;
+  --rim-edge-light: #f0d890;
+  --rim-edge-dark: rgba(61, 43, 23, 0.6);
+
+  --face-left: #77723c;
+  --face-right: #654d22;
+  --face-glow: rgba(147, 165, 99, 0.5);
+  --face-line: #3d2b17;
+
+  --text-gold: #c2ba69;
+  --text-edge: #e8e2a0;
+
+  --screw-size: 1.15em;
+  --screw-gold-light: #f3dd8e;
+  --screw-gold-mid: #c4a24a;
+  --screw-gold-dark: #6e5420;
+  --screw-slot: #2a1a08;
+  --screw-slot-edge: rgba(255, 236, 170, 0.45);
+  --screw-angle-left: 38deg;
+  --screw-angle-right: -24deg;
+
+  --window-frame: #281609;
+  --window-lip: #8f9a4a;
+
+  --cell-fill: linear-gradient(180deg, #1d1006 0%, #3a1d0e 6%, #86602a 13%, #daad51 24%, #d8aa4f 60%, #a77a31 66%, #7f5723 74%, #4a2a12 90%, #1d0f06 100%);
+  --cell-divider: #180d06;
+  --digit-color: #150a06;
+  --digit-edge: rgba(218, 173, 81, 0.55);
+  --hebrew-color: #000;
+
+  --rim-streaks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='160'%3E%3Cfilter id='pale' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.11' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.96  0 0 0 0 0.88  0 0 0 0 0.55  1.8 0 0 0 -0.7'/%3E%3C/filter%3E%3Cfilter id='green' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.13' numOctaves='3' seed='17'/%3E%3CfeColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.6  0 0 0 0 0.28  1.8 0 0 0 -0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23pale)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23green)' opacity='0.8'/%3E%3C/svg%3E");
+  --face-speckle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='lite' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0.7  0 0 0 0 0.75  0 0 0 0 0.4  2.4 0 0 0 -1.15'/%3E%3C/filter%3E%3Cfilter id='dark' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' seed='31'/%3E%3CfeColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.12  0 0 0 0 0.04  2.4 0 0 0 -1.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23lite)' opacity='0.55'/%3E%3Crect width='100%25' height='100%25' filter='url(%23dark)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+.plaque {
+  width: var(--plaque-width);
+  max-width: 100%;
+  margin-inline: auto;
+  font-size: min(var(--plaque-size), 3vw);
+  filter: drop-shadow(0 0.1em 0.15em rgba(0, 0, 0, 0.25));
+}
+
+.plaque__rim,
+.plaque__face {
+  mask:
+    radial-gradient(circle at var(--mask-o) var(--mask-o), transparent var(--mask-r), #000 calc(var(--mask-r) + 0.5px)) top left,
+    radial-gradient(circle at calc(100% - var(--mask-o)) var(--mask-o), transparent var(--mask-r), #000 calc(var(--mask-r) + 0.5px)) top right,
+    radial-gradient(circle at var(--mask-o) calc(100% - var(--mask-o)), transparent var(--mask-r), #000 calc(var(--mask-r) + 0.5px)) bottom left,
+    radial-gradient(circle at calc(100% - var(--mask-o)) calc(100% - var(--mask-o)), transparent var(--mask-r), #000 calc(var(--mask-r) + 0.5px)) bottom right;
+  mask-size: 51% 51%;
+  mask-repeat: no-repeat;
+  -webkit-mask:
+    radial-gradient(circle at var(--mask-o) var(--mask-o), transparent var(--mask-r), #000 calc(var(--mask-r) + 0.5px)) top left,
+    radial-gradient(circle at calc(100% - var(--mask-o)) var(--mask-o), transparent var(--mask-r), #000 calc(var(--mask-r) + 0.5px)) top right,
+    radial-gradient(circle at var(--mask-o) calc(100% - var(--mask-o)), transparent var(--mask-r), #000 calc(var(--mask-r) + 0.5px)) bottom left,
+    radial-gradient(circle at calc(100% - var(--mask-o)) calc(100% - var(--mask-o)), transparent var(--mask-r), #000 calc(var(--mask-r) + 0.5px)) bottom right;
+  -webkit-mask-size: 51% 51%;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.plaque__rim {
+  --mask-r: var(--scoop-radius);
+  --mask-o: 0px;
+  padding: var(--rim-width);
+  background:
+    var(--rim-streaks),
+    linear-gradient(100deg, var(--rim-base-light) 0%, #a9ab55 30%, var(--rim-base-dark) 100%);
+  box-shadow:
+    inset 0.04em 0.04em 0 var(--rim-edge-light),
+    inset -0.04em -0.04em 0 var(--rim-edge-dark);
+}
+
+.plaque__face {
+  --mask-r: calc(var(--scoop-radius) + var(--rim-width));
+  --mask-o: calc(var(--rim-width) * -1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85em;
+  padding: 0.95em 1.4em 0.66em;
+  overflow: clip;
+  background:
+    var(--face-speckle),
+    radial-gradient(ellipse at 12% 10%, var(--face-glow), transparent 55%),
+    linear-gradient(90deg, var(--face-left), #6f6a38 45%, var(--face-right));
+  box-shadow:
+    inset 0.08em 0.08em 0 var(--face-line),
+    inset 0 0 1.2em rgba(60, 35, 10, 0.35);
+}
+
+.plaque__screw {
+  position: absolute;
+  top: 50%;
+  width: var(--screw-size);
+  height: var(--screw-size);
+  margin-top: calc(var(--screw-size) / -2);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, var(--screw-gold-light) 0, transparent 45%),
+    radial-gradient(circle at 50% 50%, var(--screw-gold-mid) 0 55%, var(--screw-gold-dark) 100%);
+  box-shadow:
+    0 0 0 0.05em rgba(40, 25, 8, 0.75),
+    0.06em 0.08em 0.12em rgba(0, 0, 0, 0.45),
+    inset -0.05em -0.07em 0.1em rgba(60, 40, 10, 0.6);
+}
+
+.plaque__screw::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 12%;
+  width: 76%;
+  height: 0.16em;
+  margin-top: -0.08em;
+  border-radius: 0.04em;
+  background: var(--screw-slot);
+  box-shadow: 0 0.03em 0 var(--screw-slot-edge);
+  transform: rotate(var(--screw-angle, 0deg));
+}
+
+.plaque__screw--left {
+  --screw-angle: var(--screw-angle-left);
+  left: 1.62em;
+}
+
+.plaque__screw--right {
+  --screw-angle: var(--screw-angle-right);
+  right: 1.62em;
+}
+
+.plaque__text {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 1.2em;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text-gold);
+  text-shadow:
+    0.015em 0 0 var(--text-edge),
+    -0.015em 0 0 var(--text-edge),
+    0 0.015em 0 var(--text-edge),
+    0 -0.015em 0 var(--text-edge);
+}
+
+.plaque__title {
+  font-size: 1.4em;
+  letter-spacing: 0.04em;
+}
+
+.plaque__caption {
+  font-size: calc(1.12em * var(--caption-scale, 1));
+  min-height: 1.2em;
+  margin-top: -0.4em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plaque__window {
+  max-width: 100%;
+  padding: 0.6em 0.55em;
+  border-radius: 0.35em;
+  background: var(--window-frame);
+  box-shadow:
+    inset 0 0.1em 0.2em rgba(0, 0, 0, 0.6),
+    0 0.06em 0 var(--window-lip);
+}
+
+.plaque .counter {
+  display: flex;
+  max-width: 100%;
+}
+
+.plaque .counter__word {
+  position: relative;
+  z-index: 6;
+  pointer-events: none;
+  display: flex;
+  flex: none;
+  direction: rtl;
+}
+
+.plaque .counter__letter,
+.plaque .counter__value {
+  flex: none;
+  font-size: var(--counter-font-size);
+  --cell-width: calc(var(--digit-advance) + var(--digit-gap));
+  --cell-divider-layer: linear-gradient(90deg, transparent calc(100% - var(--cell-divider-width)), var(--cell-divider) 0);
+}
+
+.plaque .counter__letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cell-width);
+  height: var(--cell-height);
+  font-family: var(--font-hebrew);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--hebrew-color);
+  background:
+    var(--cell-divider-layer) 0 0 / 100% 100% no-repeat,
+    var(--cell-fill) 0 0 / 100% 100% no-repeat;
+}
+
+.plaque .counter__value {
+  --hit-reach-x: 4.5em;
+  --hit-reach-y: 2em;
+  position: relative;
+  z-index: 5;
+  box-sizing: content-box;
+  padding: var(--hit-reach-y) var(--hit-reach-x);
+  margin: calc(var(--hit-reach-y) * -1) calc(var(--hit-reach-x) * -1);
+  min-width: calc(2 * var(--cell-width));
+  height: var(--cell-height);
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: var(--cell-height);
+  letter-spacing: var(--digit-gap);
+  white-space: pre;
+  text-align: right;
+  color: var(--digit-color);
+  text-shadow: 0.02em 0.03em 0 var(--digit-edge);
+  background:
+    var(--cell-divider-layer) 0 0 / var(--cell-width) 100% repeat-x,
+    var(--cell-fill) 0 0 / var(--cell-width) 100% repeat-x;
+  background-origin: content-box;
+  background-clip: content-box;
+}
+
+.plaque .counter.is-evicted .counter__letter--tav {
+  display: none;
+}
+
+.plaque .counter__ghost {
+  position: absolute;
+  z-index: 6;
+  margin: 0;
+  pointer-events: none;
+}

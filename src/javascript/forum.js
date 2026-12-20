@@ -1,6 +1,20 @@
+import { EVENT_INFECTION_CURED, EVENT_INTENSITY_CHANGED, stateManager } from './managers/state-manager.js';
+
+const MIN_INTENSITY = 5;
+
+function getVisibleThreads() {
+  const threads = PUBLIC_THREADS.slice();
+  if (stateManager.getIntensity() >= MIN_INTENSITY) {
+    threads[0] = SPECIAL_THREAD;
+  }
+
+  return threads;
+}
+
 function buildForumIndex() {
   const container = document.getElementById("forumContainer");
   if (!container) return;
+  container.innerHTML = "";
 
   const table = document.createElement("table");
   table.className = "forum-table";
@@ -24,7 +38,7 @@ function buildForumIndex() {
   `;
   table.appendChild(colRow);
 
-  PUBLIC_THREADS.forEach(function (thread) {
+  getVisibleThreads().forEach(function (thread) {
     const row = document.createElement("tr");
     row.className = "forum-row";
 
@@ -87,3 +101,6 @@ function buildPagination() {
 
 buildForumIndex();
 
+
+document.addEventListener(EVENT_INFECTION_CURED,  buildForumIndex);
+document.addEventListener(EVENT_INTENSITY_CHANGED, buildForumIndex);
