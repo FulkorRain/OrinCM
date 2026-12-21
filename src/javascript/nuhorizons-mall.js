@@ -5,7 +5,7 @@ import './glitch-number.js';
 const EXITS_KEY = 'golem_mall_exits';
 const FIRST_SCARE_URL = './404pages/diary-jumpscare-404.html?to=obituaries';
 const SECOND_SCARE_URL = './404pages/jumpscare-404.html';
-const PLAIN_404_URL = './404pages/diary-404.html';
+const PLAIN_404_URL = './404pages/notfound.html';
 const ARRIVAL_LEVEL = 1;
 const SECOND_ARRIVE_LEVEL = 8;
 
@@ -46,7 +46,6 @@ function arrive() {
     leaving = false;
     shuffleText();
     if (!scaresOn() || !stateManager.isUninfected()) return;
-    console.log("past the last line");
     playSound();
     saveExits(0);
     stateManager.setIntensity(ARRIVAL_LEVEL);
@@ -54,10 +53,8 @@ function arrive() {
 
 function playSound() {
     const sound = document.getElementById(SOUND_ID);
-    console.log("here");
     if (!sound) return;
     try {
-        console.log("here here");
         sound.volume = SOUND_VOLUME;
         sound.currentTime = 0;
         const playPromise = sound.play();

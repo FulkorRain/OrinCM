@@ -1,5 +1,5 @@
 const THREAD_PAGE = "thread.html";
-const FORUM_404_PATH = new URL("404pages/forum-404.html", window.location.href).pathname;
+const FORUM_404_PATH = new URL("404pages/bulletinbytes404.html", window.location.href).pathname;
 
 const PAGINATION = {
   totalPages: 10,
@@ -72,7 +72,7 @@ const PUBLIC_THREADS = [
         avatar: "../../public/images/user-icon.png",
         date: "12-04-1999, 03:05 PM",
         signature: "How do you like your eggs?",
-        text: `Here’s some <a href="../html/news.html#mall-advert" id="mall-link">more info</a> on it if you are curious. I agree it is too bad they couldn’t finish.`
+        text: `Here’s some <a href="../html/hartsorngazette.html#mall-advert" id="mall-link">more info</a> on it if you are curious. I agree it is too bad they couldn’t finish.`
       },
       {
         author: "gherKen",
@@ -464,7 +464,7 @@ const SEARCH_THREADS = [
         userTitle: "Poster Boy",
         joinDate: "Dec 1997",
         postCount: 513,
-        location: '<a href="../html/night-of-pan-diary.html">Night of Pan</a>',
+        location: '<a href="../html/nightofpan.html">Night of Pan</a>',
         avatar: "../../public/images/user-icon.png",
         date: "11-16-1999, 12:05 AM",
         signature: "Citizen of Starship Earth",
@@ -486,7 +486,7 @@ const SEARCH_THREADS = [
         userTitle: "Poster Boy",
         joinDate: "Dec 1997",
         postCount: 513,
-        location: '<a href="../html/night-of-pan-diary.html">Night of Pan</a>',
+        location: '<a href="../html/nightofpan.html">Night of Pan</a>',
         avatar: "../../public/images/user-icon.png",
         date: "11-16-1999, 01:03 AM",
         signature: "Citizen of Starship Earth",
@@ -648,7 +648,8 @@ Yes, you. If you want to keep your account don’t make me explain this again.`
         avatar: "../../public/images/user-icon.png",
         date: "02-19-1998, 08:44 PM",
         signature: "The opposite of war isn't peace, it's creation.",
-        text: `Dear reader, there were a great many aspects of last night's premiere performance of Triptych which I found quite baffling:
+        text: `<a href="../../index.html?tab=super-villains"><img src="../../../public/video/playbill.gif"/ height=400> </a> <br/>
+              Dear reader, there were a great many aspects of last night's premiere performance of Triptych which I found quite baffling:
                <p style="text-indent: 40px;">the choice to premiere on a remote yet kitschy low-caliber vacation haunt;</p>
                <p style="text-indent: 40px;">the questionable choice of lead soprano Leola Paolini and composer Arrigo Zann, both of whom have in defense done respectable work together with Rigoletto without the need to cross an ocean to debase themselves in experimental genre dreck (to bury my own lead);</p>
                <p style="text-indent: 40px;">the uneven mix of normal spoken dialogue and recitative, which seemed to follow no known human aural logic;</p>
@@ -657,8 +658,7 @@ Yes, you. If you want to keep your account don’t make me explain this again.`
                <p style="text-indent: 40px;">the obtuse and unattractive playbills (of which I have shared a photograph, to spite specific prohibitions on doing so, as I feel the perpetrators of last evening's debacle owe me this much);</p>
                <p style="text-indent: 40px;">and to top it all off, the final sickly-yellow cherry on the black-spotted banana split, the privilege of being sat next to someone ostentatiously going by the moniker "Matador" who I did later learn to be a bona fide ex-convict on prison transfer, most likely consigned to view this dreadful musical theatre debacle as part of repaying their debt to society.</p>
                <p style="text-indent: 40px;">Perhaps I should count myself lucky that this dangerous individual never even arrived at their seat. Profoundly understandable, though if they had arrived and begun a murder spree then perhaps I and others could have been spared this entire war crime against the arts.</p>
-               2 out of 7 stars<br>
-               <a href="../../index.html?tab=super-villains"><img src="../../../public/images/playbill.png"/ height=400> </a>`
+               2 out of 7 stars<br>`
       }
     ]
   },

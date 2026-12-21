@@ -27,7 +27,7 @@ const STORE_TABS = [
         bannerAlt: "Index Banner",
         articleHTML: `
             <p>I'm excited to present our comic books, Space Dracula and The Demon Gate. These are from a set of stories called the Triptych Files which are a long time in the making soon to feature a board game set in this world of weird espionage horror.</p>
-            <p>I've long been interested in the combination of spies and monsters. I remembered only recently that i'd actually written some short stories in a similair vein way back in the 90s when i was like 12 years old. I even managed to get one published in a local Alberta paper. and i was delighted to see that their website is amazingly <a href ="src/html/news.html"><span id="news-link" class="corruptable-text">still online</span></a>! Very old-school haha. There's something uniquely charming about Web 1.0</p>
+            <p>I've long been interested in the combination of spies and monsters. I remembered only recently that i'd actually written some short stories in a similair vein way back in the 90s when i was like 12 years old. I even managed to get one published in a local Alberta paper. and i was delighted to see that their website is amazingly <a href ="src/html/hartsorngazette.html"><span id="news-link" class="corruptable-text">still online</span></a>! Very old-school haha. There's something uniquely charming about Web 1.0</p>
         `,
         products: []
     },
@@ -55,10 +55,10 @@ const STORE_TABS = [
         id: "super-villains",
         bannerImage: placeholderBanner("SuperVillains - BANNER PLACEHOLDER"),
         bannerAlt: "SuperVillains Banner",
-        articleHTML: `<p>SuperVillians description...</p>`,
+        articleHTML: `<p>SuperVillains description...</p>`,
         products: [
-            { id: "super-villians-game", name: "SuperVillains - Game", price: 9.99 },
-            { id: "super-villians-comic", name: "SuperVillains - Comic", price: 9.99 }
+            { id: "super-villains-game", name: "SuperVillains - Game", price: 9.99 },
+            { id: "super-villains-comic", name: "SuperVillains - Comic", price: 9.99 }
         ]
     }
 ];

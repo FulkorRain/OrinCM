@@ -58,3 +58,5 @@ document.querySelector('.guestbook-btn').addEventListener('click', event => {
     });
     document.getElementById('guestbook-content').style.display = 'block';
 });
+
+window.addEventListener('pageshow', audio.play());

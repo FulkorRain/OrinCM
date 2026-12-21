@@ -31,7 +31,7 @@ function buildThreadPage(thread) {
     const footer = document.createElement("div");
     footer.className = "footer";
     const returnLink = document.createElement("a");
-    returnLink.href = "forum.html";
+    returnLink.href = "bulletinbytes.html";
     returnLink.appendChild(document.createTextNode("Return to Forum"));
     footer.appendChild(returnLink);
     fragment.appendChild(footer);
@@ -65,7 +65,7 @@ function buildPostTable(post) {
     const userPanel = document.createElement("td");
     userPanel.className = "user-panel";
     userPanel.innerHTML = `
-        <a href="404pages/forum-404.html" class="username">${escapeHTML(post.author)}</a>
+        <a href="404pages/bulletinbytes404.html" class="username">${escapeHTML(post.author)}</a>
         <div class="user-title">${escapeHTML(post.userTitle)}</div>
         <img src="${escapeHTML(post.avatar)}" class="avatar" alt="avatar" height=80 width=80>
         <div class="user-stats">
@@ -112,7 +112,7 @@ function buildNotFound() {
     container.appendChild(message);
 
     const link = document.createElement("a");
-    link.href = "forum.html";
+    link.href = "bulletinbytes.html";
     link.appendChild(document.createTextNode("Return to Forum"));
     container.appendChild(link);
 }
