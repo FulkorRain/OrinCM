@@ -133,4 +133,4 @@ app.post("/create-checkout-session", async (req, res) => {
     }
 });
 
-exports.checkout = onRequest({secrets: [stripeSecretKey]}, app);
+exports.checkout = onRequest({secrets: [stripeSecretKey]}, app);

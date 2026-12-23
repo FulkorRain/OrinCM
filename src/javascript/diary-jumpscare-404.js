@@ -34,4 +34,4 @@ function stopPageGlitch() {
 }
 
 document.addEventListener("DOMContentLoaded", schedulePageGlitch);
-window.addEventListener("beforeunload", stopPageGlitch, {once: true})
+window.addEventListener("beforeunload", stopPageGlitch, {once: true})

@@ -263,4 +263,4 @@ function init() {
   observer.observe(distortZone);
 }
 
-document.addEventListener('DOMContentLoaded', init);
+document.addEventListener('DOMContentLoaded', init);

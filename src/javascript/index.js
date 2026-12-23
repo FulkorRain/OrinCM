@@ -217,4 +217,4 @@ let resizeTimer = null;
 window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(lockCorruptableSizes, 200);
-});
+});

@@ -368,4 +368,4 @@ export const MASTER_SWITCH = {
 
 export const LOGGING = {
     logLevelChanges: true,
-};
+};

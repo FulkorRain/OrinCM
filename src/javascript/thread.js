@@ -172,4 +172,4 @@ if (mallLink) {
   mallLink.addEventListener('click', () => {
     if (stateManager.getStoredIntensity() < 1) stateManager.setIntensity(1);
   });
-}
+}
