@@ -73,8 +73,8 @@ const PRODUCTS = {
     "space-dracula-game": {name: "Space Dracula - Game", priceCents: 999, physical: true},
     "demon-gate-comic": {name: "Demon Gate - Comic", priceCents: 999, physical: true},
     "demon-gate-game": {name: "Demon Gate - Game", priceCents: 999, physical: true},
-    "super-villians-comic": {name: "SuperVillians - Comic", priceCents: 999, physical: true},
-    "super-villians-game": {name: "SuperVillians - Game", priceCents: 999, physical: true},
+    "super-villains-comic": {name: "SuperVillains - Comic", priceCents: 999, physical: true},
+    "super-villains-game": {name: "SuperVillains - Game", priceCents: 999, physical: true},
 }
 
 const SUCCESS_PATH = "/src/html/success.html";
@@ -133,4 +133,4 @@ app.post("/create-checkout-session", async (req, res) => {
     }
 });
 
-exports.checkout = onRequest({secrets: [stripeSecretKey]}, app);
+exports.checkout = onRequest({secrets: [stripeSecretKey]}, app);

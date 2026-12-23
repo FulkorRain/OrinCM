@@ -1,7 +1,7 @@
 const pageGlitchDelayMs = 2000;
 const pageGlitchPlayDurationMs = 1500;
 const jumpscareRedirectUrl = "../404pages/jumpscare-404.html";
-const obituariesUrl = "../news.html#obituaries";
+const obituariesUrl = "../hartsorngazette.html#obituaries";
 
 let pageGlitchStartTimeoutId = null;
 let pageGlitchEndTimeoutId = null;
@@ -34,4 +34,4 @@ function stopPageGlitch() {
 }
 
 document.addEventListener("DOMContentLoaded", schedulePageGlitch);
-window.addEventListener("beforeunload", stopPageGlitch, {once: true})
+window.addEventListener("beforeunload", stopPageGlitch, {once: true})

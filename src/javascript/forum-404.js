@@ -2,7 +2,7 @@ import { stateManager, EVENT_INFECTION_CURED, EVENT_INTENSITY_CHANGED } from "./
 import {randomBetween} from './managers/effect-helpers.js';
 
 const MIN_INTENSITY = 5;
-const CORRUPT_SRC = "../../../public/images/corrupt-bulletin.png";
+const CORRUPT_SRC = "../../../images/corrupt-bulletin.png";
 const FLICKER_MIN_DELAY = 3000;
 const FLICKER_MAX_DELAY = 9000;
 const CORRUPT_HOLD_TIME = 400;
@@ -80,4 +80,4 @@ if (backLink && cameFromThisSite()) {
         e.preventDefault();
         window.history.back();
     })
-}
+}

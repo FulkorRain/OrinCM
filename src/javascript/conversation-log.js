@@ -17,59 +17,62 @@ const UNLOCKED_READ_DURATION_MS = 15000;
 let isUnlocked = false;
 let distortionTimers = null;
 
+const SOUND_ID = "mall-music";
+const SOUND_VOLUME = 0.35;
+
 const NORMAL_MESSAGES = [
-  { speaker: 'Vic23', text: 'Hey are you around?' },
-  { speaker: 'Vic23', text: 'Not sure if I’m in the right place' },
+  { speaker: 'Vic78', text: 'Hey are you around?' },
+  { speaker: 'Vic78', text: 'Not sure if I’m in the right place' },
   { speaker: 'ambr051a', text: 'So excited for you!!' },
   { speaker: 'ambr051a', text: 'I promise you won’t have to put up with all that internship bullshit anymore' },
-  { speaker: 'Vic23', text: 'I do still want to do journalism but' },
-  { speaker: 'Vic23', text: 'Gotta eat lol' },
-  { speaker: 'Vic23', text: 'Thank you. I really appreciate you finding me this job' },
+  { speaker: 'Vic78', text: 'I do still want to do journalism but' },
+  { speaker: 'Vic78', text: 'Gotta eat lol' },
+  { speaker: 'Vic78', text: 'Thank you. I really appreciate you finding me this job' },
   { speaker: 'ambr051a', text: 'Of course girl, you know I got your back' },
   { speaker: 'ambr051a', text: 'Always' },
-  { speaker: 'Vic23', text: 'Kinda ironic lol, that correspondent job where I did all that human interest crap, they had me cover this exact mall’s grand opening' },
-  { speaker: 'Vic23', text: 'Now I’m workin a desk here lol' },
-  { speaker: 'Vic23', text: 'Place is way bigger than I remember' },
-  { speaker: 'Vic23', text: 'Just a bit weirded out, there’s literally like nobody here' },
+  { speaker: 'Vic78', text: 'Kinda ironic lol, that correspondent job where I did all that human interest crap, they had me cover this exact mall’s grand opening' },
+  { speaker: 'Vic78', text: 'Now I’m workin a desk here lol' },
+  { speaker: 'Vic78', text: 'Place is way bigger than I remember' },
+  { speaker: 'Vic78', text: 'Just a bit weirded out, there’s literally like nobody here' },
   { speaker: 'ambr051a', text: 'Yeah tbh it’s not a very lively place' },
   { speaker: 'ambr051a', text: 'but it is very peaceful most of the time' },
-  { speaker: 'Vic23', text: 'Okay just kinda worried I was in the wrong place. Codes they sent me let me get into the office and log in on this computer, but there’s literally nobody, no manager, no cleaning staff..' },
-  { speaker: 'Vic23', text: 'Place always kinda weirds me out too, back when I covered the opening' },
-  { speaker: 'Vic23', text: 'I remember the smell too' },
-  { speaker: 'Vic23', text: 'Read some weird shit online about the architect Dorian or whatever' },
-  { speaker: 'Vic23', text: 'Like he built it as a shrine for his daughter or something' },
+  { speaker: 'Vic78', text: 'Okay just kinda worried I was in the wrong place. Codes they sent me let me get into the office and log in on this computer, but there’s literally nobody, no manager, no cleaning staff..' },
+  { speaker: 'Vic78', text: 'Place always kinda weirds me out too, back when I covered the opening' },
+  { speaker: 'Vic78', text: 'I remember the smell too' },
+  { speaker: 'Vic78', text: 'Read some weird shit online about the architect Dorian or whatever' },
+  { speaker: 'Vic78', text: 'Like he built it as a shrine for his daughter or something' },
   { speaker: 'ambr051a', text: 'Tomb' },
   { speaker: 'ambr051a', text: 'Yeah super weird guy' },
   { speaker: 'ambr051a', text: 'I heard some stuff too, like he was into some Egyptian mystical junk' },
   { speaker: 'ambr051a', text: 'Apparently his company Nu Frontiers referred to the Egyptian god Nu who represents cosmic waters or something like that. Very demanding about what materials the builders used' },
   { speaker: 'ambr051a', text: 'Sounds hella annoying to work for lol' },
-  { speaker: 'Vic23', text: 'Yeah no kidding lol' },
-  { speaker: 'Vic23', text: 'I hope my supervisor doesn’t make me convert to Egyptology or whatever' },
-  { speaker: 'Vic23', text: 'Anyway thanks, I guess I should try and figure out what my new job actually is here lol' },
-  { speaker: 'Vic23', text: 'Getting in my own head I guess' },
+  { speaker: 'Vic78', text: 'Yeah no kidding lol' },
+  { speaker: 'Vic78', text: 'I hope my supervisor doesn’t make me convert to Egyptology or whatever' },
+  { speaker: 'Vic78', text: 'Anyway thanks, I guess I should try and figure out what my new job actually is here lol' },
+  { speaker: 'Vic78', text: 'Getting in my own head I guess' },
   { speaker: 'ambr051a', text: 'I’ve missed you' },
-  { speaker: 'Vic23', text: 'Me too' },
+  { speaker: 'Vic78', text: 'Me too' },
   { speaker: 'ambr051a', text: 'I’m sorry things ended with us how they did' },
   { speaker: 'ambr051a', text: 'I should have given you explanation for why I was shutting you out' },
-  { speaker: 'Vic23', text: '…' },
-  { speaker: 'Vic23', text: 'Why are you telling me this four years later?' },
-  { speaker: 'Vic23', text: 'You know I would have done anything for you Ams.' },
-  { speaker: 'Vic23', text: 'You wouldn’t even let me meet your parents' },
-  { speaker: 'Vic23', text: 'I thought you just got bored of us or something' },
+  { speaker: 'Vic78', text: '…' },
+  { speaker: 'Vic78', text: 'Why are you telling me this four years later?' },
+  { speaker: 'Vic78', text: 'You know I would have done anything for you Ams.' },
+  { speaker: 'Vic78', text: 'You wouldn’t even let me meet your parents' },
+  { speaker: 'Vic78', text: 'I thought you just got bored of us or something' },
   { speaker: 'ambr051a', text: 'I know, I’m so sorry, but I couldn’t' },
   { speaker: 'ambr051a', text: 'I love you so much' },
-  { speaker: 'Vic23', text: 'Then why??' },
+  { speaker: 'Vic78', text: 'Then why??' },
   { speaker: 'ambr051a', text: 'I got sick' },
-  { speaker: 'Vic23', text: 'Sick like how?' },
+  { speaker: 'Vic78', text: 'Sick like how?' },
   { speaker: 'ambr051a', text: 'Cancer' },
   { speaker: 'ambr051a', text: 'Spinal. It had metastasized when they found it' },
-  { speaker: 'Vic23', text: 'Why the fuck didn’t you tell me?' },
-  { speaker: 'Vic23', text: 'Are you okay?' },
-  { speaker: 'Vic23', text: 'You know I would have stayed with you' },
+  { speaker: 'Vic78', text: 'Why the fuck didn’t you tell me?' },
+  { speaker: 'Vic78', text: 'Are you okay?' },
+  { speaker: 'Vic78', text: 'You know I would have stayed with you' },
   { speaker: 'ambr051a', text: 'Yes exactly' },
   { speaker: 'ambr051a', text: 'What we had meant everything to me, but you deserve so much more' },
-  { speaker: 'Vic23', text: 'I deserved the truth, Ams' },
-  { speaker: 'Vic23', text: 'All those awful years of media internships, I thought you secretly hated me' },
+  { speaker: 'Vic78', text: 'I deserved the truth, Ams' },
+  { speaker: 'Vic78', text: 'All those awful years of media internships, I thought you secretly hated me' },
   { speaker: 'ambr051a', text: 'I’m sorry I pushed you away' },
   { speaker: 'ambr051a', text: 'I wasn’t thinking straight' },
   { speaker: 'ambr051a', text: 'My dad overreacted so hard, he had me taking all this weird alternative shit' },
@@ -77,21 +80,21 @@ const NORMAL_MESSAGES = [
   { speaker: 'ambr051a', text: 'Messing with my head, I can think so much more clearly now' },
   { speaker: 'ambr051a', text: 'Literally had me drinking wood varnish at one point' },
   { speaker: 'ambr051a', text: 'I didn’t want our relationship to be like that' },
-  { speaker: 'Vic23', text: 'Wait he made you drink what?' },
+  { speaker: 'Vic78', text: 'Wait he made you drink what?' },
   { speaker: 'ambr051a', text: 'He wanted to preserve me, keep me stable until the mouth-opening ritual' }
 ];
 
 const DISTORTABLE_MESSAGES = [
   { speaker: 'ambr051a', text: 'I don’t think it worked though' },
   { speaker: 'ambr051a', text: 'I’m not like who I was when we were together' },
-  { speaker: 'Vic23', text: 'Wait slow down, you’re scaring me Ams' },
-  { speaker: 'Vic23', text: 'What did your dad do to you?' },
+  { speaker: 'Vic78', text: 'Wait slow down, you’re scaring me Ams' },
+  { speaker: 'Vic78', text: 'What did your dad do to you?' },
   { speaker: 'ambr051a', text: 'I’m scared too' },
   { speaker: 'ambr051a', text: 'Dorian wanted to keep me safe forever with this place' },
-  { speaker: 'Vic23', text: 'Your dad is Dorian, as in Dorian Stader??' },
+  { speaker: 'Vic78', text: 'Your dad is Dorian, as in Dorian Stader??' },
   { speaker: 'ambr051a', text: 'But I think it preserved the cancer too' },
-  { speaker: 'Vic23', text: 'Are you okay? Where are you living now?' },
-  { speaker: 'Vic23', text: 'Are you back home?' },
+  { speaker: 'Vic78', text: 'Are you okay? Where are you living now?' },
+  { speaker: 'Vic78', text: 'Are you back home?' },
   { speaker: 'ambr051a', text: 'I’m here Vic' },
   { speaker: 'ambr051a', text: 'I’m okay now' },
   { speaker: 'ambr051a', text: 'I’m home now that you’re here with me' },
@@ -110,6 +113,23 @@ const DISTORTABLE_MESSAGES = [
   { speaker: 'ambr051a', text: 'Maybe some things don’t have to end? :)' },
   { speaker: 'ambr051a', text: '<3' }
 ];
+
+function playSound() {
+    const sound = document.getElementById(SOUND_ID);
+    if (!sound) return;
+    try {
+        sound.volume = SOUND_VOLUME;
+        sound.currentTime = 0;
+        const playPromise = sound.play();
+        if (playPromise) {
+            playPromise.catch((error) => {
+                console.error("mall music could not play", error);
+            });
+        }
+    } catch (error) {
+        console.error("mall music error:", error);
+    }
+}
 
 function buildMessageElement(msg) {
   const line = document.createElement('p');
@@ -159,6 +179,8 @@ function runDistortionThenRedirect(zone, logEl) {
   zone.classList.remove('pre-reveal');
   zone.classList.add('distort-active');
   logEl.classList.add('distort-active-bg');
+
+  playSound();
 
   const scrambleInterval = setInterval(() => scrambleOnce(zone), DISTORTION_TICK_MS);
 
@@ -232,7 +254,6 @@ function init() {
         if (isUnlocked) {
           runUnlockedReadThenRedirect(distortZone, logContainer);
         } else {
-
           runDistortionThenRedirect(distortZone, logContainer);
         }
       }
@@ -242,4 +263,4 @@ function init() {
   observer.observe(distortZone);
 }
 
-document.addEventListener('DOMContentLoaded', init);
+document.addEventListener('DOMContentLoaded', init);

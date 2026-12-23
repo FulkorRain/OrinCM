@@ -142,7 +142,7 @@ export const SCREEN_DECAY = {
 
 export const PERMANENT_DISSOLVE = {
     minIntensity: 8,
-    imageSrc: new URL('../../../public/images/mall_background.png', import.meta.url).href,
+    imageSrc: `${import.meta.env.BASE_URL}images/mall_background.png`,
     maxCoverage: 0.2,
     coverageCurve: 2,
     secondsForFullScreen: 10,
@@ -235,11 +235,11 @@ export const BANNER = {
     stageClass: 'banner-ad__stage',
     corruptSuffix: '-corrupt',
     normalSrcs: [
-        '/images/banner-1.png',
-        '/images/banner-2.png',
-        '/images/banner-3.png',
-        '/images/banner-4.png',
-        '/images/banner-5.png',
+        `${import.meta.env.BASE_URL}images/banner-1.png`,
+        `${import.meta.env.BASE_URL}images/banner-2.png`,
+        `${import.meta.env.BASE_URL}images/banner-3.png`,
+        `${import.meta.env.BASE_URL}images/banner-4.png`,
+        `${import.meta.env.BASE_URL}images/banner-5.png`,
     ],
     specialSrcs: [
         `${import.meta.env.BASE_URL}images/special.png`,
@@ -368,4 +368,4 @@ export const MASTER_SWITCH = {
 
 export const LOGGING = {
     logLevelChanges: true,
-};
+};
