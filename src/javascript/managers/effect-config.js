@@ -235,7 +235,7 @@ export const BANNER = {
     stageClass: 'banner-ad__stage',
     corruptSuffix: '-corrupt',
     normalSrcs: [
-        '../../publicimages/banner-1.png',
+        '../../public/images/banner-1.png',
         '../../public/images/banner-2.png',
         '../../public/images/banner-3.png',
         '../../public/images/banner-4.png',
@@ -299,7 +299,9 @@ export const MOBILE_INSPECT = {
     attrMaxLength: 40,
     textMaxLength: 60,
     copyTextMaxLength: 2000,
-    skipTags: ['script', 'style', 'link', 'meta', 'noscript', 'template'],
+    showDoctype: true,
+    showComments: true,
+    skipTags: ['style', 'noscript', 'template'],
     labels: {
         openNewTab: 'Open in new tab',
         copyLinkAddress: 'Copy link address',
@@ -319,6 +321,7 @@ export const MOBILE_INSPECT = {
         save: 'Save',
         cancel: 'Cancel',
         copied: 'Copied to clipboard',
+        copyFailed: "Couldn't copy",
     },
 };
 

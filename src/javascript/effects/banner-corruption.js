@@ -15,7 +15,7 @@ function _chance (atLowest, atHighest) {
 
 function _rollVariant() {
     const specialChance = _chance(SETTINGS.specialChanceAtLowest, SETTINGS.specialChanceAtHighest);
-    const corruptChance = _chance(SETTINGS.corruptChanceAtLowest, SETTINGS.corruptChanceAthighest);
+    const corruptChance = _chance(SETTINGS.corruptChanceAtLowest, SETTINGS.corruptChanceAtHighest);
     const roll = Math.random();
 
     if (roll < specialChance) return VARIANT.SPECIAL;
