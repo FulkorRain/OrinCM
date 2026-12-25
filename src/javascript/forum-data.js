@@ -576,11 +576,11 @@ Yes, you. If you want to keep your account don’t make me explain this again.`
         userTitle: "Poster Boy",
         joinDate: "Nov 1997",
         postCount: 744,
-        location: "SOVEREIGN",
+        location: '<a href="../html/spark.html">The Irreplaceable Spark</a>',
         avatar: "../../images/user-icon.png",
         date: "05-27-1999, 03:00 PM",
-        signature: '<a href="../html/spark.html">The Irreplaceable Spark</a>',
-        text: `Hmm I guess you SHEEP PEOPLE still haven't figured out that "COMMUNISM" is a CIA PSYOP, yet you gobble up every file drop like TEAT MILK. Disappointing yet expected. If any of you are thirsty for an actual breakdown of what the "government" is doing to us I explain it all on THE IRREPLACEABLE SPARK. Follow the TRUTH at the link in my signature.`
+        signature: "SOVEREIGN",
+        text: `Hmm I guess you SHEEP PEOPLE still haven't figured out that "COMMUNISM" is a CIA PSYOP, yet you gobble up every file drop like TEAT MILK. Disappointing yet expected. If any of you are thirsty for an actual breakdown of what the "government" is doing to us, including the covered-up dosing of AMERICAN ASTRONAUTS in the 1970s by a ROGUE CIA ASSET and how the "nonexistent" drug found its way onto the books of a civilian ARCHITECTURAL FIRM, I explain it all on THE IRREPLACEABLE SPARK. Follow the TRUTH at the link in my signature.`
       },
       {
         author: "❀Rosicrucian❊Druid⏾࣪",
@@ -889,9 +889,9 @@ Yes, you. If you want to keep your account don’t make me explain this again.`
         userTitle: "Poster Boy",
         joinDate: "Nov 1997",
         postCount: 744,
-        location: "SOVEREIGN",
+        location: '<a href="../html/spark.html">The Irreplaceable Spark</a>',
         avatar: "../../images/user-icon.png",
-        signature: "The Irreplaceable Spark[link to this diary]",
+        signature: "SOVEREIGN",
         text: `Theodore “KACZYNSKI” was absolutely not taken into custody unless you call being a PAID SHILL “custody.” The “Bureau” needed a FALL guy for the ZODIAC murders so they could dryclean Good Lyndon B’s reputation. I don’t blame you for missing this one, the “media” CIRCUS” did quite a number on JOHNNY PUBLIC, and quality acting I’ll give ‘Zynski that! Learn the story they don’t want you to hear at THE IRREPLACEABLE SPARK`
       },
       {
@@ -1086,6 +1086,28 @@ const SPECIAL_THREAD = {
       date: "11-06-1999, 06:44 PM",
       signature: "...",
       text: `Probably means drink less water before bed bro`
+    },
+    {
+      author: "❀Rosicrucian❊Druid⏾࣪",
+      userTitle: "Poster Boy",
+      joinDate: "Dec 1997",
+      postCount: 513,
+      location: '<a href="../html/nightofpan.html">Night of Pan</a>',
+      avatar: "https://placehold.co/80x80",
+      date: "11-16-1999, 01:03 AM",
+      signature: "Citizen of Starship Earth",
+      text: `Have you had any major life transitions? Floods are associated with Babalon the Scarlet Mother of Abominations and often symbolize new beginnings! And black skies can symbolize ecstatic cosmic union, so time to open those flood gates because maybe you’re about to be lucky in love ;)`
+    },
+    {
+        author: "TruthWolf23",
+        userTitle: "Poster Boy",
+        joinDate: "Nov 1997",
+        postCount: 744,
+        location: '<a href="../html/spark.html">The Irreplaceable Spark</a>',
+        avatar: "../../images/user-icon.png",
+        date: "05-27-1999, 03:00 PM",
+        signature: "SOVEREIGN",
+        text: `Don’t listen to this loser, here’s what’s ACTUALLY happening. In the 1970s the CIA developed a POWERFUL NEW DRUG that was secretly used on their OWN astronauts by a ROGUE ASSET. In response they sold off the chemical formula to an unnamed megaconglomerate in exchange for help covering up the incident, which we only know because the architectural firm NUHORIZONS recently PURCHASED several doses worth, hidden amongst standard construction materials, according to LEAKED RECEIPTS. Symptoms include physiological changes, supposedly extended LIFESPAN, and STRANGE DREAMS which could include UNEXPLAINED FLOODING. Read more of the TRUTH at THE IRREPLACEABLE SPARK`
     }
   ]
 }
