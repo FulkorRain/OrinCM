@@ -547,7 +547,7 @@ Yes, you. If you want to keep your account don’t make me explain this again.`
         avatar: "../../public/images/user-icon.png",
         date: "05-27-1999, 12:30 PM",
         signature: "Who knows her smile has known a perfect thing.",
-        text: `What always confused me is the official timeline. How could they go from first Apollo lunar landings to fully operational moon bases within a few years? I know the official narrative is "concrete from moonrock" plus that molecular stacking stuff, if that's even real science.`
+        text: `What always confused me is the official timeline. How could they go from first Apollo lunar landings to fully operational moon bases within a few years? I know the official narrative is "concrete from moonrock" plus that molecular bonding stuff, if that's even real science.`
       },
       {
         author: "i_wok_alone",
@@ -579,8 +579,19 @@ Yes, you. If you want to keep your account don’t make me explain this again.`
         location: "SOVEREIGN",
         avatar: "../../public/images/user-icon.png",
         date: "05-27-1999, 03:00 PM",
-        signature: '<a href="../html/spark.html">The Irreplaceable Spark</a>',
-        text: `Hmm I guess you SHEEP PEOPLE still haven't figured out that "COMMUNISM" is a CIA PSYOP, yet you gobble up every file drop like TEAT MILK. Disappointing yet expected. If any of you are thirsty for an actual breakdown of what the "government" is doing to us I explain it all on THE IRREPLACEABLE SPARK [website link]`
+        signature: "SOVEREIGN",
+        text: `Hmm I guess you SHEEP PEOPLE still haven't figured out that "COMMUNISM" is a CIA PSYOP, yet you gobble up every file drop like TEAT MILK. Disappointing yet expected. If any of you are thirsty for an actual breakdown of what the "government" is doing to us, including the covered-up dosing of AMERICAN ASTRONAUTS in the 1970s by a ROGUE CIA ASSET and how the "nonexistent" drug found its way onto the books of a civilian ARCHITECTURAL FIRM, I explain it all on THE IRREPLACEABLE SPARK. Follow the TRUTH at the link in my signature.`
+      },
+      {
+        author: "❀Rosicrucian❊Druid⏾࣪",
+        userTitle: "Poster Boy",
+        joinDate: "Dec 1997",
+        postCount: 513,
+        location: '<a href="../html/nightofpan.html">Night of Pan</a>',
+        avatar: "https://placehold.co/80x80",
+        date: "11-16-1999, 01:03 AM",
+        signature: "Citizen of Starship Earth",
+        text: `Governments and kings control only those thoughts which we give to them. Yet you continually divert discussions towards these terrestrial topics. Truly we are sad for you.`
       },
       {
         author: "_aco1Yte_",
@@ -648,16 +659,16 @@ Yes, you. If you want to keep your account don’t make me explain this again.`
         avatar: "../../public/images/user-icon.png",
         date: "02-19-1998, 08:44 PM",
         signature: "The opposite of war isn't peace, it's creation.",
-        text: `<a href="../../index.html?tab=super-villains"><img src="../../../public/video/playbill.gif"/ height=400> </a> <br/>
-              Dear reader, there were a great many aspects of last night's premiere performance of Triptych which I found quite baffling:
-               <p style="text-indent: 40px;">the choice to premiere on a remote yet kitschy low-caliber vacation haunt;</p>
-               <p style="text-indent: 40px;">the questionable choice of lead soprano Leola Paolini and composer Arrigo Zann, both of whom have in defense done respectable work together with Rigoletto without the need to cross an ocean to debase themselves in experimental genre dreck (to bury my own lead);</p>
-               <p style="text-indent: 40px;">the uneven mix of normal spoken dialogue and recitative, which seemed to follow no known human aural logic;</p>
-               <p style="text-indent: 40px;">the bizarre and tonally-uneven script and storyline, which I struggle to even recall now despite the many infuriating inconsistencies that so vexed me in the moment and so thoroughly tormented my slumber;</p>
-               <p style="text-indent: 40px;">the choice of source material, selected solely for the associated controversies I'm sure and inelegantly contorted across the titular three acts;</p>
-               <p style="text-indent: 40px;">the obtuse and unattractive playbills (of which I have shared a photograph, to spite specific prohibitions on doing so, as I feel the perpetrators of last evening's debacle owe me this much);</p>
-               <p style="text-indent: 40px;">and to top it all off, the final sickly-yellow cherry on the black-spotted banana split, the privilege of being sat next to someone ostentatiously going by the moniker "Matador" who I did later learn to be a bona fide ex-convict on prison transfer, most likely consigned to view this dreadful musical theatre debacle as part of repaying their debt to society.</p>
-               <p style="text-indent: 40px;">Perhaps I should count myself lucky that this dangerous individual never even arrived at their seat. Profoundly understandable, though if they had arrived and begun a murder spree then perhaps I and others could have been spared this entire war crime against the arts.</p>
+        text: `<a href="../../index.html?tab=super-villains"><img src="../../video/playbill.gif"/ height=400> </a> <br/>
+              Dear reader, there were a great many aspects of last night's premiere performance of Triptych which I found quite baffling:<br><br>
+               <p style="text-indent: 40px;">the choice to premiere on a remote yet kitschy low-caliber vacation haunt;</p><br>
+               <p style="text-indent: 40px;">the questionable choice of lead soprano Leola Paolini and composer Arrigo Zann, both of whom have in defense done respectable work together with Rigoletto without the need to cross an ocean to debase themselves in experimental genre dreck (to bury my own lead);</p><br>
+               <p style="text-indent: 40px;">the uneven mix of normal spoken dialogue and recitative, interspersed occasionally with a custom-built glass armonica in a manner which seemed to follow no known human aural logic;</p><br>
+               <p style="text-indent: 40px;">the bizarre and tonally-uneven script and storyline, which I struggle to even recall now despite the many infuriating inconsistencies that so vexed me in the moment and so thoroughly tormented my slumber;</p><br>
+               <p style="text-indent: 40px;">the choice of source material, selected solely for the associated controversies I'm sure and inelegantly contorted across the titular three acts;</p><br>
+               <p style="text-indent: 40px;">the obtuse and unattractive playbills (of which I have shared a photograph, to spite specific prohibitions on doing so, as I feel the perpetrators of last evening's debacle owe me this much);</p><br>
+               <p style="text-indent: 40px;">and to top it all off, the final sickly-yellow cherry on the black-spotted banana split, the privilege of being sat next to someone ostentatiously going by the moniker "Matador" who I did later learn to be a bona fide ex-convict on prison transfer, most likely consigned to view this dreadful musical theatre debacle as part of repaying their debt to society.</p><br>
+               <p style="text-indent: 40px;">Perhaps I should count myself lucky that this dangerous individual never even arrived at their seat. Profoundly understandable, though if they had arrived and begun a murder spree then perhaps I and others could have been spared this entire war crime against the arts.</p><br>
                2 out of 7 stars<br>`
       }
     ]
@@ -878,9 +889,9 @@ Yes, you. If you want to keep your account don’t make me explain this again.`
         userTitle: "Poster Boy",
         joinDate: "Nov 1997",
         postCount: 744,
-        location: "SOVEREIGN",
+        location: '<a href="../html/spark.html">The Irreplaceable Spark</a>',
         avatar: "../../public/images/user-icon.png",
-        signature: "The Irreplaceable Spark[link to this diary]",
+        signature: "SOVEREIGN",
         text: `Theodore “KACZYNSKI” was absolutely not taken into custody unless you call being a PAID SHILL “custody.” The “Bureau” needed a FALL guy for the ZODIAC murders so they could dryclean Good Lyndon B’s reputation. I don’t blame you for missing this one, the “media” CIRCUS” did quite a number on JOHNNY PUBLIC, and quality acting I’ll give ‘Zynski that! Learn the story they don’t want you to hear at THE IRREPLACEABLE SPARK`
       },
       {
@@ -1075,6 +1086,28 @@ const SPECIAL_THREAD = {
       date: "11-06-1999, 06:44 PM",
       signature: "...",
       text: `Probably means drink less water before bed bro`
+    },
+    {
+      author: "❀Rosicrucian❊Druid⏾࣪",
+      userTitle: "Poster Boy",
+      joinDate: "Dec 1997",
+      postCount: 513,
+      location: '<a href="../html/nightofpan.html">Night of Pan</a>',
+      avatar: "../../public/images/user-icon.png",
+      date: "11-16-1999, 01:03 AM",
+      signature: "Citizen of Starship Earth",
+      text: `Have you had any major life transitions? Floods are associated with Babalon the Scarlet Mother of Abominations and often symbolize new beginnings! And black skies can symbolize ecstatic cosmic union, so time to open those flood gates because maybe you’re about to be lucky in love ;)`
+    },
+    {
+        author: "TruthWolf23",
+        userTitle: "Poster Boy",
+        joinDate: "Nov 1997",
+        postCount: 744,
+        location: '<a href="../html/spark.html">The Irreplaceable Spark</a>',
+        avatar: "../../public/images/user-icon.png",
+        date: "05-27-1999, 03:00 PM",
+        signature: "SOVEREIGN",
+        text: `Don’t listen to this loser, here’s what’s ACTUALLY happening. In the 1970s the CIA developed a POWERFUL NEW DRUG that was secretly used on their OWN astronauts by a ROGUE ASSET. In response they sold off the chemical formula to an unnamed megaconglomerate in exchange for help covering up the incident, which we only know because the architectural firm NUHORIZONS recently PURCHASED several doses worth, hidden amongst standard construction materials, according to LEAKED RECEIPTS. Symptoms include physiological changes, supposedly extended LIFESPAN, and STRANGE DREAMS which could include UNEXPLAINED FLOODING. Read more of the TRUTH at THE IRREPLACEABLE SPARK`
     }
   ]
 }
