@@ -1,6 +1,6 @@
 import { stateManager, EVENT_INFECTION_CURED } from './state-manager.js';
 import { isEffectsEnabled, pickRandom } from './targets.js';
-import { BAIT } from './effect-config.js';
+import { BAIT, EVENT_BAIT_REMOVED } from './effect-config.js';
 
 const GLYPHS = [...new Set([...BAIT.glitchChars].filter(char => !/\s/.test(char)))]
 
@@ -57,6 +57,8 @@ function _check() {
     _stopWatching();
     _stopGlitch();
     stateManager.suppress();
+
+    document.dispatchEvent(new CustomEvent(EVENT_BAIT_REMOVED));
 }
 
 function _safeCheck() {
@@ -139,9 +141,13 @@ function installBait() {
     return true;
 }
 
+function isBaitActive() {
+    return observer !== null;
+}
+
 document.addEventListener(EVENT_INFECTION_CURED, () => {
     _stopGlitch({ restore: true });
     _stopWatching();
 });
 
-export { installBait };
+export { installBait, isBaitActive };

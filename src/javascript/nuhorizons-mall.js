@@ -5,10 +5,14 @@ import './glitch-number.js';
 const EXITS_KEY = 'golem_mall_exits';
 const FIRST_SCARE_URL = './404pages/diary-jumpscare-404.html?to=obituaries';
 const SECOND_SCARE_URL = './404pages/jumpscare-404.html';
-const PLAIN_404_URL = './404pages/diary-404.html';
+const PLAIN_404_URL = './404pages/notfound.html';
 const ARRIVAL_LEVEL = 1;
+const SECOND_ARRIVE_LEVEL = 8;
 
 let leaving = false;
+
+const SOUND_ID = "mall-music";
+const SOUND_VOLUME = 0.35;
 
 function readExits() {
     try {
@@ -28,7 +32,7 @@ function saveExits(count) {
 }
 
 function scaresOn() {
-    return isEffectsEnabled() && !stateManager.isCured();
+    return isEffectsEnabled();
 }
 
 function shuffleText() {
@@ -42,8 +46,26 @@ function arrive() {
     leaving = false;
     shuffleText();
     if (!scaresOn() || !stateManager.isUninfected()) return;
+    playSound();
     saveExits(0);
     stateManager.setIntensity(ARRIVAL_LEVEL);
+}
+
+function playSound() {
+    const sound = document.getElementById(SOUND_ID);
+    if (!sound) return;
+    try {
+        sound.volume = SOUND_VOLUME;
+        sound.currentTime = 0;
+        const playPromise = sound.play();
+        if (playPromise) {
+            playPromise.catch((error) => {
+                console.error("mall music could not play", error);
+            });
+        }
+    } catch (error) {
+        console.error("mall music error:", error);
+    }
 }
 
 document.querySelector('.navs').addEventListener('click', event => {
@@ -59,6 +81,10 @@ document.querySelector('.navs').addEventListener('click', event => {
 
     const exits = readExits();
     saveExits(exits + 1);
+
+    if (exits === 1 && stateManager.getIntensity() <= 4 && stateManager.getIntensity() >= 1) {
+        stateManager.setIntensity(SECOND_ARRIVE_LEVEL);
+    }
     window.location.href = exits === 0 ? FIRST_SCARE_URL : SECOND_SCARE_URL;
 });
 

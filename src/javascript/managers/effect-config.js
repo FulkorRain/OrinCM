@@ -65,41 +65,71 @@ export const PERMANENT_CORRUPTION = {
 
 export const FLICKER = {
     minIntensity: 1,
-    midFrom: 7,
-    highFrom: 10,
     scanlinesFrom: 8,
     vignetteFrom: 10,
+    bandFrom: 6,
+    frameMs: 70,
+    linesAtLowest: 6,
+    linesAtHighest: 45,
+    minLineHeight: 0.5,
+    maxLineHeight: 1,
+    alphaAtLowest: 0.12,
+    alphaAtHighest: 0.4,
+    barChanceAtLowest: 0.04,
+    barChanceAtHighest: 0.3,
+    minBarHeight: 5,
+    maxBarHeight: 8,
+    dimChance: 0.1,
+    dimMax: 0.12,
+    bandHeight: 60,
+    bandSpeed: 0.15,
+    fadeOutMs: 300,
+    zIndex: 9100,
 };
 
 export const SCREEN_SHAKE = {
     minIntensity: 1,
-    midFrom: 6,
-    highFrom: 10,
-    targets: ['#app', 'main']
+    targets: ['#app', 'main'],
+    stepMs: 100,
+    amplitudeAtLowest: 0.15,
+    amplitudeAtHighest: 0.9,
+    ghostCount: 6,
+    ghostOpacity: 0.5,
+    ghostSpread: 20,
 };
 
 export const IMAGE_WARP = {
     minIntensity: 1,
     maxImages: 1,
-    intervalMs: 100,
     warpSeconds: 0.3,
-    resetSeconds: 0.4,
-    scaleXPerLevel: 0.06,
-    scaleYPerLevel: 0.08,
-    skewXPerLevel: 6,
-    skewYPerLevel: 3,
-    huePerLevel: 20,
-    blurPerLevel: 2,
-    saturatePerLevel: 0.5
+    resetSeconds: 0.5,
+    waveAtLowest: 2,
+    waveAtHighest: 18,
+    waveLength: 60,
+    waveSpeed: 6,
+    waveJitter: 0.08,
+    jitterMs: 70,
+    stripHeight: 3,
+    maxPixelRatio: 1,
+    colorAtLowest: 0,
+    colorAtHighest: 1,
+    colorSpeed: 5,
+    hue: 25,
+    blur: 1.5,
+    saturate: 0.6,
+    episodeAtLowestMs: [400, 900],
+    episodeAtHighestMs: [5000, 9000],
+    gapAtLowestMs: [3000, 7000],
+    gapAtHighestMs: [300, 800],
 };
 
 export const SCREEN_DECAY = {
     minIntensity: 6,
-    maxCoverage: 0.2,
+    maxCoverage: 0.001,
     secondsAtLowest: 25,
     secondsAtHighest: 7,
-    cellSizeDesktop: 6,
-    cellSizeMobile: 14,
+    cellSizeDesktop: 2,
+    cellSizeMobile: 6,
     mobileBelowPx: 768,
     flashColor: '#3a0a0a',
     flashAlpha: 0.85,
@@ -112,7 +142,7 @@ export const SCREEN_DECAY = {
 
 export const PERMANENT_DISSOLVE = {
     minIntensity: 8,
-    imageSrc: new URL('../../assets/images/index_banner.png', import.meta.url).href,
+    imageSrc: `${import.meta.env.BASE_URL}images/mall_background.png`,
     maxCoverage: 0.2,
     coverageCurve: 2,
     secondsForFullScreen: 10,
@@ -128,7 +158,7 @@ export const PERMANENT_DISSOLVE = {
     protectPaddingPx: 10,
     zIndex: 8900,
     fadeOutMs: 600,
-}
+};
 
 export const PERMANENT_DECAY = {
     minIntensity: 5,
@@ -152,55 +182,39 @@ export const PERMANENT_DECAY = {
     resizeDebounceMs: 200,
 };
 
-export const DIRECTOR = {
+export const DIRECTOR_CONFIG = {
     startDelayMinMs: 15000,
     startDelayMaxMs: 30000,
     tickMinMs: 4000,
     tickMaxMs: 8000,
-    chanceAtLowest: 0.15,
-    chanceAtHighest: 0.5,
-    gapAtLowestMs: 45000,
-    gapAtHighestMs: 20000,
-    concurrencyTiers: [
-        {fromLevel: 1, max: 1},
-        {fromLevel: 5, max: 2},
-        {fromLevel: 9, max: 3},
-    ],
-    countPermanentInCap: false,
+    chanceAtLowest: 0.03,
+    chanceAtHighest: 0.12,
     retryAfterFailMs: 10000,
     skipAttribute: 'data-effects-skip'
 };
 
-const MIN_COOLDOWN = 30000;
-const MAX_COOLDOWN = 80000;
-const COOLDOWN = [MIN_COOLDOWN, MAX_COOLDOWN];
-
-export const DIRECTOR_EFFECTS = {
-    'chaos-text': { enabled: true, mode: 'once', cooldownMs: COOLDOWN },
-    'text-corruption': { enabled: true, mode: 'burst' },
-    'flicker': { enabled: true, mode: 'burst', durationMs: [4000, 7000], cooldownMs: COOLDOWN },
-    'screen-shake': { enabled: true, mode: 'burst', durationMs: [1500, 4000], cooldownMs: COOLDOWN },
-    'image-warp': { enabled: true, mode: 'burst', durationMs: [3000, 7000], cooldownMs: COOLDOWN },
-    'screen-decay': { enabled: true, mode: 'burst', durationMs: [8000, 15000], cooldownMs: [60000, 120000] },
-    'permanent-corruption': { enabled: false, mode: 'permanent' },
-    'permanent-dissolve': { enabled: true, mode: 'permanent' },
-    'message-swap': {enabled: true, mode: 'once', cooldownMs: COOLDOWN, },
-    'permanent-decay': {enabled: true, mode: 'permanent'},
+export const MESSAGE_SWAP = {
+    minIntensity: 2,
+    messages: ['Something has noticed you'],
+    countAtLowest: 1,
+    countAtHighest: 8,
+    minTextLength: 25,
+    showMinMs: 4000,
+    showMaxMs: 9000,
 };
 
-export const ESCALATION = {
-    enabled: true,
-    startChance: 0.10,
-    chanceGrowthPerVisit: 0.05,
-    maxChance: 0.5,
-    levelsPerIncrease: 1,
-    maxLevelFromVisits: 4,
-}
-
-export const JUMP_PAGES = {
-    'mall': {level: 1},
-    'jumpscare-404': {level: 8},
-}
+export const LINK_CORRUPTION = {
+    selector: '.corruptable-text',
+    glitchChars: TEXT_CORRUPTION.glitchChars,
+    baseChars: 2,
+    charsPerIntensity: 0.5,
+    glitchChance: 0.5,
+    tickMs: 200,
+    burstMinMs: 2000,
+    burstMaxMs: 4000,
+    pauseMinMs: 5000,
+    pauseMaxMs: 9000,
+};
 
 export const BAIT = {
     enabled: true,
@@ -216,22 +230,142 @@ export const BAIT = {
     glitchFraction: 0.65,
 };
 
-export const MESSAGE_SWAP = {
-    minIntensity: 2,
-    messages: ['Something has noticed you'],
-    count: 1,
-    minTextLength: 30,
-    showMinMs: 4000,
-    showMaxMs: 9000,
+export const BANNER = {
+    selector: '[data-banner]',
+    stageClass: 'banner-ad__stage',
+    corruptSuffix: '-corrupt',
+    normalSrcs: [
+        `${import.meta.env.BASE_URL}images/banner-1.png`,
+        `${import.meta.env.BASE_URL}images/banner-2.png`,
+        `${import.meta.env.BASE_URL}images/banner-3.png`,
+        `${import.meta.env.BASE_URL}images/banner-4.png`,
+        `${import.meta.env.BASE_URL}images/banner-5.png`,
+    ],
+    specialSrcs: [
+        `${import.meta.env.BASE_URL}images/special.png`,
+    ],
 }
+
+export const BANNER_CORRUPTION = {
+    minIntensity: 1,
+    corruptChanceAtLowest: 0.05,
+    corruptChanceAtHighest: 0.7,
+    specialChanceAtLowest: 0.05,
+    specialChanceAtHighest: 0.3,
+    rollWindowMs: 5000,
+};
+
+export const BANNER_SWITCH = {
+    minIntensity: 1,
+    maxBanners: 1,
+    rules: {
+        normal: {corrupt: 70, special: 30},
+        corrupt: {special: 1},
+        special: {}
+    }
+};
+
+export const BANNER_SIZE = {
+    minIntensity: 3,
+    maxBanners: 1,
+    zoomAtLowest: 2.5,
+    zoomAtHighest: 6,
+    zoomJitter: 0.15,
+    zoomInSeconds: 0.15,
+    zoomOutSeconds: 0.5,
+};
+
+export const BANNER_STATIC = {
+    minIntensity: 6,
+    maxBanners: 1,
+    cellSize: 6,
+    frameMs: 70,
+    alphaAtLowest: 0.08,
+    alphaAtHighest: 0.30,
+    tearChance: 0.25,
+    tearMinFraction: 0.05,
+    tearMaxFraction: 0.2,
+    fadeInSeconds: 0.15,
+    fadeOutSeconds: 0.4,
+};
+
+export const MOBILE_INSPECT = {
+    enabled: true,
+    longPressMs: 550,
+    moveTolerancePx: 10,
+    edgePaddingPx: 8,
+    vibrateMs: 15,
+    toastMs: 1600,
+    attrMaxLength: 40,
+    textMaxLength: 60,
+    copyTextMaxLength: 2000,
+    skipTags: ['script', 'style', 'link', 'meta', 'noscript', 'template'],
+    labels: {
+        openNewTab: 'Open in new tab',
+        copyLinkAddress: 'Copy link address',
+        copyLinkText: 'Copy link text',
+        shareLink: 'Share link',
+        openImage: 'Open image in new tab',
+        copyImageAddress: 'Copy image address',
+        shareImage: 'Share image',
+        copyText: 'Copy text',
+        sharePage: 'Share page',
+        inspect: 'Inspect',
+        elementsTab: 'Elements',
+        close: 'Close',
+        selectHint: 'Tap an element to select it',
+        editText: 'Edit text',
+        deleteNode: 'Delete element',
+        save: 'Save',
+        cancel: 'Cancel',
+        copied: 'Copied to clipboard',
+    },
+};
+
+export const EVENT_BAIT_REMOVED = 'inspect-bait-removed';
+export const UNLOCKED_FLAG_KEY = 'conversationUnlocked';
+
+//DIRECTOR:
+
+const MIN_COOLDOWN = 30000;
+const MAX_COOLDOWN = 80000;
+const COOLDOWN = [MIN_COOLDOWN, MAX_COOLDOWN];
+
+export const DIRECTOR_EFFECTS = {
+    'chaos-text': { enabled: true, mode: 'once', cooldownMs: COOLDOWN },
+    'text-corruption': { enabled: true, mode: 'burst', durationMs: [5000, 10000], cooldownMs: COOLDOWN },
+    'flicker': { enabled: true, mode: 'burst', durationMs: [4000, 7000], cooldownMs: COOLDOWN },
+    'screen-shake': { enabled: true, mode: 'burst', durationMs: [800, 2000], cooldownMs: COOLDOWN },
+    'image-warp': { enabled: true, mode: 'burst', durationMs: [3000, 7000], cooldownMs: COOLDOWN },
+    'screen-decay': { enabled: true, mode: 'burst', durationMs: [8000, 15000], cooldownMs: [60000, 120000] },
+    'permanent-corruption': { enabled: false, mode: 'permanent' },
+    'dissolve': { enabled: true, mode: 'session' },
+    'message-swap': {enabled: true, mode: 'once', cooldownMs: COOLDOWN, },
+    'permanent-decay': {enabled: false, mode: 'permanent'},
+    // 'earwig': {enabled: true, mode: 'burst', durationMs: [30000, 60000], cooldownMs: [60000, 120000]},
+    'banner-corruption': {enabled: true, mode: 'load'},
+    'banner-switch': {enabled: true, mode: 'burst', durationMs: [300, 1500], cooldownMs: [10000, 30000]},
+    'banner-size': {enabled: true, mode: 'burst', durationMs: [3000, 8000], cooldownMs: [30000, 60000]},
+    'banner-static': {enabled: true, mode: 'burst', durationMs: [1500, 4000], cooldownMs: [20000, 50000]}
+};
+
+export const ESCALATION = {
+    enabled: true,
+    startChance: 0.10,
+    chanceGrowthPerVisit: 0.05,
+    maxChance: 0.5,
+    levelsPerIncrease: 1,
+    maxLevelFromVisits: 4,
+};
+
 
 export const MASTER_SWITCH = {
     enabled: true, // ON & OFF SWITCH
     allowUrlOverride: true,
     urlParam: 'effects',
     rememberFor: 'session'
-}
+};
 
 export const LOGGING = {
     logLevelChanges: true,
-}
+};

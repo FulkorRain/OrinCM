@@ -1,128 +1,184 @@
 body {
-            background-image: url('../assets/images/haven_background.png');
-            background-repeat: no-repeat;
-            background-position: center center;
-            background-size: cover;
-            background-attachment: fixed;
-            font-family: Arial, sans-serif;
-            color: black;
-            margin: 0;
-            padding: 20px;
-        }
+    background-image: url('../assets/images/haven_background.png');
+    background-position: center center;
+    background-size: 300px;
+    background-attachment: fixed;
+    font-family: Arial, sans-serif;
+    color: black;
+    margin: 0;
+    padding: 20px;
+}
 
-        .layout-container {
-            display: flex;
-            max-width: 900px;
-            margin: 0 auto;
-            gap: 20px;
-        }
+.layout-container {
+    display: flex;
+    max-width: 900px;
+    margin: 0 auto;
+    gap: 20px;
+}
 
-        .sidebar {
-            background-color: #FFFF00;
-            border: 2px solid black;
-            width: 200px;
-            flex-shrink: 0;
-            padding: 20px 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 30px;
-            height: fit-content;
-        }
+.sidebar {
+    background-color: #FFFF00;
+    border: 2px solid black;
+    width: 200px;
+    flex-shrink: 0;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    height: fit-content;
+}
 
-        .sidebar-btn {
-            background-color: white;
-            border: 1px solid gray;
-            padding: 10px;
-            text-decoration: none;
-            color: black;
-            font-size: 16px;
-            box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
-        }
+.sidebar-btn {
+    display: block;
+    text-align: center;
+    padding: 9px 10px;
+    border: 2px solid #8a0b43;
+    border-radius: 8px;
+    background: linear-gradient(#ff8fc3 0%, #e8327f 48%, #b3115a 52%, #d83a88 100%);
+    color: #fff;
+    font-style: italic;
+    font-weight: bold;
+    font-size: 17px;
+    text-decoration: none;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -3px 6px rgba(0, 0, 0, 0.25), 0 2px 3px rgba(0, 0, 0, 0.45);
+}
 
-        .main-content {
-            flex-grow: 1;
-        }
+.sidebar-btn:visited {
+    color: #fff;
+}
 
-        .header-section {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 20px;
-        }
+.sidebar-btn:hover {
+    filter: brightness(1.15);
+}
 
-        h1 {
-            font-family: "Comic Sans MS", "Comic Sans", cursive;
-            color: #FFFF00;
-            font-size: 48px;
-            margin: 0;
-            text-shadow: 
-                -1px -1px 0 #000,  
-                 1px -1px 0 #000,
-                -1px  1px 0 #000,
-                 1px  1px 0 #000,
-                 3px  3px 0 #000; 
-        }
+.sidebar-btn:active {
+    transform: translateY(1px);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45), 0 1px 1px rgba(0, 0, 0, 0.45);
+}
 
-        .rat-gif {
-            width: 120px;
-            height: auto;
-        }
+.main-content {
+    flex-grow: 1;
+}
 
-        p {
-            line-height: 1.4;
-            margin-bottom: 20px;
-            font-size: 16px;
-        }
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
 
-        .footer-section {
-            text-align: center;
-            margin-top: 40px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-        }
+h1 {
+    font-family: "Comic Sans MS", "Comic Sans", cursive;
+    color: #FFFF00;
+    font-size: 48px;
+    margin: 0;
+    text-shadow:
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        1px 1px 0 #000,
+        3px 3px 0 #000;
+}
 
-        .guestbook-btn {
-            cursor: pointer;
-        }
+.rat-gif {
+    width: 200px;
+    height: auto;
+}
 
-        .hit-counter {
-            border: 2px solid gray;
-            padding: 5px;
-            background: white;
-            font-family: monospace;
-            font-size: 28px;
-            letter-spacing: 5px;
-        }
+p {
+    line-height: 1.4;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
 
-        .banner-ad {
-            max-width: 400px;
-            border: 1px solid black;
-        }
+.footer-section {
+    text-align: center;
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
 
-        .bottom-nav {
-            font-size: 20px;
-            font-family: Arial, sans-serif;
-        }
+.guestbook-btn {
+    cursor: pointer;
+}
 
-        .bottom-nav a {
-            color: blue;
-            text-decoration: none;
-        }
+.guestbook-title {
+    margin: 0 0 20px;
+}
 
-        .bottom-nav a:visited {
-            color: magenta;
-        }
-        
-        .doll-shelf {
-            margin-top: 100px;
-            border-bottom: solid 10px #7f3f0c;
-            display: inline-block;
-        }
-        #doll-content {
-            text-align: center;
-        }
+.guestbook-entry {
+    padding: 20px 0;
+    border-top: 1px solid black;
+}
+
+.guestbook-entry:first-of-type {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.guestbook-name {
+    margin: 0 0 10px;
+    font-size: 18px;
+}
+
+.guestbook-text {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-all;
+    font-family: monospace;
+    font-size: 16px;
+}
+
+.hit-counter {
+    border: 2px solid gray;
+    padding: 5px;
+    background: white;
+    font-family: monospace;
+    font-size: 28px;
+    letter-spacing: 5px;
+}
+
+
+.webring {
+    display: inline-block;
+    padding: 8px 18px;
+    border: 2px solid black;
+    text-align: center;
+}
+
+.webring-title {
+    margin: 0 0 6px;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.bottom-nav {
+    font-size: 20px;
+    font-family: Arial, sans-serif;
+}
+
+.bottom-nav a {
+    color: blue;
+    text-decoration: none;
+}
+
+.bottom-nav a:visited {
+    color: magenta;
+}
+
+.doll-shelf {
+    margin-top: 100px;
+    border-bottom: solid 10px #7f3f0c;
+    display: inline-block;
+}
+
+#doll-content {
+    text-align: center;
+}
 
 body #modular-overlay {
     justify-content: safe center;
@@ -163,7 +219,9 @@ body #modular-overlay {
 
 .rat-pose-left,
 .rat-pose-right {
-    top: calc(var(--rat-width) * 0.344);
+    left: -25%;
+    width: 150%;
+    top: calc(var(--rat-width) * 0.065);
 }
 
 .rat-runner[data-pose="dance"] .rat-pose-dance,

@@ -1,7 +1,13 @@
-import { corruptText } from "./effects/text-corruption.js";
+import { linkCorruption } from "./effects/link-corruption.js";
 import { getPristineText } from "./managers/targets.js";
+import { LINK_CORRUPTION } from "./managers/effect-config.js";
 import { addToCart, formatPrice } from "./cart.js";
+import { stateManager, EVENT_INTENSITY_CHANGED } from "./managers/state-manager.js";
+import { isEffectsEnabled } from "./managers/targets.js";
+import { HIGH_INFECTION } from "./scare-settings.js";
+import { play } from "./rain-transition.js";
 
+const DEFAULT_TAB_ID = "announcements";
 
 function placeholderBanner(label) {
     const svg =
@@ -21,7 +27,7 @@ const STORE_TABS = [
         bannerAlt: "Index Banner",
         articleHTML: `
             <p>I'm excited to present our comic books, Space Dracula and The Demon Gate. These are from a set of stories called the Triptych Files which are a long time in the making soon to feature a board game set in this world of weird espionage horror.</p>
-            <p>I've long been interested in the combination of spies and monsters. I remembered only recently that i'd actually written some short stories in a similair vein way back in the 90s when i was like 12 years old. I even managed to get one published in a local Alberta paper. and i was delighted to see that their website is amazingly <a href ="src/html/news.html"><span id="news-link" class="corruptable-text">still online</span></a>! Very old-school haha. There's something uniquely charming about Web 1.0</p>
+            <p>I've long been interested in the combination of spies and monsters. I remembered only recently that i'd actually written some short stories in a similair vein way back in the 90s when i was like 12 years old. I even managed to get one published in a local Alberta paper. and i was delighted to see that their website is amazingly <a href ="src/html/hartsorngazette.html"><span id="news-link" class="corruptable-text">still online</span></a>! Very old-school haha. There's something uniquely charming about Web 1.0</p>
         `,
         products: []
     },
@@ -49,10 +55,10 @@ const STORE_TABS = [
         id: "super-villains",
         bannerImage: placeholderBanner("SuperVillains - BANNER PLACEHOLDER"),
         bannerAlt: "SuperVillains Banner",
-        articleHTML: `<p>SuperVillians description...</p>`,
+        articleHTML: `<p>SuperVillains description...</p>`,
         products: [
-            { id: "super-villians-game", name: "SuperVillains - Game", price: 9.99 },
-            { id: "super-villians-comic", name: "SuperVillains - Comic", price: 9.99 }
+            { id: "super-villains-game", name: "SuperVillains - Game", price: 9.99 },
+            { id: "super-villains-comic", name: "SuperVillains - Comic", price: 9.99 }
         ]
     }
 ];
@@ -66,7 +72,7 @@ const tabContentElement = document.getElementById("tab-content");
 const productActionsElement = document.getElementById("product-actions");
 const bannerImageElement = document.getElementById("banner-image");
 
-const CORRUPTABLE_SELECTOR = ".corruptable-text";
+const CORRUPTABLE_SELECTOR = LINK_CORRUPTION.selector;
 
 if (!tabContentElement || !productActionsElement || !bannerImageElement) {
     console.warn("One or more tab-system elements are missing");
@@ -106,6 +112,25 @@ productActionsElement.addEventListener("click", (event) => {
     showAddedFeedback(buttonElement, product);
 });
 
+let currentTabId = null;
+const mobileQuery = window.matchMedia("(max-width: 768px)");
+const BANNER_NO_GOLEM = new URL("../assets/images/index_banner_no_golem.png", import.meta.url).href;
+const BANNER_NO_GOLEM_MOBILE = new URL("../assets/images/index_banner_no_golem_mobile.png", import.meta.url).href;
+
+function applyBanner() {
+    const tab = STORE_TABS.find(t => t.id === currentTabId);
+    if (!tab || !bannerImageElement) return;
+    let src = tab.bannerImage;
+    if (tab.id === "announcements" && isEffectsEnabled() && stateManager.getIntensity() >= HIGH_INFECTION) {
+        src = mobileQuery.matches ? BANNER_NO_GOLEM_MOBILE : BANNER_NO_GOLEM;
+    }
+    if (bannerImageElement.getAttribute("src") !== src) bannerImageElement.src = src;
+    bannerImageElement.alt = tab.bannerAlt;
+}
+
+document.addEventListener(EVENT_INTENSITY_CHANGED, applyBanner);
+mobileQuery.addEventListener("change", applyBanner);
+
 function renderTab(tabId) {
     const tab = STORE_TABS.find(t => t.id === tabId);
     if (!tab) {
@@ -123,10 +148,8 @@ function renderTab(tabId) {
         </button>
         `).join("") : "";
 
-    if (bannerImageElement) {
-        bannerImageElement.src = tab.bannerImage;
-        bannerImageElement.alt = tab.bannerAlt;
-    }
+    currentTabId = tabId;
+    applyBanner();
 
     tabButtons.forEach(btn => {
         const isActive = btn.dataset.target === tabId;
@@ -134,6 +157,14 @@ function renderTab(tabId) {
         btn.setAttribute("aria-current", isActive ? "page" : "false");
     });
 }
+function getInitialTabId() {
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get("tab");
+
+    const exists = STORE_TABS.some(t => t.id === requested);
+    return exists ? requested : DEFAULT_TAB_ID;
+}
+
 
 function lockCorruptableSizes() {
     tabContentElement.querySelectorAll(CORRUPTABLE_SELECTOR).forEach(el => {
@@ -149,27 +180,41 @@ function lockCorruptableSizes() {
         const rect = probe.getBoundingClientRect();
         probe.remove();
 
+        if (rect.width === 0) return;
+
         el.style.width = `${rect.width}px`;
         el.style.height = `${rect.height}px`;
     });
 }
 
+function startCorruptableLink() {
+    lockCorruptableSizes();
+    linkCorruption.start();
+}
+
 tabButtons.forEach(btn => {
     btn.addEventListener("click", (event) => {
         event.preventDefault();
-        renderTab(btn.dataset.target);
+        const target = btn.dataset.target;
+        if (target === "announcements" || target === currentTabId) {
+            renderTab(target);
+            return;
+        }
+        play(() => renderTab(target));
     });
 });
 
-const initiallyActive = document.querySelector("[data-target].active") || tabButtons[0];
-if (initiallyActive) {
-    renderTab(initiallyActive.dataset.target);
-}
+renderTab(getInitialTabId());
 
 if (tabContentElement) {
-    corruptText.start(tabContentElement, { textInclude: CORRUPTABLE_SELECTOR });
+    linkCorruption();
 }
 
-document.fonts.ready.then(lockCorruptableSizes);
+document.fonts.ready.then(startCorruptableLink);
 
-window.addEventListener("resize", lockCorruptableSizes);
+let resizeTimer = null;
+
+window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(lockCorruptableSizes, 200);
+});

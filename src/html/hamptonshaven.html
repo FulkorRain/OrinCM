@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hampton's Haven</title>
+    <link rel="stylesheet" href="../styles/hampton-diary.css">
+    <script type="module" src="../javascript/overlay.js"></script>
+    <script type="module" src="../javascript/haven-rat.js"></script>
+    <script type="module" src="../javascript/diary.js"></script>
+    <script type="module" src="../javascript/haven-scare.js"></script>
+    <script type="module" src="../javascript/managers/effect-boot.js"></script>
+    <style>
+        /* OVERLAY STYLES */
+        #modular-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('../assets/images/haven_background.png');
+            background-position: center center;
+            background-size: 300px;
+            background-attachment: fixed;
+            color: black;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            text-align: center;
+            font-family: "Comic Sans MS", "Chalkboard SE", cursive;
+            box-sizing: border-box;
+        }
+
+        #modular-overlay h1 {
+            color: #1e90ff;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        #modular-overlay .overlay-img {
+            width: 200px;
+            margin-bottom: 20px;
+        }
+
+        #modular-overlay .overlay-text {
+            max-width: 600px;
+            font-size: 1.2rem;
+            color: #000080;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        #overlay-button {
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        #overlay-button:active {
+            transform: scale(0.95);
+        }
+
+        .content-hidden {
+            display: none !important;
+        }
+        
+        .no-scroll {
+            overflow: hidden;
+        }
+        /* OVERLAY STYLES */
+    </style>
+    <script type="module" src="../javascript/haven-popup.js"></script>
+</head>
+<body class="no-scroll" data-page-id="hampton-diary">
+
+    <section id="modular-overlay" data-version="v1">
+        <h1>HAMPTON'S HAVEN</h1>
+        <div class="rat-track" data-no-effects>
+            <div class="rat-runner" data-pose="dance">
+                <img src="../assets/images/rat_dance.gif" alt="Hampton the rat dancing" class="rat-pose rat-pose-dance">
+                <img src="../assets/images/rat_run_left.gif" alt="" class="rat-pose rat-pose-left">
+                <img src="../assets/images/rat_run_right.gif" alt="" class="rat-pose rat-pose-right">
+            </div>
+        </div>
+        <!-- EDITABLE -->
+        <p class="overlay-text">
+            MY NAME IS MONA AND THIS IS A WEBSITE MY UNCLE HELPED ME MAKE FOR MY PET RAT HAMPTON WHO IS THE BEST RAT IN THE WORLD WIDE WEB!!!
+        </p>
+        <img id = "overlay-button" src = "../assets/images/haven_enter_button.gif" width = "304" height = "209">
+    </section>
+
+        <div class="layout-container">
+            <!-- EDITABLE -->
+            <div class="sidebar">
+                <a href="#" class="sidebar-btn" data-target="home-content">The Rat King</a>
+                <a href="#" class="sidebar-btn" data-target="egypt-content">Egypt Project</a>
+                <a href="#" class="sidebar-btn" data-target="prehistoric-content">Pre History<br>Project</a>
+                <a href="#" class="sidebar-btn" data-target="doll-content">My Doll<br>Collection</a>
+            </div>
+
+            <div class="main-content">
+                <div class="header-section">
+                    <h1>Hampton's Haven</h1>
+                    <img src="../assets/images/rat_dance.gif" alt="Dancing Rat" class="rat-gif">
+                </div>
+
+                <div id = "petrol-content" class = "content-page" style = "display: none;" data-no-effects>
+                    <p>I've gone to see the Petrol Man. He's taken all my dolls away.</p>
+                </div>
+
+                <!-- EDITABLE -->
+                <div id = "home-content" class = "content-page">
+                    <p>One month before my eighth birthday my family moved from England to Canada. They told me because Alberta is rat free I could not bring Hampton but he is my best friend so I lied and hid him inside a biscuit tin. They told me that rats are kept out by the Rat Petrol Man. I know what ‘petrol’ is it’s what daddy puts in our car to make it go.</p>
+    
+                    <p>I thought it would be okay to have Hampton with me in secret because he is just one rat and the prairie is very big. But one day I was playing outside because my mommy was telling me about how people are fixing the problems about the year 2000 insects and I got bored. When I was outside playing dolls the Petrol Man visited me. I knew it was him because there was petrol dripping all down him so much that I could not see his face. He said that he needed to take Hampton and I was scared because I wanted Hampton to be safe but he said Hampton could still be safe he just had to live together with the others.</p>
+    
+                    <p>So I took Hampton in his tin with me and followed the Petrol Man out into the field then down the stairs into a tunnel. It was dark but I wasn’t scared because I had Hampton to protect me. Then we finally got to a big cave and I met the Rat King. It was probably one million or more rats all tied together with their tails and I thought they were unhappy and felt scared because they looked like they were trying to get free but the Petrol Man said they are happy like this. He says it’s not true that Alberta has no rats it has only one rat because the Rat King just counts as one rat and it rules over all the rats in the world.</p>
+    
+                    <p>So I gave Hampton to him so that he could follow the law and the Petrol Man promised me he can join the Rat King and be happy like the others. I was sad because I thought I would never see Hampton again but the Petrol Man promised me that when I’m older he will come back and take me to see the Rat King again :)</p>
+                </div>
+
+                <!-- EDITABLE -->
+                <div id = "egypt-content" class = "content-page" style = "display: none;">
+                    <p>This week we learned about ancient Egypt and I learned it isn’t prehistoric because they had their own language to rwrite stuff down, so it’s just historic. Told you Kallie!</p>
+                    <p>The writing they used is called hyroglyphys and some of it is easy to read because they look like the things they say, like to say a bird looks like a bird picture, or to say water is a pointy line that looks like water.</p>
+                    <img src = "../assets/images/egypt_1.png" height = "225px" width="225px">
+                    <p>Some of them we still use today like the water it became the letter called Mem in Hebrew and Mim for Aramiac then later turned into the letter M we still use to this day. And that’s why M is shaped like waves!</p>
+                    <P>Todat we got to make up our own hyglyphds and I made one for Hampton :)</P>
+                    <img src = "../assets/images/egypt_2.png" height = "225px" width="225px">
+                </div>
+
+                <!-- EDITABLE -->
+                <div id = "prehistoric-content" class = "content-page" style = "display: none;">
+                    <p>All last week my class learned about the prehistoric. I already knew about dinosaurs but now I know Alberta was once underwater and called a seebed because you could see underwater animals just lying and floating everywhere.</p>
+                    <p>I had a bad dream that everything here became underwater again but mommy says that is millions of years ago and now it’s dry and grass. I felt at home underwater in the dream but when I woke up it scared me.</p>
+                    <p>My uncle has a friend that works in Waxwing Basin and she says when we go that she will show me where they found fossils of the underwater animals that look like pretty spirals that used to sleep down there. When my uncle helped me to build this website for Hampton he even made it so I can be in a web ring with them!</p>
+                    <p>When mommy took me to the dinosaur museum I also had dreams after that they were made alive again, but that dream didn’t scare me because I like dinosaurs and I know they like me back.</p>
+                    <a href = "#"><img src = "../assets/images/hampton_diary_dino.gif" height = "300px" width="300px"></a>
+                    <p>I’m am so excited to visit my uncle and his friend and see the spiral fossils :)</p>
+                </div>
+                <!-- EDITABLE -->
+                <div id = "doll-content" class = "content-page" style = "display: none;">
+                    <div class = "doll-shelf">
+                        <img src = "../assets/images/Doll1.gif">
+                        <img src = "../assets/images/Doll2.gif">
+                        <img src = "../assets/images/Doll3.gif">
+                        <img src = "../assets/images/Doll4.gif">
+                        <img src = "../assets/images/Doll5.gif">
+                    </div>
+                </div>
+
+                <div id = "guestbook-content" class = "content-page" style = "display: none;" data-no-effects>
+                    <h2 class="guestbook-title">Guestbook</h2>
+                    <div class="guestbook-entry">
+                        <p class="guestbook-name"><em>the diver</em></p>
+                        <p class="guestbook-text" aria-label="Illegible text"></p>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                   <img class = "guestbook-btn" src = "../assets/images/haven_guestbook_button.gif" width = "288" height = "177" role="button" tabindex="0" alt="Guestbook">
+                    <div class="hit-counter">01234</div>
+                    <div class="banner-ad" data-banner>
+
+                        <img src="../../public/images/banner-1.png" alt="Ad Banner" class="banner-ad">
+                    </div>
+                    <div class="webring">
+                        <p class="webring-title">WebRing</p>
+                        <div class="bottom-nav">
+                            <a href="#">[Back]</a> <a href="./nightofpan.html">[Next]</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script type="module" src="../javascript/haven-guestbook.js"></script>
+</body>
+</html>

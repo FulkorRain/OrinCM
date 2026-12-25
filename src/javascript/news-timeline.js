@@ -16,6 +16,7 @@ const swapping = Array.from(document.querySelectorAll('.timeline-text'),
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 let glitching = false;
+let altByDefault = false;
 let showingAlt = false;
 let timer = null;
 
@@ -50,7 +51,7 @@ function holdHeights() {
 }
 
 function flicker(left) {
-    if (!showingAlt) holdHeights();
+    if (!showingAlt && !altByDefault) holdHeights();
     showVersion(!showingAlt);
     const more = left > 1;
     swapping.forEach(({ element }) => element.classList.toggle('timeline-glitch', more));
@@ -60,14 +61,18 @@ function flicker(left) {
 
 function waitForFlicker() {
     const hold = HOLD_MIN_MS + Math.random() * (HOLD_MAX_MS - HOLD_MIN_MS);
-    timer = setTimeout(() => flicker(reducedMotion.matches ? 1 : FLICKERS), hold);
+    const burst = altByDefault ? (reducedMotion.matches ? 2 : FLICKERS - 1) : (reducedMotion.matches ? 1 : FLICKERS);
+    timer = setTimeout(() => flicker(burst), hold);
 }
 
-function setGlitching(on) {
-    if (on === glitching) return;
+function setGlitching(on, alt) {
+    if (on === glitching && alt === altByDefault) return;
     glitching = on;
+    altByDefault = on && alt;
     clearTimeout(timer);
     if (on) {
+        showVersion(altByDefault);
+        if (altByDefault) holdHeights();
         waitForFlicker();
         return;
     }
@@ -82,7 +87,7 @@ function apply() {
     const level = isEffectsEnabled() ? stateManager.getIntensity() : 0;
     showFrontPage(level >= HIGH_INFECTION);
     showObituaries(level >= HIGH_INFECTION);
-    setGlitching(level >= AMBER_GLITCH_LEVEL);
+    setGlitching(level >= AMBER_GLITCH_LEVEL, level >= HIGH_INFECTION);
 }
 
 document.addEventListener(EVENT_INTENSITY_CHANGED, apply);

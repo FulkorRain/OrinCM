@@ -10,13 +10,14 @@
     <script type="module" src="/src/javascript/cart.js" defer></script>
     <script type="module" src="/src/javascript/checkout.js" defer></script>
     <script type="module" src="../javascript/haven-popup.js"></script>
+    <script type="module" src="../javascript/rain-transition.js"></script>
 </head>
 
 <body>
     <div class="wrapper">
         <header>
             <div class="header-container">
-                <img id="banner-image" src="/src/assets/images/index_banner.png" alt="Website Banner">
+                <img id="banner-image" src="../assets/images/index_banner.png" alt="Website Banner">
             </div>
         </header>
 
@@ -35,7 +36,7 @@
             </div>
 
             <div class="cta-btns">
-                <a href="../../index.html" class="checkout-btn">Back to Store</a>
+                <a href="../../index.html" class="checkout-btn" data-rain-transition>Back to Store</a>
                 <button type="button" class="checkout-btn" id="place-order-button" hidden>Proceed to Checkout</button>
             </div>
         </div>

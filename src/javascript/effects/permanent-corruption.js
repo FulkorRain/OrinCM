@@ -47,7 +47,7 @@ function _apply() {
         const corrupted = _corrupt(getPristineText(node), count);
         if (corrupted !== getRestingText(node)) setRestingText(node, corrupted);
     });
-    affected = nodes;
+    affected = [...new Set([...affected, ...nodes])];
 }
 
 function _begin(root, withSeed) {

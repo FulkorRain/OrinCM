@@ -2,16 +2,20 @@
 import { stateManager, EVENT_INTENSITY_CHANGED } from './managers/state-manager.js';
 import { isEffectsEnabled } from './managers/targets.js';
 import { SHELF_SEEN_KEY, DOLL_TIMER_MS } from './scare-settings.js';
+import { playSound } from './sound.js';
 
 const DOLL_SRC = new URL('../assets/images/crawling_doll.gif', import.meta.url).href;
 const POPUP_SRC = new URL('../assets/images/haven_alert_popup.png', import.meta.url).href;
+const ALERT_SRC = new URL('../assets/images/important_alert_popup.png', import.meta.url).href;
+const DOLL_SOUND = new URL('../assets/audio/crawling_doll_sound.wav', import.meta.url).href;
+const ALERT_TEXT = 'Important Alert. If you are seeing this, Myriad Mall has already begun the expansion and contamination process within your reality.';
 const POPUP_TEXT = 'Emergency Alert System. Something has noticed you. Immediately cease all internet activity and deauthenticate all modems and routers.';
 
-const DOLL_WIDTH = 80;
-const DOLL_HEIGHT = 150;
+const DOLL_WIDTH = 160;
+const DOLL_HEIGHT = 300;
 const TIMER_END_KEY = 'golem_haven_timer_end';
 const MIN_DELAY_MS = 1200;
-const ON_HAVEN = window.location.pathname.includes('hampton-diary');
+const ON_HAVEN = window.location.pathname.includes('hamptonshaven');
 const STEPS = 7;  
 const STEP_MS = 380;
 const REST_MS = 140;  
@@ -97,7 +101,7 @@ function crabwalk(element) {
     return element.animate(frames, { duration: total, fill: 'forwards' }).finished;
 }
 
-function showPopup() {
+function showPopup(src, text, onClose) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'haven-popup';
@@ -109,8 +113,8 @@ function showPopup() {
     `;
 
     const image = document.createElement('img');
-    image.src = POPUP_SRC;
-    image.alt = POPUP_TEXT;
+    image.src = src;
+    image.alt = text;
     image.style.cssText = `
         display: block; width: auto; height: auto;
         margin: 0; border: 0; pointer-events: none;
@@ -136,6 +140,7 @@ function showPopup() {
         view.removeEventListener('scroll', place);
         button.remove();
         popup = null;
+        if (onClose) onClose();
     });
     place();
     document.body.appendChild(button);
@@ -166,16 +171,19 @@ async function play() {
     running = true;
 
     try {
-        await Promise.all([load(DOLL_SRC), load(POPUP_SRC)]);
+        await Promise.all([load(DOLL_SRC), load(POPUP_SRC), load(ALERT_SRC)]);
         if (!isWaiting() || !isAllowed()) return;
 
         doll = makeDoll();
         document.body.appendChild(doll);
+        playSound(DOLL_SOUND);
         await crabwalk(doll);
         await wait(POPUP_DELAY_MS);
         if (!isAllowed()) return;
 
-        popup = showPopup();
+        popup = showPopup(POPUP_SRC, POPUP_TEXT, () => {
+            popup = showPopup(ALERT_SRC, ALERT_TEXT, null);
+        });
         localStorage.removeItem(SHELF_SEEN_KEY);
         localStorage.removeItem(TIMER_END_KEY);
     } catch (error) {

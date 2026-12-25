@@ -1,6 +1,7 @@
 import {stateManager, MIN_INTENSITY, MAX_INTENSITY, EVENT_INFECTION_CURED, EVENT_INTENSITY_CHANGED} from '../managers/state-manager.js';
 import {getTextTargets, getRestingText, showRestingText, pickRandom, isEffectsEnabled} from '../managers/targets.js';
 import { TEXT_CORRUPTION as DEFAULTS } from '../managers/effect-config.js';
+import { randomBetween } from '../managers/effect-helpers.js';
 
 const EFFECT_ID = 'text-corruption';
 
@@ -13,9 +14,6 @@ let targets = [];
 let scopeRoot;
 let config = {...DEFAULTS};
 
-function _randomBetween(min, max) {
-    return min + Math.random() * (max-min);
-}
 
 function _randomGlyph() {
     return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
@@ -38,7 +36,7 @@ function _getPauseMs() {
     const intensity = stateManager.getIntensity();
     const progress = Math.max(0, (intensity - MIN_INTENSITY) / (MAX_INTENSITY - MIN_INTENSITY));
     const scale = 1 - progress * (1- config.pauseScaleAtMax);
-    return _randomBetween(config.pauseMinMs, config.pauseMaxMs) * scale;
+    return randomBetween(config.pauseMinMs, config.pauseMaxMs) * scale;
 }
 
 function _restoreTargets() {
@@ -83,7 +81,7 @@ function _startBurst() {
     targets = found;
     _tick();
     tickTimer = setInterval(_tick, config.tickMs);
-    cycleTimer = setTimeout(_endBurst, _randomBetween(config.burstMinMs, config.burstMaxMs));
+    cycleTimer = setTimeout(_endBurst, randomBetween(config.burstMinMs, config.burstMaxMs));
 }
 
 function _endBurst() {
