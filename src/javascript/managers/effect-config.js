@@ -142,7 +142,7 @@ export const SCREEN_DECAY = {
 
 export const PERMANENT_DISSOLVE = {
     minIntensity: 8,
-    imageSrc: `${import.meta.env.BASE_URL}images/mall_background.png`,
+    imageSrc: new URL('../../../public/images/mall_background.png', import.meta.url).href,
     maxCoverage: 0.2,
     coverageCurve: 2,
     secondsForFullScreen: 10,
@@ -185,19 +185,19 @@ export const PERMANENT_DECAY = {
 export const DIRECTOR_CONFIG = {
     startDelayMinMs: 15000,
     startDelayMaxMs: 30000,
-    tickMinMs: 4000,
-    tickMaxMs: 8000,
-    chanceAtLowest: 0.03,
-    chanceAtHighest: 0.12,
+    tickMinMs: 2000,
+    tickMaxMs: 4000,
+    chanceAtLowest: 0.1,
+    chanceAtHighest: 0.375,
     retryAfterFailMs: 10000,
     skipAttribute: 'data-effects-skip'
 };
 
 export const MESSAGE_SWAP = {
-    minIntensity: 2,
+    minIntensity: 1,
     messages: ['Something has noticed you'],
-    countAtLowest: 1,
-    countAtHighest: 8,
+    countAtLowest: 2,
+    countAtHighest: 10,
     minTextLength: 25,
     showMinMs: 4000,
     showMaxMs: 9000,
@@ -235,14 +235,14 @@ export const BANNER = {
     stageClass: 'banner-ad__stage',
     corruptSuffix: '-corrupt',
     normalSrcs: [
-        `${import.meta.env.BASE_URL}images/banner-1.png`,
-        `${import.meta.env.BASE_URL}images/banner-2.png`,
-        `${import.meta.env.BASE_URL}images/banner-3.png`,
-        `${import.meta.env.BASE_URL}images/banner-4.png`,
-        `${import.meta.env.BASE_URL}images/banner-5.png`,
+        '../../public/images/banner-1.png',
+        '../../public/images/banner-2.png',
+        '../../public/images/banner-3.png',
+        '../../public/images/banner-4.png',
+        '../../public/images/banner-5.png',
     ],
     specialSrcs: [
-        `${import.meta.env.BASE_URL}images/special.png`,
+        `../../public/images/special.png`,
     ],
 }
 
@@ -298,8 +298,11 @@ export const MOBILE_INSPECT = {
     toastMs: 1600,
     attrMaxLength: 40,
     textMaxLength: 60,
+    inlineTextMaxLength: 60,
     copyTextMaxLength: 2000,
-    skipTags: ['script', 'style', 'link', 'meta', 'noscript', 'template'],
+    showDoctype: true,
+    showComments: true,
+    skipTags: ['style', 'noscript', 'template'],
     labels: {
         openNewTab: 'Open in new tab',
         copyLinkAddress: 'Copy link address',
@@ -319,6 +322,7 @@ export const MOBILE_INSPECT = {
         save: 'Save',
         cancel: 'Cancel',
         copied: 'Copied to clipboard',
+        copyFailed: "Couldn't copy",
     },
 };
 
@@ -327,8 +331,8 @@ export const UNLOCKED_FLAG_KEY = 'conversationUnlocked';
 
 //DIRECTOR:
 
-const MIN_COOLDOWN = 30000;
-const MAX_COOLDOWN = 80000;
+const MIN_COOLDOWN = 20000;
+const MAX_COOLDOWN = 70000;
 const COOLDOWN = [MIN_COOLDOWN, MAX_COOLDOWN];
 
 export const DIRECTOR_EFFECTS = {
@@ -340,7 +344,7 @@ export const DIRECTOR_EFFECTS = {
     'screen-decay': { enabled: true, mode: 'burst', durationMs: [8000, 15000], cooldownMs: [60000, 120000] },
     'permanent-corruption': { enabled: false, mode: 'permanent' },
     'dissolve': { enabled: true, mode: 'session' },
-    'message-swap': {enabled: true, mode: 'once', cooldownMs: COOLDOWN, },
+    'message-swap': {enabled: true, mode: 'once', weight: 4, cooldownMs: COOLDOWN, },
     'permanent-decay': {enabled: false, mode: 'permanent'},
     // 'earwig': {enabled: true, mode: 'burst', durationMs: [30000, 60000], cooldownMs: [60000, 120000]},
     'banner-corruption': {enabled: true, mode: 'load'},

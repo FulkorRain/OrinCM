@@ -26,11 +26,10 @@ const comments = {
             text: "Does any one no if they take Costco membership card in the US?"
         },
         {
-            user: "Vicky23",
+            user: "Vic78",
             website: "",
             websiteUrl: "",
-            text: "Amber if you see this can you please reach out? I tried texting your dad... I just need to know that you made it out okay.",
-            onlyOn: "final-page",
+            text: "Amber if you see this can you please reach out? I tried texting your dad... I just need to know that you made it out okay."
         }
     ],
     "mall-opening-content": [
@@ -70,7 +69,7 @@ const comments = {
     "statue-content": [
         {
             user: "Reyna",
-            website: "waxwing basin",
+            website: "waxwingbasin",
             websiteUrl: "",
             text: "I always found this statue so creepy!! I have to pass it on my way to work every day…."
         },
@@ -111,7 +110,7 @@ function renderComments(targetId) {
             
             commentDiv.innerHTML = `
                 <p>Commenter: ${comment.user}</p>
-                <p>Website: ${comment.website ? `<a href="${comment.websiteUrl}" style="color: blue; font-weight: bold;">${comment.website}</a>` : ''}</p>
+                <p>Website: ${comment.website ? (comment.websiteUrl ? `<a href="${comment.websiteUrl}" style="color: blue; font-weight: bold;">${comment.website}</a>` : comment.website) : ''}</p>
                 <p>${comment.text}</p>
                 <br>
             `;

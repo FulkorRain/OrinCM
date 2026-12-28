@@ -119,3 +119,27 @@ body.page-glitch-active .page-glitch-band--magenta {
     35%      { opacity: 1; clip-path: inset(50% 0 20% 0); transform: translateX(25px); }
     70%      { opacity: 1; clip-path: inset(10% 0 70% 0); transform: translateX(-18px); }
 }
+@media (max-width: 700px) {
+    .error-wrapper {
+        margin: 40px 20px 0;
+    }
+
+    h1 {
+        margin: 0 0 24px;
+        font-size: 44px;
+    }
+
+    .message {
+        font-size: 24px;
+    }
+
+    .home-button {
+        margin-top: 40px;
+        margin-left: 0;
+    }
+
+    .technical-details {
+        font-size: 16px;
+        padding: 0 10px;
+    }
+}

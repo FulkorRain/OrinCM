@@ -8,9 +8,6 @@
   --txt-font-size: 14px;
   --txt-line-height: 1.7;
 
-  --speaker-vic-color: #0033aa;
-  --speaker-amber-color: #a30000;
-
   --distort-bg: #000000;
   --distort-text: #ff2b2b;
 
@@ -48,13 +45,11 @@ body {
 }
 
 .speaker-vic {
-  color: var(--speaker-vic-color);
   font-weight: bold;
 }
 
 .speaker-ambr051a {
-  color: var(--speaker-amber-color);
-  font-weight: bold;
+  font-weight: inherit;
 }
 
 #distortZone.pre-reveal {

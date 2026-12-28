@@ -1,6 +1,7 @@
 const IMAGE_SELECTOR = ".amber-image";
 const TRIGGER_FROM_PAGE = "jumpscare-404";
 const START_DELAY = 1500;
+const IMAGE_FOLDER = "../../public/images/";
 
 const SEQUENCE = [
     {file: "amber_photo_1.5.png", hold: 100, sound: "amber-noise"},
@@ -17,7 +18,7 @@ let effectTimer = null;
 const SOUND_VOLUME = 1.0;
 
 const steps = normalSrc ? SEQUENCE.map((step) => ({
-    src: normalSrc.replace(/[^/]+$/, step.file),
+    src: IMAGE_FOLDER + step.file,
     hold: step.hold,
     sound: step.sound
 })) : [];

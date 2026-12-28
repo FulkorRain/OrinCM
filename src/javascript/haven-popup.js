@@ -5,11 +5,9 @@ import { SHELF_SEEN_KEY, DOLL_TIMER_MS } from './scare-settings.js';
 import { playSound } from './sound.js';
 
 const DOLL_SRC = new URL('../assets/images/crawling_doll.gif', import.meta.url).href;
-const POPUP_SRC = new URL('../assets/images/haven_alert_popup.png', import.meta.url).href;
 const ALERT_SRC = new URL('../assets/images/important_alert_popup.png', import.meta.url).href;
 const DOLL_SOUND = new URL('../assets/audio/crawling_doll_sound.wav', import.meta.url).href;
 const ALERT_TEXT = 'Important Alert. If you are seeing this, Myriad Mall has already begun the expansion and contamination process within your reality.';
-const POPUP_TEXT = 'Emergency Alert System. Something has noticed you. Immediately cease all internet activity and deauthenticate all modems and routers.';
 
 const DOLL_WIDTH = 160;
 const DOLL_HEIGHT = 300;
@@ -79,7 +77,7 @@ function crabwalk(element) {
     let x = Math.random() * maxX;
     let side = Math.random() < 0.5 ? -1 : 1;
 
-    const at = (px, py, tilt) => ({ transform: `translate(${screen.left + px}px, ${screen.top + py}px) rotate(${tilt}deg)` });
+    const at = (px, py, tilt) => ({ transform: `translate(${screen.left + px}px, ${screen.top + py}px) rotate(${tilt + 180}deg)` });
     const points = [{ x, y: -DOLL_HEIGHT }];
     for (let i = 1; i <= STEPS; i++) {
         x = Math.min(maxX, Math.max(0, x + side * SIDE_STEP_PX * (0.6 + Math.random() * 0.8)));
@@ -101,50 +99,34 @@ function crabwalk(element) {
     return element.animate(frames, { duration: total, fill: 'forwards' }).finished;
 }
 
-function showPopup(src, text, onClose) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'haven-popup';
-    button.setAttribute('data-effect-ui', '');
-    button.style.cssText = `
-        position: fixed; width: max-content; transform: translate(-50%, -50%);
-        margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
-        line-height: 0; z-index: ${LAYER}; filter: drop-shadow(0 12px 30px rgba(0, 0, 0, .6));
+function showPopup(src, text) {
+    const overlay = document.createElement('div');
+    overlay.className = 'haven-popup';
+    overlay.setAttribute('data-effect-ui', '');
+    overlay.style.cssText = `
+        position: fixed; inset: 0; display: flex;
+        justify-content: safe center; align-items: safe center;
+        overflow: auto; background: rgba(0, 0, 0, .55);
+        touch-action: pan-x pan-y pinch-zoom; cursor: pointer; z-index: ${LAYER};
     `;
 
     const image = document.createElement('img');
     image.src = src;
     image.alt = text;
     image.style.cssText = `
-        display: block; width: auto; height: auto;
-        margin: 0; border: 0; pointer-events: none;
+        display: block; flex: none; width: auto; height: auto;
+        max-width: none; max-height: none; margin: 0; border: 0;
+        filter: drop-shadow(0 12px 30px rgba(0, 0, 0, .6));
     `;
 
-    function place() {
-        const screen = screenBox();
-        button.style.left = `${screen.left + screen.width / 2}px`;
-        button.style.top = `${screen.top + screen.height / 2}px`;
-        image.style.maxWidth = `${screen.width * 0.92}px`;
-        image.style.maxHeight = `${screen.height * 0.9}px`;
-    }
-
-    const view = window.visualViewport || window;
-    view.addEventListener('resize', place);
-    view.addEventListener('scroll', place);
-
-    button.appendChild(image);
-    button.addEventListener('click', event => {
+    overlay.appendChild(image);
+    overlay.addEventListener('click', event => {
         event.preventDefault();
-        event.stopPropagation();
-        view.removeEventListener('resize', place);
-        view.removeEventListener('scroll', place);
-        button.remove();
+        overlay.remove();
         popup = null;
-        if (onClose) onClose();
     });
-    place();
-    document.body.appendChild(button);
-    return button;
+    document.body.appendChild(overlay);
+    return overlay;
 }
 
 function schedule() {
@@ -171,7 +153,7 @@ async function play() {
     running = true;
 
     try {
-        await Promise.all([load(DOLL_SRC), load(POPUP_SRC), load(ALERT_SRC)]);
+        await Promise.all([load(DOLL_SRC), load(ALERT_SRC)]);
         if (!isWaiting() || !isAllowed()) return;
 
         doll = makeDoll();
@@ -181,9 +163,7 @@ async function play() {
         await wait(POPUP_DELAY_MS);
         if (!isAllowed()) return;
 
-        popup = showPopup(POPUP_SRC, POPUP_TEXT, () => {
-            popup = showPopup(ALERT_SRC, ALERT_TEXT, null);
-        });
+        popup = showPopup(ALERT_SRC, ALERT_TEXT);
         localStorage.removeItem(SHELF_SEEN_KEY);
         localStorage.removeItem(TIMER_END_KEY);
     } catch (error) {

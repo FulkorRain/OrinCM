@@ -304,3 +304,8 @@ body {
         font-size: 15px;
     }
 }
+
+.plain-name {
+    font-family: Arial, sans-serif;
+    font-size: 1.2em;
+}

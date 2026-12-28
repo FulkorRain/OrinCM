@@ -4,7 +4,7 @@
   --effects-vignette-color: rgba(0, 0, 0, .85);
   --effects-vignette-clear: 50%;
   --banner-ratio: 1920 / 640;
-  --banner-width: 100%;
+  --banner-width: 600px;
   --banner-spacing: 1.5rem;
 }
 
@@ -35,15 +35,13 @@ body.vignette::after {
 .banner-ad {
   position: relative;
   display: block;
-  width: 100%;
+  box-sizing: border-box;
+  width: min(100%, var(--banner-width));
+  aspect-ratio: var(--banner-ratio);
   margin: var(--banner-spacing) auto;
+  padding: 0;
   overflow: hidden;
   background: var(--banner-bg);
-}
-
-.banner-ad {
-  max-width: var(--banner-width);
-  aspect-ratio: var(--banner-ratio);
 }
 
 .banner-ad a,
@@ -51,16 +49,21 @@ body.vignette::after {
   position: absolute;
   inset: 0;
   display: block;
+  margin: 0;
+  padding: 0;
 }
 
 .banner-ad__stage {
   will-change: transform;
 }
 
-.banner-ad img {
+.banner-ad .banner-ad__stage img {
   display: block;
   width: 100%;
   height: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
   object-fit: cover;
 }
 

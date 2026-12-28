@@ -31,8 +31,12 @@ const CAPTION_DELAY_MS = 800;
 const FLICKER_MS = 500;
 
 const REDIRECT_URL = './final-page.html';
-const REDIRECT_DELAY_MS = 3000;
 
+const STATUE_IMAGE_ID = 'statue-img';
+const STATUE_GIF_URL = '../../../public/video/statue_melt.gif';
+const STATUE_GIF_DURATION_MS = 19250;
+const STATUE_GIF_LOAD_LIMIT_MS = 10000;
+const PLAQUE_ANIMATION_MS = Math.max(SHUDDER_MS + FALL_MS, DIGITS_DELAY_MS + FLICKER_MS, CAPTION_DELAY_MS + FLICKER_MS);
 
 const ONES = [
     'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
@@ -104,8 +108,38 @@ function clearSavedNumber() {
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) { }
 }
 
-function startPlaque(root) {
+function wait(milliseconds) {
+    return new Promise((resolve) => setTimeout(resolve, milliseconds));
+}
 
+async function preloadStatueGif() {
+    try {
+        const response = await fetch(STATUE_GIF_URL);
+        if (!response.ok) throw new Error(`status ${response.status}`);
+        return URL.createObjectURL(await response.blob());
+    } catch (error) {
+        console.warn('plaque-counter: the statue GIF could not be preloaded.', error);
+        return STATUE_GIF_URL;
+    }
+}
+
+async function startStatueGif(statueGifReady) {
+    const statueImage = document.getElementById(STATUE_IMAGE_ID);
+    if (!statueImage) return false;
+    const gifSource = await statueGifReady;
+
+    const gifLoaded = new Promise((resolve) => {
+        statueImage.addEventListener('load', () => resolve(true), { once: true });
+        statueImage.addEventListener('error', () => resolve(false), { once: true });
+    });
+
+    statueImage.removeAttribute('srcset');
+    statueImage.src = gifSource;
+
+    return gifLoaded;
+}
+
+function startPlaque(root) {
     const windowElement = root.querySelector(WINDOW_SELECTOR);
     const counter = root.querySelector(COUNTER_SELECTOR);
     const face = root.querySelector(FACE_SELECTOR);
@@ -118,10 +152,14 @@ function startPlaque(root) {
         console.warn('plaque-counter: an element is missing from the HTML, so the script did not start.');
         return;
     }
+
     let locked = false;
     let lockedDigits = '';
     let captionTimer = null;
     let ready = false;
+    let evicted = false;
+
+    const statueGifReady = preloadStatueGif();
 
     function snapshotAttributes(element) {
         const attributes = {};
@@ -211,8 +249,8 @@ function startPlaque(root) {
             fixed = true;
         }
 
-        if (counter.classList.contains('is-evicted') !== locked) {
-            counter.classList.toggle('is-evicted', locked);
+        if (counter.classList.contains('is-evicted') !== evicted) {
+            counter.classList.toggle('is-evicted', evicted);
             fixed = true;
         }
 
@@ -341,10 +379,21 @@ function startPlaque(root) {
         swapCaptionLater(captionText, CAPTION_DELAY_MS);
     }
 
-    function redirectLater(animationMs) {
-        setTimeout(() => {
-            window.location.href = REDIRECT_URL;
-        }, animationMs + REDIRECT_DELAY_MS);
+    async function playEnding(captionText) {
+        const gifStarted = await Promise.race([
+            startStatueGif(statueGifReady),
+            wait(STATUE_GIF_LOAD_LIMIT_MS).then(() => false),
+        ]);
+
+        if (gifStarted) {
+            await wait(Math.max(0, STATUE_GIF_DURATION_MS - PLAQUE_ANIMATION_MS));
+        }
+
+        evicted = true;
+        playKickOut(captionText);
+
+        await wait(PLAQUE_ANIMATION_MS);
+        window.location.href = REDIRECT_URL;
     }
 
     function update() {
@@ -374,9 +423,8 @@ function startPlaque(root) {
         stopAnimations();
 
         closeMobileInspect();
-        playKickOut(captionText);
         stateManager.cure();
-        redirectLater(Math.max(SHUDDER_MS + FALL_MS, DIGITS_DELAY_MS + FLICKER_MS, CAPTION_DELAY_MS + FLICKER_MS));
+        playEnding(captionText);
     }
 
     const savedNumber = loadSavedNumber();
@@ -404,7 +452,7 @@ function findPlaques() {
 }
 
 const pageObserver = new MutationObserver(findPlaques);
-pageObserver.observe(document.documentElement, {childList: true, subtree: true});
+pageObserver.observe(document.documentElement, { childList: true, subtree: true });
 
 window.addEventListener('pageshow', (event) => {
     if (event.persisted) window.location.reload();

@@ -51,6 +51,10 @@ html.mi-locked body {
     --mi-toast-bg: #323232;
     --mi-toast-text: #ffffff;
 
+    --mi-comment: #898989;
+    --mi-doctype: #9aa0a6;
+    --mi-selected-marker: #9aa0a6;
+
     position: fixed;
     inset: 0;
     z-index: var(--mi-z);
@@ -234,6 +238,20 @@ html.mi-locked body {
 
 .mi-node.is-hidden > .mi-row {
     opacity: var(--mi-hidden-opacity);
+}
+
+.mi-node.is-comment > .mi-row {
+    color: var(--mi-comment);
+}
+
+.mi-row--doctype {
+    color: var(--mi-doctype);
+    cursor: default;
+}
+
+.mi-row.is-selected > .mi-row__label::after {
+    content: " == $0";
+    color: var(--mi-selected-marker);
 }
 
 .mi-tag {

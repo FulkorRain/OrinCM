@@ -81,8 +81,48 @@
         }
 
 
+        @media (hover: hover) {
+            #overlay-button:hover .btn-up {
+                display: none;
+            }
+
+            #overlay-button:hover .btn-down {
+                display: block;
+            }
+        }
+
         #overlay-button:active {
             transform: scale(0.95);
+        }
+
+        @media (max-width: 700px) {
+            #modular-overlay[data-version="v2"] {
+                background-size: cover;
+                background-attachment: scroll;
+                overflow-y: auto;
+                justify-content: safe center;
+                padding: 16px;
+                box-sizing: border-box;
+            }
+
+            .v2-welcome {
+                font-size: 1.8rem;
+            }
+
+            .v2-title {
+                font-size: 4.2rem;
+                line-height: 1.05;
+            }
+
+            .v2-subtitle {
+                font-size: 1.2rem;
+                margin-bottom: 30px;
+            }
+
+            .v2-subtitle img {
+                width: 90px;
+                height: auto;
+            }
         }
 
         .content-hidden {
@@ -130,8 +170,8 @@
 
             <div class="header-section">
                 <h1>Night of Pan</h1>
-                <img src = "../assets/images/music_button_pause.png" id = "music-player" width = 130 height = 65>
-                <audio id="music-track" src = "../assets/audio/autumn_threnody_by_orin.mp3" loop></audio>
+                <img src="../assets/images/music_button_pause.png" id="music-player" width=130 height=65>
+                <audio id="music-track" src="../assets/audio/autumn_threnody_by_orin.mp3"></audio>
                 <img src="../assets/images/pan_symbol.gif" alt="Symbol" class="symbol">
             </div>
 
@@ -142,7 +182,7 @@
                     you can see all you need to, but here are some screenshots I collected. Those who know their Sacred
                     Geometry might recognize that his main page is 6 across and also 6 down, a clear reference to the
                     6x6 magic square of the numbers 1 to 36 in which all rows, columns and diagonals sum to 111.</p>
-                <img src="../../public/images/pillars_placeholder.png" alt="pillars placeholder">
+                <img src="../../public/images/pillars.png" alt="pillars placeholder">
                 <p>Observant readers will notice the three “pillars” in this image. Pillars… or maybe 111? And the first
                     post is dated March 6th… AKA 36?</p>
                 <p>But who cares about a math square a few of you might be thinking. Well, he speaks all over about
@@ -168,17 +208,26 @@
                 <p>We should take the wisdom from our past lives and carry it forward into the next. Even that which
                     sometimes hurts to carry. For tis better to have loved and lost, than never to have loved at all.
                 </p>
-                <p>This year’s Sauin falls on a Sunday, and I know that in a past life I was once an exalted shaman for
-                    a pagan society that worshipped the sun, which is probably why my jogging times have been kicking
-                    butt this month: 5k in 34 minutes!</p>
-                <p>I guess Superman isn’t the only one powered by the sun ;)</p>
-                <p>Happy haunting!</p>
-                <img src="linkhere" width="100px" height="100px">
+                <<<<<<< HEAD=======<p>Jack-o-lanterns are a common modern ritual of the season, yet it could be said
+                    they share some kinship with the Jewish Golem that we discussed previously,
+                    both sculpted from the earth and illuminated with the divine spark of life. And they both start to
+                    go bad if you leave 'em out too long!
+                    </p>
+                    >>>>>>> origin/text-tweaks
+                    <p>This year’s Sauin falls on a Sunday, and I know that in a past life I was once an exalted shaman
+                        for
+                        a pagan society that worshipped the sun, which is probably why my jogging times have been
+                        kicking
+                        butt this month: 5k in 34 minutes!</p>
+                    <p>I guess Superman isn’t the only one powered by the sun ;)</p>
+                    <p>Happy haunting!</p>
+                    <img src="linkhere" width="100px" height="100px">
 
             </div>
 
             <div id="example2-content" class="content-page" style="display: none;">
-                <img class="spooky-pumpkin" src="../assets/images/spooky_pumpkin_3.png" data-rotten="3" alt="" hidden data-no-effects>
+                <img class="spooky-pumpkin" src="../assets/images/spooky_pumpkin_3.png" data-rotten="3" alt="" hidden
+                    data-no-effects>
                 <!-- EDITABLE -->
                 <p>The panic that’s captured the minds of the masses this lunar cycle has been the looming millennium
                     and the fear that our precious computer gods will abandon us. But fear not, a great change in
@@ -203,7 +252,8 @@
             </div>
 
             <div id="example3-content" class="content-page" style="display: none;">
-                <img class="spooky-pumpkin" src="../assets/images/spooky_pumpkin_4.png" data-rotten="4" alt="" hidden data-no-effects>
+                <img class="spooky-pumpkin" src="../assets/images/spooky_pumpkin_4.png" data-rotten="4" alt="" hidden
+                    data-no-effects>
                 <!-- EDITABLE -->
                 <p>Purim Sameach my Jewish friends! As many know, this Monday and Tuesday we celebrate the anniversary
                     of the defeat of Haman *cue LOUD NOISES!* and we feast on triangles representing his ears. So even
@@ -215,8 +265,17 @@
                 <p>It all starts with a Rabbi in Prague who is fed up with his people being persecuted, maybe by some
                     new Haman-types *MORE LOUD NOISES!*, so he decides to take matters into his own hands and craft a
                     large humanoid figure using clay from the Vltava River.</p>
-                <p>Now this figure wasn’t the prettiest, the Rabbi’s no Michaelangelo, but he Kabbalistically inscribes three Hebrew characters into the Golem’s clay forehead and then…IT’S ALIVE! Something inanimate given the divine spark of life! (Just like we’ve done with our computers through the power of lightning, if you think about it. A ghost in the machine!)</p>
-                <p>The Rabbi’s creation (sometimes known by Josef or Yossele AKA Little Josef) goes off and fiercely defends the Jewish ghetto against pogroms, saving the day! But unfortunately the Rabbi forgets to deactivate him for Shabbat and Lil Jo gets a bad case of the Yuppie Flu (an important lesson about taking weekends off!) and he starts rampaging around making everyone’s lives even more difficult, and so the Rabbi eventually has to put him down by removing one of the Hebrew characters and changing the word from “Truth” to “Dead,” thereby continuing a proud Jewish tradition of dealing with tragedy through humorous wordplay!</p>
+                <p>Now this figure wasn’t the prettiest, the Rabbi’s no Michaelangelo, but he Kabbalistically inscribes
+                    three Hebrew characters into the Golem’s clay forehead and then…IT’S ALIVE! Something inanimate
+                    given the divine spark of life! (Just like we’ve done with our computers through the power of
+                    lightning, if you think about it. A ghost in the machine!)</p>
+                <p>The Rabbi’s creation (sometimes known by Josef or Yossele AKA Little Josef) goes off and fiercely
+                    defends the Jewish ghetto against pogroms, saving the day! But unfortunately the Rabbi forgets to
+                    deactivate him for Shabbat and Lil Jo gets a bad case of the Yuppie Flu (an important lesson about
+                    taking weekends off!) and he starts rampaging around making everyone’s lives even more difficult,
+                    and so the Rabbi eventually has to put him down by removing one of the Hebrew characters and
+                    changing the word from “Truth” to “Dead,” thereby continuing a proud Jewish tradition of dealing
+                    with tragedy through humorous wordplay!</p>
                 <p>If you learn to look for it, you might notice the Golem story popping up all over, like Jerry Siegel
                     and Joe Schuster sculpting Superman from ink and steel to defend the innocent and fight crime and
                     antisemitism! Take that, Haman! *NOISES OF SIGNIFICANT VOLUME*</p>
@@ -231,28 +290,34 @@
                 <div class="guestbook-entry">
                     <p class="guestbook-name"><em>TruthWolf23</em></p>
                     <p class="guestbook-website">Website: <a href="../html/spark.html">the irreplaceable spark</a></p>
-                    <p>We can all see you're a SHILL for big government! Don't think you're hidden behind this HIPPY shit we all can see you're being paid by NASA and the CIA. Maybe you should give some of that money to smeone who can make you a readible website instead of this sissy fake STAR crap?? Eat shit!!</p>
+                    <p>We can all see you're a SHILL for big government! Don't think you're hidden behind this HIPPY
+                        shit we all can see you're being paid by NASA and the CIA. Maybe you should give some of that
+                        money to smeone who can make you a readible website instead of this sissy fake STAR crap?? Eat
+                        shit!!</p>
                 </div>
                 <div class="guestbook-entry">
                     <p class="guestbook-name"><em>Fulcanelli</em></p>
-                    <p class="guestbook-website">Website: <a href="#">Elixir_of_Life</a></p>
+                    <p class="guestbook-website">Website: <a href="./404pages/notfound.html">Elixir_of_Life</a></p>
                     <p>Bless you for carrying the torch of wisdom in this corrupted world. Keep spreading the light!<br>
-                        If you get a chance, have a look at my Beaded Creations store on Youngmonkey. I've recently branched out into Celtic stuff and some Morrigan prayer beads might just help keep y'all safe from those Fomorians you mentioned ;)<br>
+                        If you get a chance, have a look at my Beaded Creations store on Youngmonkey. I've recently
+                        branched out into Celtic stuff and some Morrigan prayer beads might just help keep y'all safe
+                        from those Fomorians you mentioned ;)<br>
                         The divine in me honors the divine in you. &lt;3</p>
                 </div>
                 <div class="guestbook-entry">
                     <p class="guestbook-name"><em>Kimberly</em></p>
+                    <p class="guestbook-website">Website:</p>
                     <p>I'm going to ABCO later do you need more yeast?</p>
                 </div>
             </div>
-
+            
             <div class="footer-section">
                 <button class="guestbook-btn" type="button" aria-label="Guestbook">
                     <img class="btn-up" src="../assets/images/pan_guestbook_normal.png" alt="">
                     <img class="btn-down" src="../assets/images/pan_guestbook_clicked.png" alt="">
                 </button>
 
-                <div class="hit-counter" data-odometer="01234" data-no-effects>01234</div>
+                <div class="hit-counter" data-odometer="01234" data-visit-url="https://us-central1-prairiegolem.cloudfunctions.net/visitCount" data-visit-key="pan_visit_counted" data-no-effects>00000</div>
 
                 <div class="banner-ad" data-banner>
                     <img src="../../public/images/banner-2.png" alt="Ad Banner">

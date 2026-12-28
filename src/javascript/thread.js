@@ -65,7 +65,7 @@ function buildPostTable(post) {
     const userPanel = document.createElement("td");
     userPanel.className = "user-panel";
     userPanel.innerHTML = `
-        <a href="404pages/bulletinbytes.html" class="username">${escapeHTML(post.author)}</a>
+        <a href="404pages/bulletinbytes404.html" class="username">${escapeHTML(post.author)}</a>
         <div class="user-title">${escapeHTML(post.userTitle)}</div>
         <img src="${escapeHTML(post.avatar)}" class="avatar" alt="avatar" height=80 width=80>
         <div class="user-stats">

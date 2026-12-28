@@ -4,6 +4,7 @@ const LABELS = SETTINGS.labels;
 const TOUCH_QUERY = '(hover: none) and (pointer: coarse)';
 const ARMED_CLASS = 'mi-armed';
 const LOCKED_CLASS = 'mi-locked';
+const HIDDEN_CLASSES = new Set([ARMED_CLASS, LOCKED_CLASS]);
 const BAIT_PREFIX = `${BAIT.id}-`;
 const SKIP_TAGS = new Set(SETTINGS.skipTags.map(tag => tag.toUpperCase()));
 const PASSIVE = { passive: true };
@@ -12,7 +13,7 @@ const ACTIVE = { passive: false };
 let armed = false;
 let root = null;
 let menuEl = null;
-let treeEl = null;
+let treeElement = null;
 let actionsEl = null;
 let toastEl = null;
 let toastTimer = null;
@@ -46,7 +47,7 @@ function _button(label, onTap, extraClass = '') {
 
 function _truncate(text, max) {
     const chars = [...text];
-    return chars.length > max ? chars.slice(0, max - 1).join('') + '…' : text;
+    return chars.length > max ? chars.slice(0, max - 1).join('') + '...' : text;
 }
 
 function _isOwnUI(node) {
@@ -61,9 +62,14 @@ function _isHiddenElement(element) {
     return element.hidden || getComputedStyle(element).display === 'none';
 }
 
+function _isProtected(node) {
+    return node === document.documentElement || node === document.head || node === document.body;
+}
+
 function _shouldShow(node) {
     if (_isOwnUI(node)) return false;
     if (node.nodeType === Node.TEXT_NODE) return node.nodeValue.trim() !== '';
+    if (node.nodeType === Node.COMMENT_NODE) return SETTINGS.showComments;
     if (node.nodeType !== Node.ELEMENT_NODE) return false;
     if (SKIP_TAGS.has(node.tagName.toUpperCase())) return false;
     if (node.hasAttribute('data-effect-ui')) return _isBait(node);
@@ -100,9 +106,9 @@ function _buildUI() {
     close.setAttribute('aria-label', LABELS.close);
     header.append(_element('span', 'mi-sheet__tab', LABELS.elementsTab), close);
 
-    treeEl = _element('div', 'mi-tree');
+    treeElement = _element('div', 'mi-tree');
     actionsEl = _element('footer', 'mi-actions');
-    sheet.append(header, treeEl, actionsEl);
+    sheet.append(header, treeElement, actionsEl);
 
     toastEl = _element('div', 'mi-toast');
     toastEl.setAttribute('role', 'status');
@@ -122,17 +128,10 @@ function _toast(text) {
 async function _copy(text) {
     try {
         await navigator.clipboard.writeText(text);
+        _toast(LABELS.copied);
     } catch {
-        _buildUI();
-        const buffer = _element('textarea', 'mi-copy-buffer');
-        buffer.value = text;
-        buffer.setAttribute('readonly', '');
-        root.appendChild(buffer);
-        buffer.select();
-        document.execCommand('copy');
-        buffer.remove();
+        _toast(LABELS.copyFailed);
     }
-    _toast(LABELS.copied);
 }
 
 function _share(data) {
@@ -275,13 +274,21 @@ function _arm() {
     document.addEventListener('contextmenu', _onContextMenu);
 }
 
+function _displayAttributes(element) {
+    return [...element.attributes].flatMap(attribute => {
+        if (attribute.name !== 'class') return [{name: attribute.name, value: attribute.value}];
+        const value = attribute.value.split(/\s+/).filter(name => name && !HIDDEN_CLASSES.has(name)).join(' ');
+        return value ? [{name: attribute.name, value}] : [];
+    });
+}
+
 function _openTag(element) {
     const fragment = document.createDocumentFragment();
     fragment.append(
         _element('span', 'mi-punct', '<'),
         _element('span', 'mi-tag', element.tagName.toLowerCase()),
     );
-    [...element.attributes].forEach(attr => {
+    _displayAttributes(element).forEach(attr => {
         fragment.append(' ', _element('span', 'mi-attr', attr.name));
         if (attr.value === '') return;
         fragment.append(
@@ -305,16 +312,36 @@ function _closeTag(element) {
 }
 
 function _renderText(entry) {
-    entry.label.textContent = `"${_truncate(entry.node.nodeValue.trim(), SETTINGS.textMaxLength)}"`;
+    const text = _truncate(entry.node.nodeValue.trim(), SETTINGS.textMaxLength);
+    entry.label.textContent = entry.node.nodeType === Node.COMMENT_NODE ? `<!-- ${text} -->` : `"${text}"`;
+}
+
+function _inlineText(node) {
+    const children = _visibleChildren(node);
+    if (children.length !== 1 || children[0].nodeType !== Node.TEXT_NODE) return null;
+    const text = children[0].nodeValue.trim();
+    return [...text].length <= SETTINGS.inlineTextMaxLength ? text : null;
 }
 
 function _renderElementLabel(entry) {
     const { node, wrap, label } = entry;
-    const hasChildren = _visibleChildren(node).length > 0;
+    const inlineText = _inlineText(node);
+
+    if (inlineText && entry.expanded) {
+        _setExpanded(entry, false);
+        return;
+    }
+
+    const hasChildren = !inlineText && _visibleChildren(node).length > 0;
 
     wrap.classList.toggle('has-children', hasChildren);
     wrap.classList.toggle('is-hidden', _isHiddenElement(node));
     label.replaceChildren(_openTag(node));
+
+    if (inlineText) {
+        label.append(_element('span', null, inlineText), _closeTag(node));
+        return;
+    }
 
     if (!entry.expanded) {
         if (hasChildren) label.append(_element('span', 'mi-ellipsis', '…'));
@@ -336,8 +363,8 @@ function _buildRow(node, depth) {
     rows.set(node, entry);
     entryByWrap.set(wrap, entry);
 
-    if (node.nodeType === Node.TEXT_NODE) {
-        wrap.classList.add('is-text');
+    if (node.nodeType !== Node.ELEMENT_NODE) {
+        wrap.classList.add(node.nodeType === Node.COMMENT_NODE ? 'is-comment' : 'is-text');
         _renderText(entry);
     } else {
         const closeRow = _element('div', 'mi-row mi-row--close');
@@ -349,6 +376,16 @@ function _buildRow(node, depth) {
 
     row.addEventListener('click', () => _onRowTap(entry));
     return wrap;
+}
+
+function _buildDoctypeRow() {
+    const row = _element('div', 'mi-row mi-row--doctype');
+    row.style.setProperty('--depth', 0);
+    row.append(
+        _element('span', 'mi-row__toggle'),
+        _element('span', null, `<!DOCTYPE ${document.doctype.name}>`)
+    );
+    return row;
 }
 
 function _dropEntries(container) {
@@ -411,7 +448,7 @@ function _onRowTap(entry) {
 }
 
 function _editTarget(node) {
-    if (node.nodeType === Node.TEXT_NODE) return node;
+    if (node.nodeType !== Node.ELEMENT_NODE) return node;
     const textNode = [...node.childNodes].find(
         child => child.nodeType === Node.TEXT_NODE && child.nodeValue.trim() !== '',
     );
@@ -425,7 +462,7 @@ function _renderActions(force = false) {
     actionsFor = selected;
     actionsEl.replaceChildren();
 
-    if (!selected || selected.node === document.body) {
+    if (!selected || _isProtected(selected.node)) {
         actionsEl.appendChild(_element('span', 'mi-actions__hint', LABELS.selectHint));
         return;
     }
@@ -470,7 +507,11 @@ function _onTreeMutations(mutations) {
     mutations.forEach(mutation => {
         if (_isOwnUI(mutation.target)) return;
         const entry = rows.get(mutation.target);
-        if (!entry) return;
+        if (!entry) {
+            const parentEntry = mutation.type === 'characterData' && rows.get(mutation.target.parentNode);
+            if (parentEntry) relabel.add(parentEntry);
+            return;
+        }
 
         if (mutation.type === 'characterData') _renderText(entry);
         else if (mutation.type === 'attributes') relabel.add(entry);
@@ -493,7 +534,7 @@ function _onTreeMutations(mutations) {
 function _watchTree() {
     treeObserver?.disconnect();
     treeObserver = new MutationObserver(_onTreeMutations);
-    treeObserver.observe(document.body, {
+    treeObserver.observe(document.documentElement, {
         childList: true,
         characterData: true,
         attributes: true,
@@ -502,12 +543,13 @@ function _watchTree() {
 }
 
 function _expandPathTo(target) {
+    const html = document.documentElement;
     const path = [];
-    for (let node = target; node && node !== document.body && document.body.contains(node); node = node.parentNode) {
+    for (let node = target; node && node !== html && html.contains(node); node = node.parentNode) {
         path.unshift(node);
     }
 
-    let entry = rows.get(document.body);
+    let entry = rows.get(html);
     for (const node of path) {
         if (!_shouldShow(node)) break;
         if (!entry.expanded) _setExpanded(entry, true);
@@ -536,7 +578,7 @@ function _resetTree() {
     rows.clear();
     selected = null;
     editing = null;
-    treeEl.replaceChildren();
+    treeElement.replaceChildren();
     _renderActions(true);
 }
 
@@ -546,8 +588,14 @@ function _openInspector(target) {
     root.classList.add('is-sheet-open');
     document.documentElement.classList.add(LOCKED_CLASS);
 
-    treeEl.appendChild(_buildRow(document.body, 0));
-    _setExpanded(rows.get(document.body), true);
+    const html = document.documentElement;
+    if (SETTINGS.showDoctype && document.doctype) treeElement.appendChild(_buildDoctypeRow());
+    treeElement.appendChild(_buildRow(html, 0));
+    _setExpanded(rows.get(html), true);
+
+    const bodyEntry = rows.get(document.body);
+    if (bodyEntry) _setExpanded(bodyEntry, true);
+
     _expandBaits();
     _reveal(target);
     _watchTree();
