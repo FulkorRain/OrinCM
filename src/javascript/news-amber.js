@@ -1,7 +1,7 @@
 const IMAGE_SELECTOR = ".amber-image";
 const TRIGGER_FROM_PAGE = "jumpscare-404";
 const START_DELAY = 1500;
-const IMAGE_FOLDER = "../../public/images/";
+const IMAGE_FOLDER = "../../images/";
 
 const SEQUENCE = [
     {file: "amber_photo_1.5.png", hold: 100, sound: "amber-noise"},
