@@ -12,6 +12,9 @@ const exitsStorageKey = "golem_mall_exits";
 const peekTriggerValue = 1;
 const peekVisibleFraction = 0.30;
 
+const REDIRECT_URL = "../../../index.html";
+const PEEK_REDIRECT_URL = "../hartsorngazette.html#obituaries";
+
 function isPeekMode() {
     try {
         const value = localStorage.getItem(exitsStorageKey);
@@ -117,11 +120,9 @@ function playFigureRise() {
             footerElement.classList.add("is-waving");
             scheduleNextWaveSwitch(footerElement);
         }, null, waveStartDelaySeconds + soundDelaySeconds);
-
-        const redirectUrl = "../../../index.html";
         const redirectDelaySeconds = isPeekMode() ? 0.2 : 1;
         timeline.call(() => {
-            window.location.href = redirectUrl;
+            window.location.href = isPeekMode() ? PEEK_REDIRECT_URL : REDIRECT_URL;
         }, null, `-=${redirectDelaySeconds}`);
 
     }

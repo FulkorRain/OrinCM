@@ -44,8 +44,8 @@ function shuffleText() {
 function arrive() {
     leaving = false;
     shuffleText();
-    if (!scaresOn() || !stateManager.isUninfected()) return;
     playSound();
+    if (!scaresOn() || !stateManager.isUninfected()) return;
     saveExits(0);
     stateManager.setIntensity(ARRIVAL_LEVEL);
 }
