@@ -235,14 +235,14 @@ export const BANNER = {
     stageClass: 'banner-ad__stage',
     corruptSuffix: '-corrupt',
     normalSrcs: [
-        `${import.meta.env.BASE_URL}images/banner-1.png`,
-        `${import.meta.env.BASE_URL}images/banner-2.png`,
-        `${import.meta.env.BASE_URL}images/banner-3.png`,
-        `${import.meta.env.BASE_URL}images/banner-4.png`,
-        `${import.meta.env.BASE_URL}images/banner-5.png`,
+        '../../public/images/banner-1.png',
+        '../../public/images/banner-2.png',
+        '../../public/images/banner-3.png',
+        '../../public/images/banner-4.png',
+        '../../public/images/banner-5.png',
     ],
     specialSrcs: [
-        `${import.meta.env.BASE_URL}images/special.png`,
+        `../../public/images/special.png`,
     ],
 }
 
