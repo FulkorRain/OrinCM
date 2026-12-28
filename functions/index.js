@@ -134,3 +134,24 @@ app.post("/create-checkout-session", async (req, res) => {
 });
 
 exports.checkout = onRequest({secrets: [stripeSecretKey]}, app);
+
+const {initializeApp, getApps} = require('firebase-admin/app');
+const {getFirestore, FieldValue} = require('firebase-admin/firestore');
+
+if (!getApps().length) initializeApp();
+
+exports.visitCount = onRequest(
+    {
+        maxInstances: 5,
+        cors: ALLOWED_ORIGINS,
+        invoker: 'public',
+    },
+    async (req, res) => {
+        const ref = getFirestore().doc('counters/pan');
+        if (req.method === 'POST') {
+            await ref.set({count: FieldValue.increment(1)}, {merge: true});
+        }
+        const snap = await ref.get();
+        res.json({count: snap.exists ? snap.data().count : 0});
+    }
+);

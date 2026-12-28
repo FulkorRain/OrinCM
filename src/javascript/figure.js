@@ -2,6 +2,7 @@ import {gsap} from "https://cdn.jsdelivr.net/npm/gsap@3.15.0/index.js";
 
 const startDelayMs = 100;
 const travelDuration = 3.0;
+const peekTravelDuration = 1.8;
 const edgeBuffer = 100;
 
 const fullEndX = 200;
@@ -9,7 +10,7 @@ const fullEndY = 100;
 
 const exitsStorageKey = "golem_mall_exits";
 const peekTriggerValue = 1;
-const peekVisibleFraction = 0.40;
+const peekVisibleFraction = 0.30;
 
 function isPeekMode() {
     try {
@@ -95,7 +96,7 @@ function playFigureRise() {
         timeline.to(riseElement, {
             x: end.x,
             y: end.y,
-            duration: travelDuration,
+            duration: isPeekMode() ? peekTravelDuration : travelDuration,
             ease: "power2.out"
         });
         
@@ -118,7 +119,7 @@ function playFigureRise() {
         }, null, waveStartDelaySeconds + soundDelaySeconds);
 
         const redirectUrl = "../../../index.html";
-        const redirectDelaySeconds = 1;
+        const redirectDelaySeconds = isPeekMode() ? 0.2 : 1;
         timeline.call(() => {
             window.location.href = redirectUrl;
         }, null, `-=${redirectDelaySeconds}`);

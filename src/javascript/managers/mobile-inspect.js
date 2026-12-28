@@ -47,7 +47,7 @@ function _button(label, onTap, extraClass = '') {
 
 function _truncate(text, max) {
     const chars = [...text];
-    return chars.length > max ? chars.slice(0, max - 1).join('') + '…' : text;
+    return chars.length > max ? chars.slice(0, max - 1).join('') + '...' : text;
 }
 
 function _isOwnUI(node) {
@@ -63,7 +63,7 @@ function _isHiddenElement(element) {
 }
 
 function _isProtected(node) {
-    return node === document.documentElement || node === node.head || node === document.body;
+    return node === document.documentElement || node === document.head || node === document.body;
 }
 
 function _shouldShow(node) {
@@ -276,8 +276,8 @@ function _arm() {
 
 function _displayAttributes(element) {
     return [...element.attributes].flatMap(attribute => {
-        if (attribute !== 'class') return [{name: attribute.name, value: attribute.value}];
-        const value = attribute.value.split(/\s+/).filter(name => name && !HIDDEN_CLASSES.has(name).join(' '));
+        if (attribute.name !== 'class') return [{name: attribute.name, value: attribute.value}];
+        const value = attribute.value.split(/\s+/).filter(name => name && !HIDDEN_CLASSES.has(name)).join(' ');
         return value ? [{name: attribute.name, value}] : [];
     });
 }
@@ -316,13 +316,32 @@ function _renderText(entry) {
     entry.label.textContent = entry.node.nodeType === Node.COMMENT_NODE ? `<!-- ${text} -->` : `"${text}"`;
 }
 
+function _inlineText(node) {
+    const children = _visibleChildren(node);
+    if (children.length !== 1 || children[0].nodeType !== Node.TEXT_NODE) return null;
+    const text = children[0].nodeValue.trim();
+    return [...text].length <= SETTINGS.inlineTextMaxLength ? text : null;
+}
+
 function _renderElementLabel(entry) {
     const { node, wrap, label } = entry;
-    const hasChildren = _visibleChildren(node).length > 0;
+    const inlineText = _inlineText(node);
+
+    if (inlineText && entry.expanded) {
+        _setExpanded(entry, false);
+        return;
+    }
+
+    const hasChildren = !inlineText && _visibleChildren(node).length > 0;
 
     wrap.classList.toggle('has-children', hasChildren);
     wrap.classList.toggle('is-hidden', _isHiddenElement(node));
     label.replaceChildren(_openTag(node));
+
+    if (inlineText) {
+        label.append(_element('span', null, inlineText), _closeTag(node));
+        return;
+    }
 
     if (!entry.expanded) {
         if (hasChildren) label.append(_element('span', 'mi-ellipsis', '…'));
@@ -364,7 +383,7 @@ function _buildDoctypeRow() {
     row.style.setProperty('--depth', 0);
     row.append(
         _element('span', 'mi-row__toggle'),
-        _element('span', null, `<!DOCTYPE ${document.doctype.name}`)
+        _element('span', null, `<!DOCTYPE ${document.doctype.name}>`)
     );
     return row;
 }
@@ -429,7 +448,7 @@ function _onRowTap(entry) {
 }
 
 function _editTarget(node) {
-    if (node.nodeType === Node.ELEMENT_NODE) return node;
+    if (node.nodeType !== Node.ELEMENT_NODE) return node;
     const textNode = [...node.childNodes].find(
         child => child.nodeType === Node.TEXT_NODE && child.nodeValue.trim() !== '',
     );
@@ -488,7 +507,11 @@ function _onTreeMutations(mutations) {
     mutations.forEach(mutation => {
         if (_isOwnUI(mutation.target)) return;
         const entry = rows.get(mutation.target);
-        if (!entry) return;
+        if (!entry) {
+            const parentEntry = mutation.type === 'characterData' && rows.get(mutation.target.parentNode);
+            if (parentEntry) relabel.add(parentEntry);
+            return;
+        }
 
         if (mutation.type === 'characterData') _renderText(entry);
         else if (mutation.type === 'attributes') relabel.add(entry);

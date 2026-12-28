@@ -4,7 +4,7 @@ const STORAGE_KEY = 'conversationFixed';
 
 const REDIRECT_URL = './nuhorizons.html';
 
-const DISTORTION_DURATION_MS = 5000;
+const DISTORTION_DURATION_MS = 2500;
 
 const DISTORTION_TICK_MS = 70;
 

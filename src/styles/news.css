@@ -200,6 +200,15 @@ main {
     margin-bottom: 15px;
 }
 
+#statue-img {
+    width: 500px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1972/1280;
+    object-fit: cover;
+    align-self: center;
+}
+
 @media (max-width: 768px) {
 
     .content {

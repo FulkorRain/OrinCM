@@ -185,19 +185,19 @@ export const PERMANENT_DECAY = {
 export const DIRECTOR_CONFIG = {
     startDelayMinMs: 15000,
     startDelayMaxMs: 30000,
-    tickMinMs: 4000,
-    tickMaxMs: 8000,
-    chanceAtLowest: 0.03,
-    chanceAtHighest: 0.12,
+    tickMinMs: 2000,
+    tickMaxMs: 4000,
+    chanceAtLowest: 0.1,
+    chanceAtHighest: 0.375,
     retryAfterFailMs: 10000,
     skipAttribute: 'data-effects-skip'
 };
 
 export const MESSAGE_SWAP = {
-    minIntensity: 2,
+    minIntensity: 1,
     messages: ['Something has noticed you'],
-    countAtLowest: 1,
-    countAtHighest: 8,
+    countAtLowest: 2,
+    countAtHighest: 10,
     minTextLength: 25,
     showMinMs: 4000,
     showMaxMs: 9000,
@@ -298,6 +298,7 @@ export const MOBILE_INSPECT = {
     toastMs: 1600,
     attrMaxLength: 40,
     textMaxLength: 60,
+    inlineTextMaxLength: 60,
     copyTextMaxLength: 2000,
     showDoctype: true,
     showComments: true,
@@ -330,8 +331,8 @@ export const UNLOCKED_FLAG_KEY = 'conversationUnlocked';
 
 //DIRECTOR:
 
-const MIN_COOLDOWN = 30000;
-const MAX_COOLDOWN = 80000;
+const MIN_COOLDOWN = 20000;
+const MAX_COOLDOWN = 70000;
 const COOLDOWN = [MIN_COOLDOWN, MAX_COOLDOWN];
 
 export const DIRECTOR_EFFECTS = {
@@ -343,7 +344,7 @@ export const DIRECTOR_EFFECTS = {
     'screen-decay': { enabled: true, mode: 'burst', durationMs: [8000, 15000], cooldownMs: [60000, 120000] },
     'permanent-corruption': { enabled: false, mode: 'permanent' },
     'dissolve': { enabled: true, mode: 'session' },
-    'message-swap': {enabled: true, mode: 'once', cooldownMs: COOLDOWN, },
+    'message-swap': {enabled: true, mode: 'once', weight: 4, cooldownMs: COOLDOWN, },
     'permanent-decay': {enabled: false, mode: 'permanent'},
     // 'earwig': {enabled: true, mode: 'burst', durationMs: [30000, 60000], cooldownMs: [60000, 120000]},
     'banner-corruption': {enabled: true, mode: 'load'},

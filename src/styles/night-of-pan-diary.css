@@ -156,11 +156,6 @@ button:active .btn-down {
     letter-spacing: 5px;
 }
 
-.banner-ad {
-    max-width: 400px;
-    border: 1px solid black;
-}
-
 .bottom-nav {
     font-size: 22px;
     font-family: Arial, sans-serif;

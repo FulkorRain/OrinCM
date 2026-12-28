@@ -1,3 +1,7 @@
+:root {
+  --figure-size: 1000px;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -39,12 +43,18 @@ main {
     opacity: 0.8;
 }
 
+@media (max-width: 768px) {
+    :root {
+      --figure-size: 500px;
+    }
+}
+
 .figure-rise{
     position: fixed;
     bottom: 8%;
     right: 12%;
-    width: 1000px;
-    height: 1000px;
+    width: var(--figure-size);
+    height: var(--figure-size);
     will-change: transform;
     pointer-events: none;
     z-index: 500;
