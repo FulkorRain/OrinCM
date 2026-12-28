@@ -33,7 +33,7 @@ const FLICKER_MS = 500;
 const REDIRECT_URL = './final-page.html';
 
 const STATUE_IMAGE_ID = 'statue-img';
-const STATUE_GIF_URL = '../../../public/video/statue_melt.gif';
+const STATUE_GIF_URL = `${import.meta.env.BASE_URL}video/statue_melt.gif`;
 const STATUE_GIF_DURATION_MS = 19250;
 const STATUE_GIF_LOAD_LIMIT_MS = 10000;
 const PLAQUE_ANIMATION_MS = Math.max(SHUDDER_MS + FALL_MS, DIGITS_DELAY_MS + FLICKER_MS, CAPTION_DELAY_MS + FLICKER_MS);
