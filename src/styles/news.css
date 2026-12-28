@@ -220,7 +220,7 @@ main {
     }
 
     .side-banner {
-        order: 1;
+        order: 3;
         width: 160px;
         margin: 20px auto;
     }
@@ -234,6 +234,21 @@ main {
         width: 100%;
     }
 
+    .right-sidebar {
+        display: contents;
+    }
+
+    .right-sidebar ul {
+        order: 2;
+    }
+
+    #deerSkull {
+        order: 1;
+        margin: 15px auto;
+        height: 160px;
+        width: auto;
+    }
+
     .left-sidebar ul,
     .right-sidebar ul {
         gap: 0.5rem;
@@ -245,6 +260,21 @@ main {
         width: 100%;
         height: auto;
     }
+
+    .comment-container {
+        padding-left: 16px;
+        padding-right: 16px;
+        box-sizing: border-box;
+    }
+}
+
+.obituary-older {
+    margin: 20px 0 0;
+}
+
+.obituary-older a {
+    color: blue;
+    font-weight: bold;
 }
 
 #user-email::placeholder {

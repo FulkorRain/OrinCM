@@ -9,6 +9,7 @@ document.querySelectorAll('.sidebar-btn').forEach(button => {
 
 
         const targetPage = document.getElementById(targetId);
+        document.querySelector('.guestbook-btn').hidden = false;
         if (targetPage) {
             targetPage.style.display = 'block';
         }
@@ -16,6 +17,7 @@ document.querySelectorAll('.sidebar-btn').forEach(button => {
 });
 
 const audio = document.getElementById('music-track');
+audio.volume = 0.75;
 const button = document.getElementById('music-player');
 
 button.addEventListener('click', () => {
@@ -37,11 +39,6 @@ const CLICKED_MS = 250;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const enterButton = document.getElementById('overlay-button');
 
-function showClicked(element) {
-    element.classList.add('is-clicked');
-    setTimeout(() => element.classList.remove('is-clicked'), CLICKED_MS);
-}
-
 enterButton.addEventListener('click', event => {
     event.stopImmediatePropagation();
     enterButton.classList.add('is-clicked');
@@ -52,7 +49,7 @@ enterButton.addEventListener('click', event => {
 }, true);
 
 document.querySelector('.guestbook-btn').addEventListener('click', event => {
-    showClicked(event.currentTarget);
+    event.currentTarget.hidden = true;
     document.querySelectorAll('.content-page').forEach(page => {
         page.style.display = 'none';
     });

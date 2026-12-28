@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hampton's Haven</title>
     <link rel="stylesheet" href="../styles/hampton-diary.css">
+    <link rel="stylesheet" href="../styles/odometer.css">
     <script type="module" src="../javascript/overlay.js"></script>
     <script type="module" src="../javascript/haven-rat.js"></script>
     <script type="module" src="../javascript/diary.js"></script>
@@ -73,6 +74,8 @@
         /* OVERLAY STYLES */
     </style>
     <script type="module" src="../javascript/haven-popup.js"></script>
+    <script type="module" src="../javascript/odometer.js"></script>
+    <script type="module" src="../javascript/rain-transition.js"></script>
 </head>
 <body class="no-scroll" data-page-id="hampton-diary">
 
@@ -138,7 +141,7 @@
                     <p>I had a bad dream that everything here became underwater again but mommy says that is millions of years ago and now it’s dry and grass. I felt at home underwater in the dream but when I woke up it scared me.</p>
                     <p>My uncle has a friend that works in Waxwing Basin and she says when we go that she will show me where they found fossils of the underwater animals that look like pretty spirals that used to sleep down there. When my uncle helped me to build this website for Hampton he even made it so I can be in a web ring with them!</p>
                     <p>When mommy took me to the dinosaur museum I also had dreams after that they were made alive again, but that dream didn’t scare me because I like dinosaurs and I know they like me back.</p>
-                    <a href = "#"><img src = "../assets/images/hampton_diary_dino.gif" height = "300px" width="300px"></a>
+                    <a href="../../index.html?tab=demon-gate" data-rain-transition><img src = "../assets/images/hampton_diary_dino.gif" height = "300px" width="300px"></a>
                     <p>I’m am so excited to visit my uncle and his friend and see the spiral fossils :)</p>
                 </div>
                 <!-- EDITABLE -->
@@ -162,7 +165,7 @@
 
                 <div class="footer-section">
                    <img class = "guestbook-btn" src = "../assets/images/haven_guestbook_button.gif" width = "288" height = "177" role="button" tabindex="0" alt="Guestbook">
-                    <div class="hit-counter">01234</div>
+                    <div class="hit-counter" data-odometer="99999" data-no-effects>99999</div>
                     <div class="banner-ad" data-banner>
 
                         <img src="../../public/images/banner-1.png" alt="Ad Banner" class="banner-ad">
@@ -170,7 +173,7 @@
                     <div class="webring">
                         <p class="webring-title">WebRing</p>
                         <div class="bottom-nav">
-                            <a href="#">[Back]</a> <a href="./nightofpan.html">[Next]</a>
+                            <a href="./404pages/notfound.html">[Back]</a> <a href="./nightofpan.html">[Next]</a>
                         </div>
                     </div>
                 </div>

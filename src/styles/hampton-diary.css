@@ -153,7 +153,7 @@ p {
     margin: 0 0 6px;
     font-family: Arial, sans-serif;
     font-size: 20px;
-    font-weight: bold;
+    font-weight: normal;
 }
 
 .bottom-nav {
@@ -178,6 +178,23 @@ p {
 
 #doll-content {
     text-align: center;
+}
+
+@media (max-width: 700px) {
+    .doll-shelf {
+        display: flex;
+        width: calc(100vw - 40px);
+        margin-left: -244px;
+        margin-top: 40px;
+        box-sizing: border-box;
+    }
+
+    .doll-shelf img {
+        flex: 1 1 0;
+        min-width: 0;
+        width: 20%;
+        height: auto;
+    }
 }
 
 body #modular-overlay {
