@@ -81,8 +81,48 @@
         }
 
 
+        @media (hover: hover) {
+            #overlay-button:hover .btn-up {
+                display: none;
+            }
+
+            #overlay-button:hover .btn-down {
+                display: block;
+            }
+        }
+
         #overlay-button:active {
             transform: scale(0.95);
+        }
+
+        @media (max-width: 700px) {
+            #modular-overlay[data-version="v2"] {
+                background-size: cover;
+                background-attachment: scroll;
+                overflow-y: auto;
+                justify-content: safe center;
+                padding: 16px;
+                box-sizing: border-box;
+            }
+
+            .v2-welcome {
+                font-size: 1.8rem;
+            }
+
+            .v2-title {
+                font-size: 4.2rem;
+                line-height: 1.05;
+            }
+
+            .v2-subtitle {
+                font-size: 1.2rem;
+                margin-bottom: 30px;
+            }
+
+            .v2-subtitle img {
+                width: 90px;
+                height: auto;
+            }
         }
 
         .content-hidden {
@@ -131,7 +171,7 @@
             <div class="header-section">
                 <h1>Night of Pan</h1>
                 <img src="../assets/images/music_button_pause.png" id="music-player" width=130 height=65>
-                <audio id="music-track" src="../assets/audio/autumn_threnody_by_orin.mp3" loop></audio>
+                <audio id="music-track" src="../assets/audio/autumn_threnody_by_orin.mp3"></audio>
                 <img src="../assets/images/pan_symbol.gif" alt="Symbol" class="symbol">
             </div>
 
@@ -257,7 +297,7 @@
                 </div>
                 <div class="guestbook-entry">
                     <p class="guestbook-name"><em>Fulcanelli</em></p>
-                    <p class="guestbook-website">Website: <a href="#">Elixir_of_Life</a></p>
+                    <p class="guestbook-website">Website: <a href="./404pages/notfound.html">Elixir_of_Life</a></p>
                     <p>Bless you for carrying the torch of wisdom in this corrupted world. Keep spreading the light!<br>
                         If you get a chance, have a look at my Beaded Creations store on Youngmonkey. I've recently
                         branched out into Celtic stuff and some Morrigan prayer beads might just help keep y'all safe
@@ -266,6 +306,7 @@
                 </div>
                 <div class="guestbook-entry">
                     <p class="guestbook-name"><em>Kimberly</em></p>
+                    <p class="guestbook-website">Website:</p>
                     <p>I'm going to ABCO later do you need more yeast?</p>
                 </div>
             </div>
@@ -275,9 +316,9 @@
                     <img class="btn-up" src="../assets/images/pan_guestbook_normal.png" alt="">
                     <img class="btn-down" src="../assets/images/pan_guestbook_clicked.png" alt="">
                 </button>
-                
-                <div class="hit-counter" data-odometer="01234" data-no-effects>01234</div>
-                
+
+                <div class="hit-counter" data-odometer="01234" data-visit-url="https://us-central1-prairiegolem.cloudfunctions.net/visitCount" data-visit-key="pan_visit_counted" data-no-effects>00000</div>
+
                 <div class="banner-ad" data-banner>
                     <img src="../../public/images/banner-2.png" alt="Ad Banner">
                 </div>

@@ -147,6 +147,16 @@ button:active .btn-down {
     display: block;
 }
 
+@media (hover: hover) {
+    .guestbook-btn:hover .btn-up {
+        display: none;
+    }
+
+    .guestbook-btn:hover .btn-down {
+        display: block;
+    }
+}
+
 .hit-counter {
     border: 2px solid gray;
     padding: 5px;
@@ -179,7 +189,41 @@ a:visited {
     font-family: "Great Vibes", cursive;
     font-weight: 400;
     font-style: normal;
+    font-size: 4.5rem;
+    line-height: 1.1;
     margin-left: 150px;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 10px;
+    }
+
+    .layout-container {
+        flex-direction: column;
+    }
+
+    .left-column {
+        width: auto;
+    }
+
+    .main-content {
+        min-width: 0;
+    }
+
+    .main-content img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .header-section {
+        flex-wrap: wrap;
+    }
+
+    .main-content h1 {
+        font-size: 3.5rem;
+        margin-left: 0;
+    }
 }
 
 #music-player {

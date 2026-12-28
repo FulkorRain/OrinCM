@@ -6,6 +6,8 @@ import { playSound } from './sound.js';
 
 const SETTINGS = {
     lightsOutFrom: HIGH_INFECTION,
+    lightsOutSometimesFrom: 3,
+    lightsOutSometimesChance: 0.25,
     swappedChance: 0.25,
 };
 
@@ -52,6 +54,8 @@ function lightsOn(silent) {
 const level = isEffectsEnabled() ? stateManager.getIntensity() : 0;
 
 if (level >= SETTINGS.lightsOutFrom) {
+    lightsOut();
+} else if (level >= SETTINGS.lightsOutSometimesFrom && Math.random() < SETTINGS.lightsOutSometimesChance) {
     lightsOut();
 } else if (level > 0 && Math.random() < SETTINGS.swappedChance) {
     root.classList.add('spark-swapped');

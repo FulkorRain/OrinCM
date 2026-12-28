@@ -52,11 +52,72 @@ function roll(strips) {
     });
 }
 
-document.querySelectorAll('[data-odometer]').forEach(element => {
+const FETCH_TIMEOUT_MS = 3500;
+const MIN_DIGITS = 5;
+
+function readCount(data) {
+    if (typeof data === 'number') return data;
+    if (typeof data === 'string' && /^\s*\d+\s*$/.test(data)) return Number(data);
+    if (data && typeof data === 'object') {
+        for (const key of ['count', 'visits', 'visitCount', 'total', 'value']) {
+            if (Number.isFinite(Number(data[key]))) return Number(data[key]);
+        }
+    }
+    return null;
+}
+
+async function fetchCount(url, storageKey) {
+    let counted = false;
+    try {
+        counted = localStorage.getItem(storageKey) === '1';
+    } catch (error) {
+        counted = false;
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+    try {
+        const response = await fetch(url, { method: counted ? 'GET' : 'POST', signal: controller.signal });
+        if (!response.ok) return null;
+        const text = await response.text();
+        let data = text;
+        try {
+            data = JSON.parse(text);
+        } catch (error) {
+            data = text;
+        }
+        const count = readCount(data);
+        if (count === null || count < 0) return null;
+        if (!counted) {
+            try {
+                localStorage.setItem(storageKey, '1');
+            } catch (error) {
+                counted = false;
+            }
+        }
+        return count;
+    } catch (error) {
+        return null;
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+async function start(element) {
+    const url = element.dataset.visitUrl;
+    if (url) {
+        const count = await fetchCount(url, element.dataset.visitKey || 'visit_counted');
+        if (count !== null) {
+            element.dataset.odometer = String(Math.floor(count)).padStart(MIN_DIGITS, '0');
+        }
+    }
+
     const strips = build(element);
     if (reducedMotion.matches) {
         roll(strips);
         return;
     }
     requestAnimationFrame(() => requestAnimationFrame(() => roll(strips)));
-});
+}
+
+document.querySelectorAll('[data-odometer]').forEach(start);
